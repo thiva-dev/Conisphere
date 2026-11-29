@@ -111,3 +111,36 @@ class JobListing(models.Model):
 
     def __str__(self):
         return f"{self.title} - {self.company_name} ({self.location})"
+
+# Serapi
+class GoogleReviewSummary(models.Model):
+    average_rating = models.FloatField(default=4.9)
+    total_reviews = models.PositiveIntegerField(default=500)
+    last_synced_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = 'Google Review Summary'
+        verbose_name_plural = 'Google Review Summary'
+
+    def __str__(self):
+        return f"Google Rating: {self.average_rating} ({self.total_reviews} reviews)"
+
+
+class GoogleReview(models.Model):
+    review_id = models.CharField(max_length=150, unique=True)
+    reviewer_name = models.CharField(max_length=150)
+    profile_pic = models.TextField(blank=True, default='')
+    rating = models.PositiveSmallIntegerField(default=5)
+    review_text = models.TextField(blank=True, default='')
+    relative_time = models.CharField(max_length=80, blank=True, default='Google Review')
+    review_link = models.TextField(blank=True, default='')
+    is_active = models.BooleanField(default=True)
+    synced_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-rating', '-synced_at', 'id']
+        verbose_name = 'Google Review'
+        verbose_name_plural = 'Google Reviews'
+
+    def __str__(self):
+        return f"{self.reviewer_name} ({self.rating}★)"

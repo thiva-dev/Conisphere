@@ -10,8 +10,10 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 from .chatbot import generate_ai_chat_reply
 from .emails import send_enquiry_emails_async
-from .models import Batch, Enquiry,JobListing
-from .serializers import BatchPublicSerializer, EnquiryAdminSerializer,EnquiryCreateSerializer,JobListingSerializer
+from .models import Batch, Enquiry,GoogleReview, GoogleReviewSummary,JobListing
+from .serializers import BatchPublicSerializer, EnquiryAdminSerializer,EnquiryCreateSerializer,GoogleReviewSerializer,JobListingSerializer
+from django.conf import settings
+from .reviews_sync import sync_google_reviews_if_needed
 
 User = get_user_model()
 
@@ -349,3 +351,26 @@ class AdminJobDetailView(APIView):
             return Response({'detail': 'Job not found.'}, status=status.HTTP_404_NOT_FOUND)
         job.delete()
         return Response({'detail': 'Job deleted successfully.'}, status=status.HTTP_200_OK)
+
+    # =========================================================
+# 8. GOOGLE REVIEWS API (7-Day Cached Auto-Sync + Positive 9)
+# =========================================================
+class GoogleReviewsPublicView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        sync_google_reviews_if_needed(force=False)
+        summary, _ = GoogleReviewSummary.objects.get_or_create(id=1)
+        reviews = GoogleReview.objects.filter(is_active=True, rating__gte=4)[:9]
+        serializer = GoogleReviewSerializer(reviews, many=True)
+        return Response(
+            {
+                'summary': {
+                    'rating': summary.average_rating,
+                    'total_reviews': summary.total_reviews,
+                    'google_url': settings.GOOGLE_REVIEWS_URL,
+                },
+                'reviews': serializer.data,
+            },
+            status=status.HTTP_200_OK,
+        )

@@ -7,7 +7,7 @@ from django.conf import settings
 from django.db.models import Q
 from django.utils import timezone
 from rest_framework import serializers
-from .models import Batch, Enquiry,JobListing
+from .models import Batch, Enquiry,JobListing,GoogleReview
 
 
 class BatchSerializer(serializers.ModelSerializer):
@@ -216,3 +216,18 @@ class JobListingSerializer(serializers.ModelSerializer):
             'created_at',
         ]
         read_only_fields = ['id', 'created_at']
+
+# google review
+
+class GoogleReviewSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = GoogleReview
+        fields = [
+            'id',
+            'reviewer_name',
+            'profile_pic',
+            'rating',
+            'review_text',
+            'relative_time',
+            'review_link',
+        ]

@@ -201,3 +201,11 @@ CSRF_TRUSTED_ORIGINS = [
 ]
 if FRONTEND_URL:
     CSRF_TRUSTED_ORIGINS.append(FRONTEND_URL)
+
+SERPAPI_KEY = os.getenv('SERPAPI_KEY', '').strip()
+GOOGLE_MAPS_DATA_ID = '0x3baaf5a42602173f:0x4cdf01deaf04df44'
+GOOGLE_REVIEWS_URL = (
+    'https://www.google.com/search?hl=en-IN&gl=in&q=Cognisphere+Management+and+Consultancy'
+    '+-+NEBOSH+Gold+Learning+Partner+(1844),+Tiruchirappalli&ludocid=5539148122619699012'
+    '#lrd=0x3baaf5a42602173f:0x4cdf01deaf04df44,1'
+)

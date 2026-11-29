@@ -9,7 +9,8 @@ from .views import (
     ChatbotView,
     JobListPublicView,
     AdminJobDetailView,
-    AdminJobListCreateView
+    AdminJobListCreateView,
+    GoogleReviewsPublicView
 )
 
 urlpatterns = [
@@ -24,4 +25,5 @@ urlpatterns = [
     path('jobs/', JobListPublicView.as_view(), name='job-list'),
     path('admin/jobs/', AdminJobListCreateView.as_view(), name='admin-job-list'),
     path('admin/jobs/<int:pk>/', AdminJobDetailView.as_view(), name='admin-job-detail'),
+    path('reviews/', GoogleReviewsPublicView.as_view(), name='google-reviews'),
 ]

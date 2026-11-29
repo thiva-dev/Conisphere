@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Batch, Enquiry, JobListing
+from .models import Batch, Enquiry, JobListing, GoogleReview,GoogleReviewSummary
 
 
 @admin.register(Batch)
@@ -49,3 +49,13 @@ class JobListingAdmin(admin.ModelAdmin):
     list_filter = ('category', 'nebosh_required', 'is_active')
     list_editable = ('is_active',)
     search_fields = ('title', 'company_name', 'location', 'nationality')
+
+@admin.register(GoogleReviewSummary)
+class GoogleReviewSummaryAdmin(admin.ModelAdmin):
+    list_display = ('average_rating', 'total_reviews', 'last_synced_at')
+
+@admin.register(GoogleReview)
+class GoogleReviewAdmin(admin.ModelAdmin):
+    list_display = ('id', 'reviewer_name', 'rating', 'relative_time', 'is_active', 'synced_at')
+    list_filter = ('rating', 'is_active')
+    list_editable = ('is_active',)
