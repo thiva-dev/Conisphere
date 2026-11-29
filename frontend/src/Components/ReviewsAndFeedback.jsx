@@ -3,8 +3,7 @@ import { Play, Star, Quote, ChevronDown, ChevronUp, X, Video, ExternalLink } fro
 import { fetchGoogleReviews } from '../api';
 import './ReviewsAndFeedback.css';
 
-const DEFAULT_GOOGLE_URL =
-  'https://www.google.com/search?hl=en-IN&gl=in&q=Cognisphere+Management+and+Consultancy+-+NEBOSH+Gold+Learning+Partner+(1844),+Tiruchirappalli&ludocid=5539148122619699012#lrd=0x3baaf5a42602173f:0x4cdf01deaf04df44,1';
+const DEFAULT_GOOGLE_URL = 'https://www.google.com/maps?cid=5539148122619699012';
 
 // Part 1: Video Shorts Data
 const videoReviews = [
@@ -214,8 +213,7 @@ export default function ReviewsAndFeedback() {
               const isExpanded = expandedId === rev.id;
               const text = rev.review_text || '';
               const isLong = text.length > 105;
-              const targetUrl = rev.review_link || summary.google_url || DEFAULT_GOOGLE_URL;
-
+             const targetUrl = rev.review_link || summary.google_url || DEFAULT_GOOGLE_URL;
               return (
                 <a
                   key={rev.id}
