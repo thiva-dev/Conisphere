@@ -13,8 +13,8 @@ const videoReviews = [
     course: 'NEBOSH IGC',
     location: 'India',
     quote: 'Well structured, informative & highly useful for my career.',
-    thumb: '',
-    youtubeId: '',
+    thumb: '/Pictures/youtube-thumb-1.jpg',
+    youtubeId: 'https://youtu.be/4ajJI5G5RyI?si=7YX2FGGKAuy_bQBD',
   },
   {
     id: 2,
@@ -22,8 +22,8 @@ const videoReviews = [
     course: 'NEBOSH IGC',
     location: 'Uganda',
     quote: 'Practical tutor guidance that gave me real exam confidence.',
-    thumb: '',
-    youtubeId: '',
+    thumb: '/Pictures/youtube-thumb-2.jpg',
+    youtubeId: 'https://youtu.be/BhzvMvsEmwk?si=nfCY29yT5se5iTD4',
   },
   {
     id: 3,
@@ -31,8 +31,8 @@ const videoReviews = [
     course: 'NEBOSH IGC',
     location: 'GCC / Overseas',
     quote: 'A fantastic learning experience from enrolment to pass.',
-    thumb: '',
-    youtubeId: '',
+    thumb: '/Pictures/youtube-thumb-3.jpg',
+    youtubeId: 'https://youtu.be/xQ3uB7gZsJI?si=LS7Hsjlt5HbR5uwx',
   },
 ];
 
@@ -322,19 +322,20 @@ export default function ReviewsAndFeedback() {
               </button>
             </div>
 
-            <div className="aspect-[9/14] bg-[#16103d] flex items-center justify-center">
+           <div className="w-full h-[68vh] max-h-[540px] bg-black flex items-center justify-center">
               {activeVideo.youtubeId ? (
                 <iframe
-                  src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?autoplay=1`}
+                  src={`https://www.youtube.com/embed/${String(activeVideo.youtubeId).trim().split('?')[0].split('/').pop()}?rel=0&playsinline=1`}
                   title={activeVideo.name}
-                  allow="autoplay; encrypted-media"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                   className="w-full h-full border-0"
                 />
               ) : (
                 <div className="text-center p-6 text-purple-200 text-xs">
                   <Play className="w-10 h-10 text-[#a62675] mx-auto mb-2" />
-                  Add YouTube Shorts ID in <code className="text-amber-300">youtubeId</code> inside <code className="text-white">videoReviews</code> to play video here.
+                  Add YouTube Shorts ID in <code className="text-amber-300">youtubeId</code>.
                 </div>
               )}
             </div>
