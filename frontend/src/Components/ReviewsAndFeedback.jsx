@@ -1,8 +1,12 @@
-import React, { useState } from 'react';
-import { Play, Star, Quote, ChevronDown, ChevronUp, X, Video } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Play, Star, Quote, ChevronDown, ChevronUp, X, Video, ExternalLink } from 'lucide-react';
+import { fetchGoogleReviews } from '../api';
 import './ReviewsAndFeedback.css';
 
-// Part 1: Video Shorts Data (youtubeId & thumb image path future-la add pannikonga)
+const DEFAULT_GOOGLE_URL =
+  'https://www.google.com/search?hl=en-IN&gl=in&q=Cognisphere+Management+and+Consultancy+-+NEBOSH+Gold+Learning+Partner+(1844),+Tiruchirappalli&ludocid=5539148122619699012#lrd=0x3baaf5a42602173f:0x4cdf01deaf04df44,1';
+
+// Part 1: Video Shorts Data
 const videoReviews = [
   {
     id: 1,
@@ -10,8 +14,8 @@ const videoReviews = [
     course: 'NEBOSH IGC',
     location: 'India',
     quote: 'Well structured, informative & highly useful for my career.',
-    thumb: '/Pictures/youtube-thumb-1.jpg',     // <-- thumbnail images
-    youtubeId: '4ajJI5G5RyI', // <-- YouTube Shorts ID 
+    thumb: '',
+    youtubeId: '',
   },
   {
     id: 2,
@@ -19,8 +23,8 @@ const videoReviews = [
     course: 'NEBOSH IGC',
     location: 'Uganda',
     quote: 'Practical tutor guidance that gave me real exam confidence.',
-    thumb: '/Pictures/youtube-thumb-2.jpg',     // <-- thumbnail images
-    youtubeId: 'BhzvMvsEmwk', // <-- YouTube Shorts ID 
+    thumb: '',
+    youtubeId: '',
   },
   {
     id: 3,
@@ -28,25 +32,18 @@ const videoReviews = [
     course: 'NEBOSH IGC',
     location: 'GCC / Overseas',
     quote: 'A fantastic learning experience from enrolment to pass.',
-    thumb: '/Pictures/youtube-thumb-3.jpg',     // <-- thumbnail images
-    youtubeId: 'xQ3uB7gZsJI', // <-- YouTube Shorts ID
+    thumb: '',
+    youtubeId: '',
   },
 ];
 
-// Part 2: Google Reviews Data (avatar empty-aa irundha Initials badge kaatum)
-const googleReviews = [
-  { id: 1, name: 'Subburajr Marimuthu', rating: 5, course: 'IOSH MS', avatar: '/Pictures/review-1.png', text: 'I am studying the IOSH Managing Safely course at Cognisphere. The trainers explain every concept clearly with real industry examples and supportive mentoring.' },
-  { id: 2, name: 'Pradeep Rajan.V', rating: 5, course: 'NEBOSH IGC', avatar: '/Pictures/review-2.png', text: 'Excellent training centre for all safety related courses. Very helpful faculty and structured guidance.' },
-  { id: 3, name: 'Karthick Karthick', rating: 4, course: 'Safety Training', avatar: '/Pictures/review-3.png', text: 'It was a good institution and good teaching. Practical sessions made complex safety topics easy.' },
-  { id: 4, name: 'BALRAJ C 7122', rating: 4, course: 'NEBOSH IGC', avatar: '', text: 'Great learning experience and practical safety training sessions at Cognisphere Management and Consultancy.' },
-  { id: 5, name: 'RAMZAN ALI', rating: 5, course: 'HSE Diploma', avatar: '', text: 'The service of the training institute is very good. They support learners smoothly from registration to final certification and placement tips.' },
-  { id: 6, name: 'Hari Prakash', rating: 4, course: 'IOSH MS', avatar: '', text: 'I have successfully completed the IOSH Managing Safely course with Cognisphere Management Training Institute. It was a great learning experience throughout the course and I express my gratitude to the tutors.' },
-  { id: 7, name: 'AZHI MADHAN', rating: 5, course: 'NEBOSH IGC', avatar: '', text: 'The class was excellent. Class was handled by experienced tutors with clear explanations and mock practice tests.' },
-  { id: 8, name: 'Vivi Anand', rating: 5, course: 'NEBOSH IGC', avatar: '', text: 'I recently completed my NEBOSH course at Cognisphere, and it was an enriching learning journey with timely exam support.' },
-  { id: 9, name: 'RAGURAM R', rating: 4, course: 'NEBOSH IGC', avatar: '', text: 'Good training atmosphere and clear guidance for international industrial safety certifications.' },
+// Fallback Reviews (API load aagum munadi instant-aa theriya)
+const fallbackReviews = [
+  { id: 1, reviewer_name: 'Subburajr Marimuthu', rating: 5, relative_time: 'Google Review', profile_pic: '', review_link: DEFAULT_GOOGLE_URL, review_text: 'I am studying the IOSH Managing Safely course at Cognisphere. The trainers explain every concept clearly with real industry examples and supportive mentoring.' },
+  { id: 2, reviewer_name: 'Pradeep Rajan.V', rating: 5, relative_time: 'Google Review', profile_pic: '', review_link: DEFAULT_GOOGLE_URL, review_text: 'Excellent training centre for all safety related courses. Very helpful faculty and structured guidance.' },
+  { id: 3, reviewer_name: 'Karthick Karthick', rating: 5, relative_time: 'Google Review', profile_pic: '', review_link: DEFAULT_GOOGLE_URL, review_text: 'It was a good institution and good teaching. Practical sessions made complex safety topics easy.' },
 ];
 
-// Clean Google 'G' SVG Icon
 const GoogleBadge = () => (
   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
     <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z" />
@@ -56,19 +53,60 @@ const GoogleBadge = () => (
   </svg>
 );
 
-function ReviewsAndFeedback() {
+function ReviewerAvatar({ name, src }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (src && !imgFailed) {
+    return (
+      <img
+        src={src}
+        alt={name}
+        referrerPolicy="no-referrer"
+        onError={() => setImgFailed(true)}
+        className="w-11 h-11 rounded-full object-cover border border-[#e2daf3] shrink-0"
+      />
+    );
+  }
+
+  return (
+    <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#211859] to-[#a62675] text-white font-bold text-sm flex items-center justify-center shrink-0">
+      {(name || 'C').charAt(0).toUpperCase()}
+    </div>
+  );
+}
+
+export default function ReviewsAndFeedback() {
   const [activeVideo, setActiveVideo] = useState(null);
   const [expandedId, setExpandedId] = useState(null);
   const [showAll, setShowAll] = useState(false);
 
-  const visibleReviews = showAll ? googleReviews : googleReviews.slice(0, 3);
+  const [reviews, setReviews] = useState(fallbackReviews);
+  const [summary, setSummary] = useState({
+    rating: 4.9,
+    total_reviews: 500,
+    google_url: DEFAULT_GOOGLE_URL,
+  });
+
+  useEffect(() => {
+    fetchGoogleReviews()
+      .then((res) => {
+        if (res.data?.reviews?.length > 0) {
+          setReviews(res.data.reviews);
+        }
+        if (res.data?.summary) {
+          setSummary(res.data.summary);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const visibleReviews = showAll ? reviews : reviews.slice(0, 3);
 
   return (
     <>
       {/* ================= PART 1: CANDIDATES VIDEO REVIEWS ================= */}
       <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 border-t border-[#ece7f6]">
         <div className="max-w-6xl mx-auto">
-
           <div className="text-center mb-8 sm:mb-10">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
               VIDEO TESTIMONIALS
@@ -78,7 +116,6 @@ function ReviewsAndFeedback() {
             </h2>
           </div>
 
-          {/* Mobile Horizontal Swipe | Desktop 3-Column Shorts Grid */}
           <div className="no-scrollbar flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pt-4 pb-6 px-1">
             {videoReviews.map((vid) => (
               <div
@@ -86,7 +123,6 @@ function ReviewsAndFeedback() {
                 onClick={() => setActiveVideo(vid)}
                 className="video-review-card group w-[74%] sm:w-[46%] md:w-full shrink-0 snap-center rounded-2xl overflow-hidden cursor-pointer relative aspect-[9/14] flex flex-col justify-between p-4"
               >
-                {/* Background Thumbnail (Optional) */}
                 {vid.thumb && (
                   <img
                     src={vid.thumb}
@@ -96,7 +132,6 @@ function ReviewsAndFeedback() {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#120c30] via-[#120c30]/35 to-[#120c30]/65" />
 
-                {/* Top Course & Location Badges */}
                 <div className="relative z-10 flex items-center justify-between gap-2">
                   <span className="text-[10.5px] font-semibold px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md text-amber-300 border border-white/20">
                     {vid.course}
@@ -106,17 +141,17 @@ function ReviewsAndFeedback() {
                   </span>
                 </div>
 
-                {/* Center Custom Play Button */}
                 <div className="relative z-10 flex flex-col items-center justify-center my-auto">
                   <div className="video-play-btn w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-white">
                     <Play className="w-6 h-6 sm:w-7 sm:h-7 fill-white ml-0.5" />
                   </div>
                   {!vid.thumb && (
-                      <Video className="w-3.5 h-3.5" /> 
+                    <span className="mt-3 text-[11px] text-purple-200/75 inline-flex items-center gap-1">
+                      <Video className="w-3.5 h-3.5" /> Video Slot
+                    </span>
                   )}
                 </div>
 
-                {/* Bottom Learner Name & Quote */}
                 <div className="relative z-10 text-white">
                   <h3 className="text-sm sm:text-base font-bold">{vid.name}</h3>
                   <p className="text-xs text-purple-100/85 mt-1 line-clamp-2">&ldquo;{vid.quote}&rdquo;</p>
@@ -124,11 +159,10 @@ function ReviewsAndFeedback() {
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
-      {/* ================= PART 2: GOOGLE REVIEWS (LEARNERS FEEDBACK) ================= */}
+      {/* ================= PART 2: LIVE GOOGLE REVIEWS (CLICK TO GOOGLE MAPS!) ================= */}
       <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 border-t border-[#ece7f6]">
         <div className="max-w-6xl mx-auto">
 
@@ -141,7 +175,7 @@ function ReviewsAndFeedback() {
             </h2>
           </div>
 
-          {/* Google Rating Trust Summary Bar */}
+          {/* Clickable Google Rating Trust Summary Bar */}
           <div className="google-summary-bar rounded-2xl p-4 sm:px-6 sm:py-4 mb-8 flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-white border border-[#e3dbf3] flex items-center justify-center shadow-sm">
@@ -149,50 +183,63 @@ function ReviewsAndFeedback() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-lg font-bold text-[#211859]">4.9</span>
+                  <span className="text-lg font-bold text-[#211859]">{summary.rating}</span>
                   <div className="flex items-center gap-0.5">
                     {[...Array(5)].map((_, idx) => (
                       <Star key={idx} className="w-4 h-4 fill-[#E0B04A] text-[#E0B04A]" />
                     ))}
                   </div>
                 </div>
-                <p className="text-xs text-slate-500">Based on 500+ Verified Google Reviews</p>
+                <p className="text-xs text-slate-500">
+                  Based on {summary.total_reviews}+ Verified Google Reviews
+                </p>
               </div>
             </div>
 
-            <span className="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white text-[#211859] border border-[#e2daf3]">
-              NEBOSH • IOSH • OSHA Alumni
-            </span>
+            <a
+              href={summary.google_url || DEFAULT_GOOGLE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full bg-white hover:bg-[#f3effa] text-[#211859] border border-[#e2daf3] hover:border-[#a62675] transition-colors"
+            >
+              <GoogleBadge />
+              <span>View All on Google Maps</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#a62675]" />
+            </a>
           </div>
 
-          {/* 3-Column Clean Review Cards */}
+          {/* 3-Column Review Cards (Click Card -> Redirects to Google Maps Review!) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {visibleReviews.map((rev) => {
               const isExpanded = expandedId === rev.id;
-              const isLong = rev.text.length > 105;
+              const text = rev.review_text || '';
+              const isLong = text.length > 105;
+              const targetUrl = rev.review_link || summary.google_url || DEFAULT_GOOGLE_URL;
 
               return (
-                <div key={rev.id} className="feedback-card rounded-2xl p-5 flex flex-col justify-between">
+                <a
+                  key={rev.id}
+                  href={targetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="feedback-card rounded-2xl p-5 flex flex-col justify-between group cursor-pointer"
+                >
                   <div>
-                    {/* Card Header: Avatar + Name + Google Icon */}
                     <div className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        {rev.avatar ? (
-                          <img src={rev.avatar} alt={rev.name} className="w-11 h-11 rounded-full object-cover border border-[#e2daf3]" />
-                        ) : (
-                          <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#211859] to-[#a62675] text-white font-bold text-sm flex items-center justify-center shrink-0">
-                            {rev.name.charAt(0)}
-                          </div>
-                        )}
-                        <div>
-                          <h3 className="text-sm font-bold text-[#211859] leading-tight">{rev.name}</h3>
-                          <span className="text-[11px] font-medium text-[#a62675]">{rev.course}</span>
+                      <div className="flex items-center gap-3 min-w-0">
+                        <ReviewerAvatar name={rev.reviewer_name} src={rev.profile_pic} />
+                        <div className="min-w-0">
+                          <h3 className="text-sm font-bold text-[#211859] leading-tight truncate group-hover:text-[#a62675] transition-colors">
+                            {rev.reviewer_name}
+                          </h3>
+                          <span className="text-[11px] font-medium text-slate-500">
+                            {rev.relative_time || 'Google Review'}
+                          </span>
                         </div>
                       </div>
                       <GoogleBadge />
                     </div>
 
-                    {/* Stars Row */}
                     <div className="flex items-center gap-1 mt-3.5">
                       {[...Array(5)].map((_, idx) => (
                         <Star
@@ -204,38 +251,51 @@ function ReviewsAndFeedback() {
                       ))}
                     </div>
 
-                    {/* Review Text (With Working Read More Toggle) */}
                     <p className="mt-2.5 text-xs sm:text-[13.5px] text-slate-600 leading-relaxed">
                       <Quote className="w-3.5 h-3.5 text-[#a62675]/40 inline mr-1 -mt-0.5" />
-                      {isLong && !isExpanded ? `${rev.text.slice(0, 105)}...` : rev.text}
+                      {isLong && !isExpanded ? `${text.slice(0, 105)}...` : text}
                     </p>
                   </div>
 
-                  {isLong && (
-                    <button
-                      type="button"
-                      onClick={() => setExpandedId(isExpanded ? null : rev.id)}
-                      className="mt-2.5 text-xs font-semibold text-[#a62675] hover:text-[#211859] self-start cursor-pointer"
-                    >
-                      {isExpanded ? 'Show less' : 'Read more'}
-                    </button>
-                  )}
-                </div>
+                  <div className="mt-3 pt-2.5 border-t border-[#f3effa] flex items-center justify-between">
+                    {isLong ? (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setExpandedId(isExpanded ? null : rev.id);
+                        }}
+                        className="text-xs font-semibold text-[#a62675] hover:text-[#211859] cursor-pointer"
+                      >
+                        {isExpanded ? 'Show less' : 'Read more'}
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#211859]/70 group-hover:text-[#a62675]">
+                      <span>Read on Google</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </span>
+                  </div>
+                </a>
               );
             })}
           </div>
 
-          {/* Show All / Show Less Toggle Button (Global Cursor Glow Hover) */}
-          <div className="text-center mt-8 sm:mt-10">
-            <button
-              type="button"
-              onClick={() => setShowAll((prev) => !prev)}
-              className="brand-glow-btn px-7 py-3 rounded-full text-xs sm:text-sm font-semibold gap-2 cursor-pointer"
-            >
-              <span>{showAll ? 'Show Fewer Reviews' : `View All ${googleReviews.length} Learner Reviews`}</span>
-              {showAll ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-            </button>
-          </div>
+          {reviews.length > 3 && (
+            <div className="text-center mt-8 sm:mt-10">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-7 py-3 rounded-full text-xs sm:text-sm font-semibold gap-2 cursor-pointer"
+              >
+                <span>{showAll ? 'Show Fewer Reviews' : `View All ${reviews.length} Learner Reviews`}</span>
+                {showAll ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
+            </div>
+          )}
 
         </div>
       </section>
@@ -286,4 +346,3 @@ function ReviewsAndFeedback() {
     </>
   );
 }
-export default ReviewsAndFeedback;

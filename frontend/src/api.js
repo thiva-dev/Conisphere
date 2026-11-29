@@ -135,6 +135,7 @@ apiClient.interceptors.response.use(
 // Public APIs
 export const fetchPublicBatches = () => apiClient.get('/batches/');
 export const fetchUpcomingBatches = fetchPublicBatches;
+export const fetchGoogleReviews = () => apiClient.get('/reviews/');
 
 export const submitEnquiry = async (payload) => {
   // 1. Frontend Instant Check before hitting server
