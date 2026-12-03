@@ -1,19 +1,20 @@
 /* =========================================================
-   Navbar Styles (PDF Theme: #211859 Indigo & #A62675 Magenta)
+   Navbar & Menu
+   Palette: Midnight Indigo (#120d31 / #211859), Magenta (#A62675), Gold (#E0B04A)
    ========================================================= */
 
 .navbar-glass {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid #ece8f5;
-  box-shadow: 0 4px 20px rgba(33, 24, 89, 0.05);
+  box-shadow: 0 4px 22px rgba(33, 24, 89, 0.05);
 }
 
-/* Desktop Nav Link Hover Underline */
+/* Nav Links with Smooth Bottom Indicator */
 .nav-link-item {
   position: relative;
   color: #1e1b4b;
-  transition: color 0.25s ease;
+  transition: color 0.22s ease;
 }
 
 .nav-link-item::after {
@@ -22,32 +23,21 @@
   left: 8px;
   right: 8px;
   bottom: 4px;
-  height: 2px;
-  background: linear-gradient(90deg, #211859, #a62675);
+  height: 2.5px;
+  background: linear-gradient(90deg, #211859, #a62675, #e0b04a);
   border-radius: 9999px;
   transform: scaleX(0);
-  transition: transform 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nav-link-item:hover {
+.nav-link-item:hover,
+.nav-link-item.is-active {
   color: #a62675;
 }
 
-.nav-link-item:hover::after {
+.nav-link-item:hover::after,
+.nav-link-item.is-active::after {
   transform: scaleX(1);
-}
-
-/* Jobs Pill & Contact CTA */
-.nav-jobs-pill {
-  background: #f3effa;
-  color: #211859;
-  border: 1px solid #ddd4f0;
-  transition: all 0.25s ease;
-}
-
-.nav-jobs-pill:hover {
-  background: #211859;
-  color: #ffffff;
 }
 
 .nav-contact-cta {
@@ -62,29 +52,131 @@
   transform: translateY(-1px);
 }
 
-/* Dropdown & Multi-Level Flyout Cards */
-.nav-dropdown-card {
-  background: #ffffff;
-  border: 1px solid #e6e0f3;
-  box-shadow: 0 18px 38px rgba(33, 24, 89, 0.14);
-  animation: navDropIn 0.2s ease-out;
+/* =========================================================
+   60FPS GPU WINDOW CURTAIN UNROLL & ROLL-UP ANIMATION
+   ========================================================= */
+.mega-curtain-shell {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  width: 100%;
+  z-index: 50;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(166, 38, 117, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 12% 85%, rgba(224, 176, 74, 0.12) 0%, transparent 40%),
+    linear-gradient(135deg, #100b2e 0%, #1c144a 55%, #271346 100%);
+  border-top: 2px solid #e0b04a;
+  border-bottom: 1px solid rgba(224, 176, 74, 0.28);
+  box-shadow: 0 28px 60px rgba(8, 5, 28, 0.55);
+
+  /* Closed Rolled-Up State */
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  visibility: hidden;
+  will-change: clip-path, transform, opacity;
+  transition:
+    clip-path 0.36s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.26s ease,
+    transform 0.34s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 0.36s;
 }
 
-.nav-flyout-card {
-  background: #ffffff;
-  border: 1px solid #e6e0f3;
-  box-shadow: 0 18px 40px rgba(33, 24, 89, 0.16);
-  animation: navFlyoutIn 0.18s ease-out;
+.mega-curtain-shell.is-open {
+  /* Open Unrolled State */
+  clip-path: inset(0 0 0% 0);
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    clip-path 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.28s ease,
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
 }
 
-@keyframes navDropIn {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Subtle Content Cascade Keyframe Inside Open Curtain */
+.mega-curtain-shell.is-open .mega-animate-body {
+  animation: uaeCurtainReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-@keyframes navFlyoutIn {
-  from { opacity: 0; transform: translateX(8px); }
-  to { opacity: 1; transform: translateX(0); }
+@keyframes uaeCurtainReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Left Course Category Buttons */
+.mega-cat-btn {
+  color: rgba(255, 255, 255, 0.78);
+  border-left: 3px solid transparent;
+  transition: all 0.22s ease;
+}
+
+.mega-cat-btn:hover,
+.mega-cat-btn.is-active {
+  background: linear-gradient(90deg, rgba(224, 176, 74, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+  color: #ffffff;
+  border-left-color: #e0b04a;
+  padding-left: 16px;
+}
+
+/* Astutis Hairline Vertical Divider */
+.mega-col-divider {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Compact Luxury Course Card */
+.mega-course-link {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.035);
+  transition: all 0.22s ease;
+}
+
+.mega-course-link:hover {
+  background: rgba(166, 38, 117, 0.25);
+  border-color: rgba(224, 176, 74, 0.55);
+  transform: translateX(4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+/* UAE Featured Hub Card (Locations Mega Menu) */
+.uae-hub-card {
+  background: linear-gradient(135deg, rgba(224, 176, 74, 0.18) 0%, rgba(166, 38, 117, 0.18) 100%);
+  border: 1px solid rgba(224, 176, 74, 0.42);
+  transition: all 0.24s ease;
+}
+
+.uae-hub-card:hover {
+  background: linear-gradient(135deg, rgba(224, 176, 74, 0.3) 0%, rgba(166, 38, 117, 0.32) 100%);
+  border-color: #e0b04a;
+  transform: translateY(-2px);
+}
+
+/* Soft Backdrop */
+.mega-backdrop {
+  position: fixed;
+  inset: 0;
+  top: 72px;
+  background: rgba(10, 6, 32, 0.42);
+  backdrop-filter: blur(2px);
+  z-index: 35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+
+.mega-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* ================= MOBILE MENU & SIDE DRAWER ================= */

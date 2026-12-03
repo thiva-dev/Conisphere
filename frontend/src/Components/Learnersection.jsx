@@ -23,7 +23,7 @@ const neboshCertImg = '/Pictures/Gold-Certificate.webp';
 
  function Learnersection() {
   return (
-    <section className="w-full bg-white py-12 sm:py-16 px-4 sm:px-6 overflow-hidden">
+    <section className="w-full bg-white py-7 sm:py-10 px-4 sm:px-6 overflow-hidden">
       <div className="max-w-6xl mx-auto">
 
         {/* Heading */}
@@ -91,7 +91,7 @@ const neboshCertImg = '/Pictures/Gold-Certificate.webp';
 
   {/* ================= PART 2: NEBOSH GOLD LEARNING PARTNER CERTIFICATE ================= */}
        
-        <div className="mt-14 sm:mt-20 pt-12 sm:pt-16 border-t border-[#ece7f6]">
+        <div className="mt-8 sm:mt-10 pt-8 sm:pt-10 border-t border-[#ece7f6]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
             {/* LEFT: Certificate Image Frame */}

@@ -7,10 +7,11 @@ import {
 import { fetchPublicJobs } from '../api';
 import './Jobs.css';
 import CognisphereLoader from './CognisphereLoader';
+ import Breadcrumbs from '../Components/Breadcrumbs';
 
 
 const jobsHeroImg = ''; // <-- Optional Banner Image Path (e.g. '/images/jobs-banner.jpg')
-const WHATSAPP_NUMBER = '919043133663';
+const WHATSAPP_NUMBER = '971 52 376 4712';
 
 export default function Jobs() {
   const [jobs, setJobs] = useState([]);
@@ -201,6 +202,7 @@ export default function Jobs() {
         {jobsHeroImg && (
           <img src={jobsHeroImg} alt="Find and Apply Safety Officer Jobs 2026" className="jobs-hero-img" />
         )}
+          <Breadcrumbs variant="dark" />
         <div className="relative z-10 max-w-4xl mx-auto space-y-4">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">
             <Sparkles className="w-3.5 h-3.5" />

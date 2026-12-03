@@ -148,3 +148,28 @@
   from { opacity: 0; transform: translateY(22px) scale(0.96); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* ================= WORLD-CLASS LIVE OFFER BANNER & COUNTDOWN ================= */
+.offer-banner-frame {
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 28px rgba(8, 5, 28, 0.45);
+  background: #120b33;
+}
+
+.offer-countdown-strip {
+  background: linear-gradient(180deg, rgba(20, 13, 56, 0.92) 0%, #10092d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.offer-time-box {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.offer-pulse-tag {
+  background: rgba(224, 176, 74, 0.18);
+  border: 1px solid rgba(224, 176, 74, 0.48);
+  color: #fcd34d;
+}

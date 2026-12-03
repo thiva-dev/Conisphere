@@ -13,6 +13,7 @@ import {
 import './AdminDashboard.css';
 import AdminJobsManager from './AdminJobManager';
 import CognisphereLoader from './CognisphereLoader';
+import AdminOfferManager from './AdminOfferManager';
 
 const statusOptions = [
   { value: 'new', label: 'New', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
@@ -213,11 +214,25 @@ export default function AdminDashboard() {
           >
             Manage Jobs
           </button>
+          
+          <button
+            type="button"
+            onClick={() => setActiveTab('offer')}
+            className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+              activeTab === 'offer'
+                ? 'bg-[#E0B04A] text-[#211859] shadow-sm'
+                : 'text-[#211859] hover:bg-[#f3effa]'
+            }`}
+          >
+            Manage Offer
+          </button>
         </div>
 
         {/* ================= 2. ACTIVE TAB CONTENT ================= */}
         {activeTab === 'jobs' ? (
           <AdminJobsManager />
+        ) : activeTab === 'offer' ? (
+          <AdminOfferManager />
         ) : (
           <>
             {/* 4 KPI SUMMARY CARDS */}

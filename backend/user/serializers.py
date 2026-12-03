@@ -7,7 +7,7 @@ from django.conf import settings
 from django.db.models import Q
 from django.utils import timezone
 from rest_framework import serializers
-from .models import Batch, Enquiry,JobListing,GoogleReview
+from .models import Batch, Enquiry,JobListing,GoogleReview,OfferBanner
 
 
 class BatchSerializer(serializers.ModelSerializer):
@@ -231,3 +231,27 @@ class GoogleReviewSerializer(serializers.ModelSerializer):
             'relative_time',
             'review_link',
         ]
+
+class OfferBannerSerializer(serializers.ModelSerializer):
+    is_currently_live = serializers.BooleanField(read_only=True)
+
+    class Meta:
+        model = OfferBanner
+        fields = [
+            'id',
+            'title',
+            'banner_image',
+            'start_at',
+            'end_at',
+            'is_active',
+            'is_currently_live',
+            'updated_at',
+        ]
+        read_only_fields = ['id', 'updated_at']
+
+    def validate(self, attrs):
+        start = attrs.get('start_at')
+        end = attrs.get('end_at')
+        if start and end and end <= start:
+            raise serializers.ValidationError('Ending Date & Time must be after Starting Date & Time.')
+        return attrs

@@ -52,7 +52,7 @@ function Placements() {
   return (
     <>
       {/* ================= PART 1: WHY CHOOSE US ================= */}
-      <section className="w-full bg-[#f8f7fc] py-12 sm:py-16 px-4 sm:px-6 border-t border-[#ece7f6]">
+      <section className="w-full bg-[#f8f7fc] py-7 sm:py-10px-4 sm:px-6 border-t border-[#ece7f6]">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8 sm:mb-12">
             <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-[#211859]">
@@ -93,7 +93,7 @@ function Placements() {
       </section>
 
       {/* ================= PART 2: PLACEMENT SUPPORT (OFFER LETTERS) ================= */}
-      <section className="w-full bg-white py-12 sm:py-16 px-4 sm:px-6 border-t border-[#ece7f6]">
+      <section className="w-full bg-white py-7 sm:py-10 px-4 sm:px-6 border-t border-[#ece7f6]">
         <div className="max-w-6xl mx-auto">
 
           {/* Heading */}
@@ -189,7 +189,7 @@ function Placements() {
 
 
       {/* ================= PART 3: COLLABORATING COMPANIES ================= */}
-      <section className="w-full bg-white pb-14 sm:pb-18 pt-4 px-4 sm:px-6">
+      <section className="w-full bg-white pb-8 sm:pb-10 pt-2 px-4 sm:px-6">
         <div className="collab-box max-w-6xl mx-auto rounded-2xl sm:rounded-3xl px-4 sm:px-8 py-8 sm:py-10">
 
           {/* Heading */}

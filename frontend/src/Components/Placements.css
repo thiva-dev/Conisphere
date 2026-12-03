@@ -1,55 +1,3 @@
-/* =========================================================
-   WhyChooseUs Card Hover & Image Zoom Animations
-   ========================================================= */
-
-.why-card {
-  background: #ffffff;
-  border: 1px solid #e7e1f4;
-  box-shadow: 0 10px 26px rgba(33, 24, 89, 0.06);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.why-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(166, 38, 117, 0.4);
-  box-shadow: 0 18px 36px rgba(33, 24, 89, 0.13);
-}
-
-/* Card Top Indigo-to-Magenta Line (Hover-la spread aagum) */
-.why-top-bar {
-  height: 4px;
-  background: linear-gradient(90deg, #211859, #a62675);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s ease;
-}
-
-.why-card:hover .why-top-bar {
-  transform: scaleX(1);
-}
-
-/* Image Smooth Zoom */
-.why-card img {
-  transition: transform 0.45s ease;
-}
-
-.why-card:hover img {
-  transform: scale(1.07);
-}
-
-/* Checkmark Circle Color Change on Hover */
-.why-check-badge {
-  background: #f3effa;
-  color: #211859;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.why-card:hover .why-check-badge {
-  background: #a62675;
-  color: #ffffff;
-}
-
-
 /* ================= PART 1: WHY CHOOSE US CARDS ================= */
 .why-card {
   background: #ffffff;
@@ -64,17 +12,13 @@
   box-shadow: 0 18px 36px rgba(33, 24, 89, 0.13);
 }
 
-.why-top-bar {
-  height: 4px;
-  background: linear-gradient(90deg, #211859, #a62675);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s ease;
+.why-card img {
+  transition: transform 0.45s ease;
 }
 
-.why-card:hover .why-top-bar { transform: scaleX(1); }
-.why-card img { transition: transform 0.45s ease; }
-.why-card:hover img { transform: scale(1.07); }
+.why-card:hover img {
+  transform: scale(1.07);
+}
 
 .why-check-badge {
   background: #f3effa;

@@ -104,9 +104,9 @@ export default function ReviewsAndFeedback() {
   return (
     <>
       {/* ================= PART 1: CANDIDATES VIDEO REVIEWS ================= */}
-      <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 border-t border-[#ece7f6]">
+      <section className="w-full bg-white py-7 sm:py-10 px-4 sm:px-6 border-t border-[#ece7f6]">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-8 sm:mb-10">
+          <div className="text-center mb-5 sm:mb-6">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
               VIDEO TESTIMONIALS
             </p>
@@ -162,10 +162,10 @@ export default function ReviewsAndFeedback() {
       </section>
 
       {/* ================= PART 2: LIVE GOOGLE REVIEWS (CLICK TO GOOGLE MAPS!) ================= */}
-      <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 border-t border-[#ece7f6]">
+      <section className="w-full bg-white py-7 sm:py-10 px-4 sm:px-6 border-t border-[#ece7f6]">
         <div className="max-w-6xl mx-auto">
 
-          <div className="text-center mb-6 sm:mb-8">
+          <div className="text-center mb-5 sm:mb-6">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
               VERIFIED STUDENT STORIES
             </p>
@@ -289,7 +289,7 @@ export default function ReviewsAndFeedback() {
                 onClick={() => setShowAll((prev) => !prev)}
                 className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-7 py-3 rounded-full text-xs sm:text-sm font-semibold gap-2 cursor-pointer"
               >
-                <span>{showAll ? 'Show Fewer Reviews' : `View All ${reviews.length} Learner Reviews`}</span>
+                <span>{showAll ? 'Show Fewer Reviews' : `View More Learner Reviews`}</span>
                 {showAll ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
             </div>

@@ -20,31 +20,75 @@ const approachSteps = [
   { title: 'Assessments', desc: ' Assessments that reinforce key concepts.' },
 ];
 
-// Part 2: Rich Course Cards Data 
-const topCourses = [
-  { title: 'NEBOSH IGC',  img: '/Pictures/course1.webp', to: '/courses/nebosh-igc' },
-  { title: 'Highfield International',  img: '/Pictures/course-2.webp', to: '/courses/highfield' },
-  { title: 'IOSH', img: '/Pictures/course-3.webp', to: '/courses/iosh' },
-  { title: 'BCSP',   img: '/Pictures/course-4.webp', to: '/courses/bcsp' },
-  { title: 'National Diploma',   img: '/Pictures/course-5.webp', to: '/courses/national-diploma' },
-  { title: 'ISO Lead Auditor',  img: '/Pictures/course-6.webp', to: '/courses/iso-lead-auditor' },
+// Official UAE Dirham Symbol SVG (Never shows missing font boxes!)
+const UaeDirhamIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    className="w-5 h-5 inline-block text-[#211859] shrink-0"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.3"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-label="UAE Dirham"
+  >
+    <path d="M6 4v16" />
+    <path d="M6 4h6a7 7 0 0 1 0 16H6" />
+    <path d="M3 10h11" />
+    <path d="M3 14h11" />
+  </svg>
+);
+
+// Part 2: Our Popular Courses (img & price values later easily add pannalam!)
+const popularCourses = [
+  {
+    title: 'NEBOSH IGC',
+    passRate: 'Most Enrolled',
+    accent: 'from-[#211859] to-[#a62675]',
+    img: '/Homepages/popular-2.jpg', 
+    desc: 'Internationally recognised qualification in Occupational Health & Safety — ideal for safety officers and HSE leaders globally.',
+    price: 'XXXX', // <-- 1st Course Price Shown (4-digit XXXX)
+    to: '/courses/nebosh-igc',
+  },
+  {
+    title: 'OSHA 30hrs General Industry',
+    passRate: '95% Pass Rate',
+    accent: 'from-[#a62675] to-[#e14b9e]',
+    img: '/Homepages/popular-2.jpg', // <-- ADD '/images/course-osha-30.jpg'
+    desc: 'Comprehensive US OSHA workplace safety program covering hazard recognition, avoidance, abatement, and prevention.',
+    price: '', // <-- Later add 4-digit price here (e.g. '1500')
+    to: '/courses/osha-30-general',
+  },
+  {
+    title: 'IOSH Managing Safely',
+    passRate: '95% Pass Rate',
+    accent: 'from-[#372985] to-[#6d28d9]',
+    img: '/Homepages/popular-2.jpg', // <-- ADD '/images/course-iosh.jpg'
+    desc: 'Leading UK qualification equipping managers and supervisors with practical tools to assess and control workplace risks.',
+    price: '', // <-- Later add 4-digit price here (e.g. '1200')
+    to: '/courses/iosh-managing-safely',
+  },
+  {
+    title: 'Delivering Training – IADT',
+    passRate: 'Highfield L3',
+    accent: 'from-[#211859] to-[#E0B04A]',
+    img: '/Homepages/popular-2.jpg', // <-- ADD '/images/course-highfield-iadt.jpg'
+    desc: 'Highfield International Level 3 Award designed for aspiring HSE trainers to plan, deliver, and assess safety sessions.',
+    price: '', // <-- Later add 4-digit price here (e.g. '1800')
+    to: '/courses/highfield-l3-iadt',
+  },
 ];
 
 // Part 3: Regional Contact Numbers with Region Tags
-const regionTabs = ['All', 'South India', 'North & East', 'West'];
+const regionTabs = ['All', 'UAE'];
 const regionalContacts = [
-  { city: 'Chennai', region: 'South India', phone: '+91 90431 33663' },
-  { city: 'Mumbai', region: 'West', phone: '+91 73388 47733' },
-  { city: 'Delhi', region: 'North & East', phone: '+91 90438 36636' },
-  { city: 'Kolkata', region: 'North & East', phone: '+91 73388 47733' },
-  { city: 'Bangalore', region: 'South India', phone: '+91 97899 35573' },
-  { city: 'Hyderabad', region: 'South India', phone: '+91 97899 35573' },
-  { city: 'Kochi', region: 'South India', phone: '+91 90431 33993' },
-  { city: 'Lucknow', region: 'North & East', phone: '+91 73388 47733' },
-  { city: 'Patna', region: 'North & East', phone: '+91 90431 33663' },
-  { city: 'Coimbatore', region: 'South India', phone: '+91 90431 33993' },
-  { city: 'Madurai', region: 'South India', phone: '+91 90431 33663' },
-  { city: 'Trichy', region: 'South India', phone: '+91 90431 33663' },
+  { city: 'Dubai', region: 'UAE', phone:  '+971 52 376 4712' },
+  { city: 'Abu Dhabi', region: 'UAE', phone:  '+971 52 376 4712' },
+  { city: 'Ajman', region: 'UAE', phone:  '+971 52 376 4712' },
+  { city: 'Fujairah', region: 'UAE', phone:  '+971 52 376 4712' },
+  { city: 'Ras AI Khaimah', region: 'UAE', phone:  '+971 52 376 4712' },
+  { city: 'Sharjah', region: 'UAE', phone:  '+971 52 376 4712' },
+  { city: 'Umm AI Quwain', region: 'UAE', phone:  '+971 52 376 4712' },
 ];
 
 export default function TrainingAndContacts() {
@@ -67,121 +111,98 @@ export default function TrainingAndContacts() {
 
   return (
     <>
-      {/* ================= PART 1: OUR TRAINING APPROACH (PURE WHITE) ================= */}
-      <section className="w-full bg-white py-14 sm:py-18 px-4 sm:px-6 border-t border-[#ece7f6]">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          {/* Left: Heading + 4 Interactive Numbered Cards */}
-          <div className="lg:col-span-6">
+     {/* ================= PART 2: OUR POPULAR COURSES (4-COLUMN REFERENCE STYLE) ================= */}
+      <section id="popular-courses" className="scroll-mt-24 w-full bg-white py-14 sm:py-16 border-t border-[#ece7f6]">
+        <div className="max-w-7xl mx-auto">
+
+          <div className="text-center mb-9 sm:mb-11">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
-              ABOUT US
+              INTERNATIONALLY ACCREDITED
             </p>
-            <h2 className="mt-1.5 text-2xl sm:text-3xl lg:text-[36px] font-semibold text-[#211859]">
-              Our Training Approach
+            <h2 className="mt-1.5 text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#211859]">
+              Our Popular Courses
             </h2>
-            <p className="mt-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
-              Every course is designed to help participants stay safe and empower organizations to
-              meet global compliance with confidence.
-            </p>
-
-            <div className="mt-6 space-y-3">
-              {approachSteps.map((step) => (
-                <div key={step.title} className="approach-step-card rounded-xl p-3.5 sm:p-4 flex items-start gap-3.5">
-                  <span className="approach-check-badge w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-4 h-4 stroke-[3]" />
-                  </span>
-                  <div>
-                    <h3 className="text-sm sm:text-[15px] font-bold text-[#211859]">{step.title}</h3>
-                    <p className="text-xs sm:text-[13px] text-slate-600 mt-0.5">{step.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
 
-          {/* Right: Double-Ring Curved Arch + Floating Trust Pill */}
-          <div className="lg:col-span-6 flex justify-center">
-            <div className="relative w-full max-w-[330px] sm:max-w-[410px]">
-              <div className="approach-arch-outer aspect-square p-4 sm:p-6 flex items-center justify-center">
-                <div className="w-full h-full rounded-full overflow-hidden bg-white border-4 border-white/90 flex items-center justify-center shadow-inner">
-                  {approachImg ? (
-                    <img src={approachImg} alt="Cognisphere Training" className="w-full h-full object-cover" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {popularCourses.map((course) => (
+              <Link
+                key={course.title}
+                to={course.to}
+                className="popular-course-card group rounded-3xl p-4 sm:p-5 flex flex-col justify-between h-full"
+              >
+                  <span className="popular-top-bar" aria-hidden="true" />
+                <div>
+                  {/* Top Photo Box + Pass Rate Floating Badge (Matches Reference Layout!) */}
+                  <div className="relative h-44 rounded-2xl overflow-hidden bg-[#f4f1fb] border border-[#e8e2f5]">
+                    {course.img ? (
+                      <img
+                        src={course.img}
+                        alt={course.title}
+                        className="course-thumb-img w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center text-[#211859]/55 p-4 text-center">
+                        <Award className="w-8 h-8 text-[#E0B04A] mb-1.5" />
+                        <span className="text-[11px] font-semibold">Course Photo Slot</span>
+                      </div>
+                    )}
+
+                    {/* Subtle Right-Edge Brand Accent Curve */}
+                    <div
+                      aria-hidden="true"
+                      className={`absolute inset-y-0 right-0 w-3 bg-gradient-to-b ${course.accent} opacity-90`}
+                    />
+
+                    {/* Bottom-Left Pass Rate Badge */}
+                    <div className="absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-xl shadow-md border border-[#ece7f6] text-left leading-tight">
+                      <span className="block text-[11px] font-extrabold text-[#211859]">
+                        {course.passRate}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Course Title & Description */}
+                  <h3 className="mt-4 text-lg font-bold text-[#211859] group-hover:text-[#a62675] transition-colors leading-snug">
+                    {course.title}
+                  </h3>
+
+                  <p className="mt-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                    {course.desc}
+                  </p>
+                </div>
+
+                {/* Bottom Divider + Price (Shown when `price` is set; 1st Course has XXXX!) */}
+                <div className="mt-6 pt-4">
+                  <div className={`w-10 h-[3px] rounded-full bg-gradient-to-r ${course.accent} mb-3`} />
+
+                  {course.price ? (
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        Prices Start From
+                      </p>
+                      <div className="mt-1 flex items-center gap-1.5 text-2xl font-extrabold text-[#211859]">
+                        <UaeDirhamIcon />
+                        <span>{course.price}</span>
+                      </div>
+                    </div>
                   ) : (
-                    <div className="text-center p-6 flex flex-col items-center text-[#211859]/60">
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#a62675] group-hover:translate-x-1 transition-transform">
+                      <span>Explore Course</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </div>
                   )}
                 </div>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ================= PART 2: TOP COURSE ACCREDITATION (PURE WHITE) ================= */}
-      <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 border-t border-[#ece7f6]">
-        <div className="max-w-6xl mx-auto">
-
-          <div className="text-center mb-8 sm:mb-10">
-            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
-              SAFETY COURSES
-            </p>
-            <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-[#211859]">
-              Top Course Accreditation
-            </h2>
-          </div>
-
-          <Swiper
-            modules={[Autoplay, Pagination]}
-            loop
-            grabCursor
-            speed={2800}
-            autoplay={{ delay: 2800, disableOnInteraction: false, pauseOnMouseEnter: true }}
-            pagination={{ clickable: true }}
-            breakpoints={{
-              0: { slidesPerView: 1.2, spaceBetween: 14 },
-              640: { slidesPerView: 2, spaceBetween: 20 },
-              1024: { slidesPerView: 3, spaceBetween: 24 },
-            }}
-            className="courses-swiper"
-          >
-            {topCourses.map((course) => (
-              <SwiperSlide key={course.title}>
-                <div className="course-pro-card rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center h-full">
-                  
-                  {/* Top Accreditation Pill */}
-                  <span className="self-end text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#f3effa] text-[#a62675] border border-[#e5dcf5] mb-3">
-                    {course.tag}
-                  </span>
-
-                  {/* Logo Slot */}
-                  <div className="w-full h-24 rounded-xl bg-[#f8f7fc] border border-[#ece7f6] flex items-center justify-center p-3 mb-4">
-                    {course.img ? (
-                      <img src={course.img} alt={course.title} className="max-h-full max-w-[85%] object-contain" />
-                    ) : (
-                      <div className="flex flex-col items-center text-[#211859]/60">
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Global Cursor Glow Button */}
-                  <Link
-                    to={course.to}
-                    className="brand-glow-btn mt-auto w-full py-2.5 px-5 rounded-xl text-xs sm:text-sm font-semibold gap-1.5"
-                  >
-                    <span>Explore Courses</span><ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </SwiperSlide>
+              </Link>
             ))}
-          </Swiper>
+          </div>
 
         </div>
       </section>
 
-      {/* ================= PART 3: INTERACTIVE REGIONAL CONTACTS (PURE WHITE) ================= */}
-      <section className="w-full bg-white py-14 sm:py-16 px-4 sm:px-6 border-t border-[#ece7f6]">
+      {/* ================= PART 2: INTERACTIVE REGIONAL CONTACTS (PURE WHITE) ================= */}
+      <section className="w-full bg-white py-7 sm:py-10 px-4 sm:px-6 border-t border-[#ece7f6]">
         <div className="max-w-6xl mx-auto">
 
           <div className="text-center mb-6 sm:mb-8">

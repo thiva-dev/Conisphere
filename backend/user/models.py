@@ -144,3 +144,28 @@ class GoogleReview(models.Model):
 
     def __str__(self):
         return f"{self.reviewer_name} ({self.rating}★)"
+
+class OfferBanner(models.Model):
+    title = models.CharField(max_length=150, blank=True, default='Limited-Time Offer')
+    banner_image = models.TextField(blank=True, default='')  # Uploaded compressed image or URL
+    start_at = models.DateTimeField()
+    end_at = models.DateTimeField()
+    is_active = models.BooleanField(default=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-updated_at']
+        verbose_name = 'Offer Banner'
+        verbose_name_plural = 'Offer Banners'
+
+    @property
+    def is_currently_live(self):
+        now = timezone.now()
+        return bool(
+            self.is_active
+            and self.banner_image
+            and self.start_at <= now < self.end_at
+        )
+
+    def __str__(self):
+        return f"{self.title} ({self.start_at} -> {self.end_at})"

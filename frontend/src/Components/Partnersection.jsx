@@ -62,8 +62,8 @@ function Diamond() {
 function Partnersection() {
   return (
     /* Outer Wrapper: Box full width pogama centered-aa alavoda vaikum */
-    <section className="w-full py-10 sm:py-14 px-4 sm:px-6">
-      <div className="partners-box-bg relative max-w-6xl mx-auto rounded-2xl sm:rounded-3xl overflow-hidden px-5 sm:px-8 lg:px-10 py-9 sm:py-12">
+    <section className="w-full py-6 sm:py-8 px-4 sm:px-6">
+      <div className="partners-box-bg relative max-w-6xl mx-auto rounded-2xl sm:rounded-3xl overflow-hidden px-5 sm:px-8 lg:px-10 py-6 sm:py-9">
 
         {/* Magenta Glow */}
         <div

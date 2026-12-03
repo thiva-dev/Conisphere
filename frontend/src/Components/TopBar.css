@@ -1,13 +1,26 @@
 /* =========================================================
    TopBar Custom Styles (Matched to Cognisphere Logo Colors)
    ========================================================= */
-
 .topbar-surface {
   width: 100%;
-  background: linear-gradient(90deg, #161347 0%, #1e1b5e 50%, #241f6e 100%);
-  border-bottom: 1px solid rgba(168, 27, 112, 0.35);
+  background: linear-gradient(90deg, #1b1f2e 0%, #24293d 50%, #1d2233 100%);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.25);
+  max-height: 90px;
+  overflow: hidden;
+  transition:
+    max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease;
 }
 
+/* Solid Roll-In (No transparency bleed-through!) */
+.topbar-surface.is-hidden {
+  max-height: 0;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom-width: 0;
+  pointer-events: none;
+}
 /* Phone Button: Logo Royal Blue + Indigo Gradient */
 .topbar-phone-pill {
   background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);

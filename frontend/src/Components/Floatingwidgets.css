@@ -1,69 +1,5 @@
 /* =========================================================
-   Floating WhatsApp & Chatbot Icon (Right-Bottom Stack)
-   ========================================================= */
-
-/* Smooth Up-Down Floating Motion */
-.float-wa-btn {
-  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4);
-  animation: floatBob 3.2s ease-in-out infinite;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.float-wa-btn:hover {
-  transform: scale(1.08);
-  box-shadow: 0 12px 28px rgba(37, 211, 102, 0.55);
-}
-
-/* WhatsApp Green Sonar Pulse Ring */
-.float-wa-pulse {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 2px solid #25d366;
-  animation: waSonar 2.2s ease-out infinite;
-  pointer-events: none;
-}
-
-/* Chatbot Floating Button (Cognisphere Indigo -> Magenta Brand Theme) */
-.float-bot-btn {
-  background: linear-gradient(135deg, #211859 0%, #a62675 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 8px 22px rgba(33, 24, 89, 0.38);
-  animation: floatBob 3.2s ease-in-out 0.6s infinite; /* Slight delay for natural float */
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.float-bot-btn:hover {
-  transform: scale(1.08);
-  box-shadow: 0 12px 28px rgba(166, 38, 117, 0.48);
-}
-
-/* Desktop Hover Tooltip Pill */
-.float-label-pill {
-  opacity: 0;
-  transform: translateX(10px);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.group:hover .float-label-pill {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-@keyframes floatBob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-5px); }
-}
-
-@keyframes waSonar {
-  0%   { transform: scale(1); opacity: 0.75; }
-  100% { transform: scale(1.48); opacity: 0; }
-}
-
-/* =========================================================
-   Floating WhatsApp + Real-World AI Chatbot Drawer
+   Floating WhatsApp + Smooth Rotating AI Chatbot Drawer
    ========================================================= */
 
 .float-wa-btn {
@@ -91,13 +27,40 @@
   background: linear-gradient(135deg, #211859 0%, #a62675 100%);
   border: 1.5px solid rgba(255, 255, 255, 0.3);
   box-shadow: 0 8px 24px rgba(33, 24, 89, 0.42);
-  animation: floatBob 3.2s ease-in-out 0.6s infinite;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 
 .float-bot-btn:hover {
-  transform: scale(1.08);
+  transform: scale(1.07);
   box-shadow: 0 12px 28px rgba(166, 38, 117, 0.52);
+}
+
+/* Smooth Forward Rotate (Open) & Reverse Rotate (Close) Icons */
+.bot-swap-icon {
+  position: absolute;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.bot-swap-icon.icon-bot {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.bot-swap-icon.icon-x {
+  opacity: 0;
+  transform: rotate(-135deg) scale(0.35);
+}
+
+.float-bot-btn.is-open .icon-bot {
+  opacity: 0;
+  transform: rotate(135deg) scale(0.35);
+}
+
+.float-bot-btn.is-open .icon-x {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
 }
 
 .float-label-pill {
@@ -112,12 +75,35 @@
   transform: translateX(0);
 }
 
-/* AI Chat Window Container */
+/* AI Chat Window (Always Mounted -> Smooth Open AND Smooth Reverse-Close!) */
+/* AI Chat Window (Sits Above Button — Never Blocks Page When Closed!) */
 .ai-chat-window {
+  position: absolute;
+  bottom: 68px;
+  right: 0;
   background: #ffffff;
   border: 1.5px solid #e2daf3;
   box-shadow: 0 28px 65px rgba(18, 12, 52, 0.32);
-  animation: chatPopUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: bottom right;
+  opacity: 0;
+  transform: translateY(18px) scale(0.92);
+  pointer-events: none !important;
+  visibility: hidden;
+  transition:
+    opacity 0.26s ease,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.34s;
+}
+
+.ai-chat-window.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto !important;
+  visibility: visible;
+  transition:
+    opacity 0.26s ease,
+    transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
 }
 
 .ai-chat-header {
@@ -138,11 +124,6 @@
 @keyframes aiDotBounce {
   0%, 80%, 100% { transform: scale(0.6); opacity: 0.45; }
   40%           { transform: scale(1.1); opacity: 1; }
-}
-
-@keyframes chatPopUp {
-  from { opacity: 0; transform: translateY(16px) scale(0.96); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes floatBob {

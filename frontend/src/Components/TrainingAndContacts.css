@@ -1,43 +1,5 @@
-/* ================= PART 1: DOUBLE-RING ARCH & STEP CARDS ================= */
-.approach-arch-outer {
-  position: relative;
-  background: linear-gradient(135deg, #211859 0%, #5c2074 55%, #a62675 100%);
-  border-radius: 50% 50% 50% 0;
-  box-shadow: 0 24px 50px rgba(33, 24, 89, 0.2);
-}
 
-/* Subtle Offset Decorative Ring Behind Arch */
-.approach-arch-outer::before {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  border-radius: 50% 50% 50% 0;
-  border: 2px rgba(166, 38, 117, 0.35);
-  pointer-events: none;
-}
-
-.approach-arch-outer img {
-  transition: transform 0.5s ease;
-}
-
-.approach-arch-outer:hover img {
-  transform: scale(1.05);
-}
-
-/* Safety Green Tick Badge  */
-.approach-check-badge {
-  background: #ecfdf5;
-  color: #059669;
-  border: 1px solid #a7f3d0;
-  transition: all 0.25s ease;
-}
-
-.approach-step-card:hover .approach-check-badge {
-  background: #059669;
-  color: #ffffff;
-  border-color: #059669;
-}
-/* ================= PART 2: RICH COURSE CARDS SLIDER ================= */
+/* ================= PART 1: RICH COURSE CARDS SLIDER ================= */
 .courses-swiper {
   padding: 14px 4px 46px !important;
 }
@@ -68,7 +30,49 @@
   border-radius: 9999px;
   background: linear-gradient(90deg, #211859, #a62675);
 }
+/* ================= PART 2: OUR POPULAR COURSES (4-COL GRID + TOP HOVER LINE) ================= */
+.popular-course-card {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1.5px solid #e6e0f3;
+  box-shadow: 0 12px 30px rgba(33, 24, 89, 0.06);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
+}
 
+.popular-course-card:hover {
+  transform: translateY(-6px);
+  border-color: #a62675;
+  box-shadow: 0 22px 44px rgba(166, 38, 117, 0.14);
+}
+
+/* Spreading Indigo-to-Magenta Top Border Line on Hover */
+.popular-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #211859 0%, #a62675 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+  z-index: 2;
+}
+
+.popular-course-card:hover .popular-top-bar {
+  transform: scaleX(1);
+}
+
+.popular-course-card:hover .course-thumb-img {
+  transform: scale(1.05);
+}
+
+.course-thumb-img {
+  transition: transform 0.45s ease;
+}
 /* ================= PART 3: INTERACTIVE REGIONAL SUPPORT ================= */
 .region-filter-pill {
   background: #f8f7fc;

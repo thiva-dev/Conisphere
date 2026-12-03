@@ -59,3 +59,32 @@
   color: #a62675;
   transform: translateX(3px);
 }
+
+/* ================= UNIQUE PORTAL & PAYMENT BUTTONS ================= */
+.footer-portal-btn {
+  background: linear-gradient(135deg, #211859 0%, #4338ca 100%);
+  color: #ffffff;
+  border: 1px solid rgba(165, 180, 252, 0.35);
+  box-shadow: 0 8px 20px rgba(33, 24, 89, 0.24);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.footer-portal-btn:hover {
+  background: linear-gradient(135deg, #1a124a 0%, #a62675 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(166, 38, 117, 0.32);
+}
+
+.footer-payment-btn {
+  background: linear-gradient(135deg, #fcd34d 0%, #eab308 100%);
+  color: #211859;
+  border: 1px solid #d97706;
+  box-shadow: 0 8px 20px rgba(234, 179, 8, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.footer-payment-btn:hover {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(217, 119, 6, 0.38);
+}

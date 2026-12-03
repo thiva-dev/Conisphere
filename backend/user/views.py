@@ -10,8 +10,8 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 from .chatbot import generate_ai_chat_reply
 from .emails import send_enquiry_emails_async
-from .models import Batch, Enquiry,GoogleReview, GoogleReviewSummary,JobListing
-from .serializers import BatchPublicSerializer, EnquiryAdminSerializer,EnquiryCreateSerializer,GoogleReviewSerializer,JobListingSerializer
+from .models import Batch, Enquiry,GoogleReview, GoogleReviewSummary,JobListing,OfferBanner
+from .serializers import BatchPublicSerializer, EnquiryAdminSerializer,EnquiryCreateSerializer,GoogleReviewSerializer,JobListingSerializer,OfferBannerSerializer
 from django.conf import settings
 from .reviews_sync import sync_google_reviews_if_needed
 
@@ -374,3 +374,48 @@ class GoogleReviewsPublicView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+# =========================================================
+# 8. OFFER BANNER & LIVE COUNTDOWN APIs (Public + Admin)
+# =========================================================
+class PublicOfferBannerView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        now = timezone.now()
+        offer = (
+            OfferBanner.objects.filter(
+                is_active=True,
+                start_at__lte=now,
+                end_at__gt=now,
+            )
+            .exclude(banner_image='')
+            .first()
+        )
+        if not offer:
+            return Response({'active': False, 'offer': None}, status=status.HTTP_200_OK)
+
+        return Response({'active': True, 'offer': OfferBannerSerializer(offer).data}, status=status.HTTP_200_OK)
+
+
+class AdminOfferBannerView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        offer = OfferBanner.objects.first()
+        if not offer:
+            return Response({'offer': None}, status=status.HTTP_200_OK)
+        return Response({'offer': OfferBannerSerializer(offer).data}, status=status.HTTP_200_OK)
+
+    def post(self, request):
+        existing = OfferBanner.objects.first()
+        serializer = OfferBannerSerializer(existing, data=request.data) if existing else OfferBannerSerializer(data=request.data)
+        if serializer.is_valid():
+            offer = serializer.save()
+            return Response({'offer': OfferBannerSerializer(offer).data}, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    def delete(self, request):
+        OfferBanner.objects.all().delete()
+        return Response({'detail': 'Offer banner removed successfully.'}, status=status.HTTP_200_OK)

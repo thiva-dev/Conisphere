@@ -1,31 +1,47 @@
 /* =========================================================
-   PartnersSection Boxed Styles (PDF Theme: #211859 & #A62675)
+   PartnersSection Boxed Styles (Blended Light Lavender-Glass Theme)
    ========================================================= */
 
 .partners-box-bg {
-  background-color: #211859;
+  background-color: #f6f3fc;
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(135deg, #1b134a 0%, #211859 55%, #2a1754 100%);
+    radial-gradient(rgba(33, 24, 89, 0.055) 1px, transparent 1px),
+    linear-gradient(135deg, #f3eefb 0%, #ffffff 50%, #efe9fa 100%);
   background-size: 24px 24px, 100% 100%;
-  border: 1px solid rgba(224, 176, 74, 0.28);
-  box-shadow: 0 20px 45px rgba(33, 24, 89, 0.18);
+  border: 1.5px solid #e2daf3;
+  box-shadow:
+    0 18px 42px rgba(33, 24, 89, 0.07),
+    inset 0 2px 4px #ffffff;
 }
 
-/* Pulsing Magenta Glow Behind Partner Cards */
+/* Heading-ah Dark Navy (#211859)-kku automatic-aa maathum (No JSX edit needed!) */
+.partners-box-bg h2 {
+  color: #211859 !important;
+}
+
+/* Subtle Warm Magenta Ambient Aura Behind Cards */
 .partners-glow {
   background: radial-gradient(
     circle,
-    rgba(166, 38, 117, 0.42) 0%,
-    rgba(166, 38, 117, 0) 68%
+    rgba(166, 38, 117, 0.14) 0%,
+    rgba(33, 24, 89, 0.06) 40%,
+    rgba(166, 38, 117, 0) 70%
   );
   animation: partners-pulse 4.5s ease-in-out infinite;
 }
 
-/* Load-in Rise + Gentle Float */
+/* Clean White Partner Cards Popping Against Lavender Surface */
 .partner-card {
   opacity: 0;
+  border-left: 1px solid #ece7f6;
+  border-right: 1px solid #ece7f6;
+  border-bottom: 1px solid #ece7f6;
+  box-shadow: 0 10px 26px rgba(33, 24, 89, 0.08) !important;
   animation: partners-rise 0.75s ease forwards, partners-float 6s ease-in-out infinite;
+}
+
+.partner-card:hover {
+  box-shadow: 0 20px 40px rgba(166, 38, 117, 0.18) !important;
 }
 
 @keyframes partners-rise {
@@ -50,7 +66,7 @@
 
 @keyframes partners-pulse {
   0%, 100% {
-    opacity: 0.65;
+    opacity: 0.7;
     transform: translate(-50%, -50%) scale(1);
   }
   50% {
@@ -66,8 +82,6 @@
     opacity: 1;
   }
 }
-
-
 
 /* =========================================================
    LearnersSection Custom Styles (White BG + 3D Curve Turn)

@@ -46,29 +46,58 @@ function Heroslider() {
 
   // Future-la external link (https://...) or internal route (/contact) rendum work aaga helper
   const renderRedirectButton = (slide) => {
-    const isExternal = slide.redirectTo.startsWith('http');
-
     const btnClasses =
-      'hero-cta-btn inline-flex items-center gap-2 px-5 py-2.5 sm:px-7 sm:py-3 rounded-full text-xs sm:text-sm lg:text-base font-semibold tracking-wide cursor-pointer';
+      'hero-cta-btn inline-flex items-center gap-1.5 sm:gap-2.5 pl-2.5 pr-1 py-0.5 sm:pl-6 sm:pr-2.5 sm:py-2 lg:pl-7 lg:pr-3 lg:py-2.5 rounded-full text-[9.5px] sm:text-xs lg:text-sm font-extrabold tracking-wide cursor-pointer';
 
-    if (isExternal) {
+    const content = (
+      <>
+        <span>{slide.buttonText}</span>
+        <span className="hero-cta-arrow w-4 h-4 sm:w-7 sm:h-7 lg:w-8 lg:h-8 rounded-full flex items-center justify-center">
+          <ArrowRight className="w-2.5 h-2.5 sm:w-4 sm:h-4" />
+        </span>
+      </>
+    );
+
+    // 1. Book Your Seat -> Offer Popup Open Pannum
+    if (slide.redirectTo === '#open-popup' || slide.buttonText.toLowerCase().includes('book')) {
       return (
-        <a
-          href={slide.redirectTo}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent('open-register-popup'))}
           className={btnClasses}
         >
-          <span>{slide.buttonText}</span>
-          <ArrowRight className="w-4 h-4" />
+          {content}
+        </button>
+      );
+    }
+
+    // 2. Explore Courses -> Home Page Our Popular Courses-ku Scroll Pannum
+    if (slide.redirectTo === '#popular-courses' || slide.buttonText.toLowerCase().includes('explore')) {
+      return (
+        <button
+          type="button"
+          onClick={() =>
+            document.getElementById('popular-courses')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }
+          className={btnClasses}
+        >
+          {content}
+        </button>
+      );
+    }
+
+    // 3. External URL or Internal Route (e.g. /jobs)
+    if (slide.redirectTo.startsWith('http')) {
+      return (
+        <a href={slide.redirectTo} target="_blank" rel="noopener noreferrer" className={btnClasses}>
+          {content}
         </a>
       );
     }
 
     return (
       <Link to={slide.redirectTo} className={btnClasses}>
-        <span>{slide.buttonText}</span>
-        <ArrowRight className="w-4 h-4" />
+        {content}
       </Link>
     );
   };
@@ -79,22 +108,22 @@ function Heroslider() {
         modules={[Autoplay, EffectFade, Keyboard]}
         effect="fade"
         fadeEffect={{ crossFade: true }}
+        autoHeight={true}
         loop={true}
         speed={800}
         autoplay={{
-          delay: 4500,
+          delay: 4800,
           disableOnInteraction: false,
           pauseOnMouseEnter: true,
         }}
         keyboard={{ enabled: true }}
         onSwiper={setSwiperRef}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-        className="w-full h-[270px] sm:h-[390px] md:h-[460px] lg:h-[530px]"
+        className="w-full h-auto"
       >
         {slidesData.map((slide) => (
-          <SwiperSlide key={slide.id} className="relative w-full h-full">
-            
-            {/* 1. BANNER IMAGE SLOT (Image irundha <img> kaatum, illaati placeholder box kaatum) */}
+          <SwiperSlide key={slide.id} className="relative w-full overflow-hidden">
+
             {slide.image ? (
               <img
                 src={slide.image}
@@ -102,7 +131,7 @@ function Heroslider() {
                 className="hero-slide-img"
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center text-center px-6 bg-gradient-to-br from-[#1b144a] via-[#211859] to-[#3a1654]">
+              <div className="w-full min-h-[300px] sm:min-h-[420px] flex flex-col items-center justify-center text-center px-6 bg-gradient-to-br from-[#1b144a] via-[#211859] to-[#3a1654]">
                 <div className="border-2 border-dashed border-purple-300/35 rounded-2xl px-6 py-8 sm:px-14 sm:py-12 bg-white/5 backdrop-blur-sm max-w-xl w-full">
                   <ImageIcon className="w-8 h-8 sm:w-10 sm:h-10 text-purple-300/70 mx-auto mb-2.5" />
                   <p className="text-white font-semibold text-sm sm:text-lg">
@@ -115,9 +144,9 @@ function Heroslider() {
               </div>
             )}
 
-            {/* 2. BOTTOM GRADIENT & REDIRECT BUTTON OVERLAY */}
-            <div className="hero-bottom-overlay absolute inset-x-0 bottom-0 h-32 sm:h-40 flex items-end justify-center sm:justify-start pb-11 sm:pb-12 px-4 sm:px-10 lg:px-16 pointer-events-none">
-              <div className="pointer-events-auto">
+            {/* CENTERED ROLL-UP / ROLL-IN BUTTON OVERLAY */}
+            <div className="hero-bottom-overlay absolute inset-x-0 bottom-0 h-14 sm:h-32 flex items-end justify-center pb-5 sm:pb-12 px-4 pointer-events-none">
+              <div className="hero-cta-roll pointer-events-auto">
                 {renderRedirectButton(slide)}
               </div>
             </div>
@@ -127,26 +156,26 @@ function Heroslider() {
       </Swiper>
 
       {/* ================= CUSTOM LEFT / RIGHT GLASS ARROWS ================= */}
+      {/* CUSTOM LEFT / RIGHT GLASS ARROWS */}
       <button
         type="button"
         onClick={() => swiperRef?.slidePrev()}
-        className="hero-arrow-btn absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center cursor-pointer"
+        className="hero-arrow-btn absolute left-1.5 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 sm:w-11 sm:h-11 rounded-full flex items-center justify-center cursor-pointer"
         aria-label="Previous Slide"
       >
-        <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+        <ChevronLeft className="w-3.5 h-3.5 sm:w-6 sm:h-6" />
       </button>
 
       <button
         type="button"
         onClick={() => swiperRef?.slideNext()}
-        className="hero-arrow-btn absolute right-2.5 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center cursor-pointer"
+        className="hero-arrow-btn absolute right-1.5 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-6 h-6 sm:w-11 sm:h-11 rounded-full flex items-center justify-center cursor-pointer"
         aria-label="Next Slide"
       >
-        <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+        <ChevronRight className="w-3.5 h-3.5 sm:w-6 sm:h-6" />
       </button>
 
-      {/* ================= CUSTOM ANIMATED PAGINATION DOTS ================= */}
-      <div className="absolute bottom-3.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+      <div className="absolute bottom-1 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 sm:gap-2">
         {slidesData.map((slide, index) => (
           <button
             key={slide.id}

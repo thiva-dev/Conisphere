@@ -1,11 +1,49 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Briefcase, Calendar, LogIn } from 'lucide-react';
 import './TopBar.css';
 
 function TopBar() {
+ const [isHidden, setIsHidden] = useState(false);
+  const lastScrollY = useRef(0);
+  const lastToggleTime = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const now = Date.now();
+      const currentY = window.scrollY;
+
+      // Animation nadakkum podhu (380ms) scroll bounce-ah ignore pannum
+      if (now - lastToggleTime.current < 380) {
+        lastScrollY.current = currentY;
+        return;
+      }
+
+      const diff = currentY - lastScrollY.current;
+
+      if (currentY > 80 && diff > 10 && !isHidden) {
+        setIsHidden(true);
+        lastToggleTime.current = now;
+        lastScrollY.current = currentY;
+      } else if ((currentY <= 25 || diff < -10) && isHidden) {
+        setIsHidden(false);
+        lastToggleTime.current = now;
+        lastScrollY.current = currentY;
+      } else if (Math.abs(diff) > 5) {
+        lastScrollY.current = currentY;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isHidden]);
+
   return (
-    <div className="topbar-surface w-full text-slate-100 py-1.5 lg:py-2 px-3 sm:px-6 relative z-50">
+    <div
+      className={`topbar-surface w-full text-slate-100 py-1.5 lg:py-2 px-3 sm:px-6 ${
+        isHidden ? 'is-hidden' : ''
+      }`}
+    >
       <div className="max-w-7xl mx-auto w-full">
 
         {/* ================= DESKTOP VIEW (Laptop / Wide Screen) ================= */}
@@ -13,16 +51,18 @@ function TopBar() {
 
           {/* LEFT: Phone Number */}
           <a
-            href="tel:+919043133663"
+            href="tel:+971523764712"
             className="topbar-phone-pill inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md text-white font-semibold tracking-wide"
           >
             <span className="support-pulse-dot" title="Admissions Open"></span>
             <Phone className="w-3.5 h-3.5 text-sky-300" />
-            <span>+91 90431 33663</span>
+            <span>+971523764712</span>
           </a>
+
           <div>
-            <h6>We're Proud to be a NEBOSH Gold Learning Partner | Empowering Safety, Protecting Lives</h6>
+            <h6>We&apos;re Proud to be a NEBOSH Gold Learning Partner | Empowering Safety, Protecting Lives</h6>
           </div>
+
           {/* RIGHT: Job Listing | Upcoming batches | LMS Login */}
           <div className="flex items-center gap-4">
             <Link
@@ -48,7 +88,7 @@ function TopBar() {
               className="topbar-lms-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-slate-100 font-semibold"
             >
               <LogIn className="w-3.5 h-3.5 text-violet-300" />
-              <span>LMS Login </span>
+              <span>Admin Login </span>
             </Link>
           </div>
 

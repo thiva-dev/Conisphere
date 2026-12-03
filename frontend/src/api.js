@@ -176,3 +176,9 @@ export const fetchAdminJobs = () => apiClient.get('/admin/jobs/');
 export const createAdminJob = (data) => apiClient.post('/admin/jobs/', data);
 export const updateAdminJob = (id, data) => apiClient.patch(`/admin/jobs/${id}/`, data);
 export const deleteAdminJob = (id) => apiClient.delete(`/admin/jobs/${id}/`);
+
+// Offer Banner & Countdown APIs
+export const fetchPublicOffer = () => apiClient.get('/offer/');
+export const fetchAdminOffer = () => apiClient.get('/admin/offer/');
+export const saveAdminOffer = (data) => apiClient.post('/admin/offer/', data);
+export const deleteAdminOffer = () => apiClient.delete('/admin/offer/');

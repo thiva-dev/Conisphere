@@ -1,81 +1,100 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronDown, ChevronRight, Briefcase, X, ArrowRight, PhoneCall } from 'lucide-react';
+import {
+  ChevronDown, ChevronRight, X, ArrowRight, PhoneCall, MapPin, ShieldCheck, BookOpen,Briefcase
+} from 'lucide-react';
 import './Navbar.css';
 
-// Standard Dropdown Menus
-// Exact Dropdown Menus (Verified From Your Screenshots)
-const dropdownMenus = {
-  Locations: [
-    { label: 'Dubai', path: '/locations/dubai' },
-    { label: 'Abu Dhabi', path: '/locations/abu-dhabi' },
-    { label: 'Delhi', path: '/locations/delhi' },
-    { label: 'Mumbai', path: '/locations/mumbai' },
-    { label: 'Chennai', path: '/locations/chennai' },
-    { label: 'Bangalore', path: '/locations/bangalore' },
-    { label: 'Hyderabad', path: '/locations/hyderabad' },
-    { label: 'Kochi', path: '/locations/kochi' },
-    { label: 'Kolkata', path: '/locations/kolkata' },
-    { label: 'Pune', path: '/locations/pune' },
-    { label: 'Patna', path: '/locations/patna' },
-    { label: 'Coimbatore', path: '/locations/coimbatore' },
-    { label: 'Madurai', path: '/locations/madurai' },
-    { label: 'Trichy', path: '/locations/trichy' },
-  ],
-  'Corporate Trainings': [
-    { label: 'Workplace First Aid Training', path: '/corporate-trainings/workplace-first-aid' },
-    { label: 'Asbestos Awareness Course (Category A)', path: '/corporate-trainings/asbestos-awareness' },
-    { label: 'Working at Height', path: '/corporate-trainings/working-at-height' },
-    { label: 'Fire Warden (Fire Marshal) Training', path: '/corporate-trainings/fire-warden' },
-    { label: 'Fire Safety Awareness', path: '/corporate-trainings/fire-safety-awareness' },
-    { label: 'General Safety Awareness', path: '/corporate-trainings/general-safety-awareness' },
-    { label: 'International Program for Real Estate Management', path: '/corporate-trainings/real-estate-management' },
-    { label: 'Control of Substances Hazardous to Health (COSHH)', path: '/corporate-trainings/coshh' },
-    { label: 'Working in Confined Spaces', path: '/corporate-trainings/confined-spaces' },
-    { label: 'Fire Risk Assessment Training', path: '/corporate-trainings/fire-risk-assessment' },
-  ],
-  Services: [
-    { label: 'Facilities Management', path: '/services/facilities-management' },
-    { label: 'Health and Safety', path: '/services/health-and-safety' },
-    { label: 'Property Management', path: '/services/property-management' },
-    { label: 'Community Association Management', path: '/services/community-association-management' },
-    { label: 'Compliance', path: '/services/compliance' },
-    { label: 'Recruitment and Staffing', path: '/services/recruitment-and-staffing' },
-  ],
-};
+// 1. REAL IMAGE TAG PATHS (Inga unga Logo & NEBOSH Gold Badge image paths podunga!)
+const companyLogoImg = '/Pictures/Logo-0.png';
+const neboshBadgeImg = '/Pictures/Nebosh-logo-Horizontal.webp';
 
-
-
-// Exact Courses Tree 
-const coursesTree = [
+// 2. ONLY 4 COURSES (NEBOSH, OSHA, IOSH, Highfield International — Compact & With Full Forms!)
+const coursesMegaData = [
   {
-    label: 'NEBOSH',
-    children: [
-      { label: 'NEBOSH IGC', path: '/courses/nebosh-igc' },
-      { label: 'NEBOSH HSW', path: '/courses/nebosh-hsw' },
-    ],
-  },
-  {
-    label: 'OSHA',
-    children: [
-      { label: 'OSHA 30hrs General Industry', path: '/courses/osha-30-general' },
-      { label: 'OSHA 10hrs General Industry', path: '/courses/osha-10-general' },
-      { label: 'OSHA 30hrs Construction Industry', path: '/courses/osha-30-construction' },
-      { label: 'OSHA 10hrs Construction Industry', path: '/courses/osha-10-construction' },
-    ],
-  },
-  {
-    label: 'IOSH',
-    children: [
-      { label: 'IOSH Managing Safely', path: '/courses/iosh-managing-safely' },
-    ],
-  },
-  {
-    label: 'Highfield International',
-    children: [
+    key: 'NEBOSH',
+    title: 'NEBOSH',
+    subtitle: 'National Examination Board in Occupational Safety and Health (Gold Partner 1844)',
+    columns: [
       {
-        label: 'Level 4 Award',
-        children: [
+        heading: 'NEBOSH Certifications',
+        items: [
+          {
+            label: 'NEBOSH IGC',
+            fullForm: 'International General Certificate in Occupational Health and Safety',
+            path: '/courses/nebosh-igc',
+          },
+          {
+            label: 'NEBOSH HSW',
+            fullForm: 'Health and Safety at Work Award',
+            path: '/courses/nebosh-hsw',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'OSHA',
+    title: 'OSHA',
+    subtitle: 'Occupational Safety and Health Administration (USA Standards)',
+    columns: [
+      {
+        heading: 'General Industry',
+        items: [
+          {
+            label: 'OSHA 30hrs General Industry',
+            fullForm: 'Occupational Safety & Health Administration – 30-Hr General Track',
+            path: '/courses/osha-30-general',
+          },
+          {
+            label: 'OSHA 10hrs General Industry',
+            fullForm: 'Occupational Safety & Health Administration – 10-Hr Foundation',
+            path: '/courses/osha-10-general',
+          },
+        ],
+      },
+      {
+        heading: 'Construction Industry',
+        items: [
+          {
+            label: 'OSHA 30hrs Construction Industry',
+            fullForm: 'Occupational Safety & Health Administration – 30-Hr Site Safety',
+            path: '/courses/osha-30-construction',
+          },
+          {
+            label: 'OSHA 10hrs Construction Industry',
+            fullForm: 'Occupational Safety & Health Administration – 10-Hr Site Essentials',
+            path: '/courses/osha-10-construction',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'IOSH',
+    title: 'IOSH',
+    subtitle: 'Institution of Occupational Safety and Health (Approved Provider 5331)',
+    columns: [
+      {
+        heading: 'Management & Supervisory Track',
+        items: [
+          {
+            label: 'IOSH Managing Safely',
+            fullForm: 'Institution of Occupational Safety and Health – Practical Workplace Risk Management',
+            path: '/courses/iosh-managing-safely',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'Highfield International',
+    title: 'Highfield International',
+    subtitle: 'UK Ofqual-Regulated Qualifications (Approved Centre No. 37570)',
+    columns: [
+      {
+        heading: 'Level 4 Award',
+        items: [
           { label: 'Health and Safety in the Workplace', path: '/courses/highfield-l4-health-safety' },
           { label: 'Food Safety Management for Manufacturing', path: '/courses/highfield-l4-food-manufacturing' },
           { label: 'HACCP Management for Catering', path: '/courses/highfield-l4-haccp-catering' },
@@ -83,8 +102,8 @@ const coursesTree = [
         ],
       },
       {
-        label: 'Level 3 Award',
-        children: [
+        heading: 'Level 3 Award',
+        items: [
           { label: 'Delivering Training – IADT', path: '/courses/highfield-l3-iadt' },
           { label: 'HACCP for Catering', path: '/courses/highfield-l3-haccp-catering' },
           { label: 'HACCP for Food Manufacturing', path: '/courses/highfield-l3-haccp-manufacturing' },
@@ -92,8 +111,8 @@ const coursesTree = [
         ],
       },
       {
-        label: 'Level 2 Award',
-        children: [
+        heading: 'Level 2 Award',
+        items: [
           { label: 'Risk Assessment', path: '/courses/highfield-l2-risk-assessment' },
           { label: 'Fire Safety', path: '/courses/highfield-l2-fire-safety' },
           { label: 'Control of Substances Hazardous to Health (COSHH)', path: '/courses/highfield-l2-coshh' },
@@ -101,300 +120,254 @@ const coursesTree = [
       },
     ],
   },
-  {
-    label: 'National Diploma',
-    children: [
-      { label: 'Post Diploma', path: '/courses/post-diploma' },
-      { label: 'Advanced Diploma', path: '/courses/advanced-diploma' },
+];
+
+// 3. SYMMETRICAL LOCATIONS DATA (UAE Flagship + Balanced 3x4 India Grid)
+const uaeLocations = [
+  { label: 'Dubai', tag: 'UAE HQ', path: '/locations/dubai' },
+  { label: 'Abu Dhabi', tag: 'UAE Hub', path: '/locations/abu-dhabi' },
+];
+
+const indiaLocations = [
+  { label: 'Delhi', path: '/locations/delhi' },
+  { label: 'Mumbai', path: '/locations/mumbai' },
+  { label: 'Chennai', path: '/locations/chennai' },
+  { label: 'Bangalore', path: '/locations/bangalore' },
+  { label: 'Hyderabad', path: '/locations/hyderabad' },
+  { label: 'Kochi', path: '/locations/kochi' },
+  { label: 'Kolkata', path: '/locations/kolkata' },
+  { label: 'Pune', path: '/locations/pune' },
+  { label: 'Patna', path: '/locations/patna' },
+  { label: 'Coimbatore', path: '/locations/coimbatore' },
+  { label: 'Madurai', path: '/locations/madurai' },
+  { label: 'Trichy', path: '/locations/trichy' },
+];
+
+// 4. CORPORATE TRAININGS & SERVICES DATA
+const simpleMegaMenus = {
+  'Corporate Trainings': {
+    title: 'Corporate Trainings',
+    desc: 'Deliver tailored workplace safety workshops directly to your workforce and leadership teams.',
+    groups: [
       {
-        label: 'Diploma',
-        children: [
-          { label: 'Fire and Industrial Safety', path: '/courses/diploma-fire-industrial-safety' },
-          { label: 'Fire and Safety', path: '/courses/diploma-fire-safety' },
+        heading: 'Emergency & Fire Safety',
+        items: [
+          { label: 'Workplace First Aid Training', path: '/corporate-trainings/workplace-first-aid' },
+          { label: 'Fire Warden (Fire Marshal) Training', path: '/corporate-trainings/fire-warden' },
+          { label: 'Fire Safety Awareness', path: '/corporate-trainings/fire-safety-awareness' },
+          { label: 'Fire Risk Assessment Training', path: '/corporate-trainings/fire-risk-assessment' },
+        ],
+      },
+      {
+        heading: 'High-Risk Operations',
+        items: [
+          { label: 'Working at Height', path: '/corporate-trainings/working-at-height' },
+          { label: 'Working in Confined Spaces', path: '/corporate-trainings/confined-spaces' },
+          { label: 'Asbestos Awareness Course (Category A)', path: '/corporate-trainings/asbestos-awareness' },
+        ],
+      },
+      {
+        heading: 'Compliance & Management',
+        items: [
+          { label: 'Control of Substances Hazardous to Health (COSHH)', path: '/corporate-trainings/coshh' },
+          { label: 'General Safety Awareness', path: '/corporate-trainings/general-safety-awareness' },
+          { label: 'International Program for Real Estate Management', path: '/corporate-trainings/real-estate-management' },
         ],
       },
     ],
   },
-  {
-    label: 'ISO',
-    children: [
-      { label: 'ISO 9001:2015 QMS', path: '/courses/iso-9001-qms' },
-      { label: 'ISO 14001:2015 EMS', path: '/courses/iso-14001-ems' },
-      { label: 'ISO 45001:2018 OHSMS', path: '/courses/iso-45001-ohsms' },
+  Services: {
+    title: 'Consultancy & Services',
+    desc: 'Practical and cost-effective operational compliance solutions backed by experienced HSE professionals.',
+    groups: [
+      {
+        heading: 'Operations & Facilities',
+        items: [
+          { label: 'Facilities Management', path: '/services/facilities-management' },
+          { label: 'Property Management', path: '/services/property-management' },
+        ],
+      },
+      {
+        heading: 'Safety & Governance',
+        items: [
+          { label: 'Health and Safety', path: '/services/health-and-safety' },
+          { label: 'Compliance', path: '/services/compliance' },
+        ],
+      },
+      {
+        heading: 'Community & Talent',
+        items: [
+          { label: 'Community Association Management', path: '/services/community-association-management' },
+          { label: 'Recruitment and Staffing', path: '/services/recruitment-and-staffing' },
+        ],
+      },
     ],
   },
-  {
-    label: 'BCSP',
-    children: [
-      { label: 'Associate Safety Professional (ASP)', path: '/courses/bcsp-asp' },
-      { label: 'Certified Safety Professional (CSP)', path: '/courses/bcsp-csp' },
-    ],
-  },
-];
+};
 
 function Navbar() {
-  const [openDropdown, setOpenDropdown] = useState(null);
-  const [activeCourseL1, setActiveCourseL1] = useState(null);
-  const [activeCourseL2, setActiveCourseL2] = useState(null);
+  const [openMenu, setOpenMenu] = useState(null);
+  const [lastMenu, setLastMenu] = useState('Courses');
+  const [activeCourseKey, setActiveCourseKey] = useState('NEBOSH');
+
+  const [logoFailed, setLogoFailed] = useState(false);
+  const [badgeFailed, setBadgeFailed] = useState(false);
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState(null);
   const [mobileCourseL1, setMobileCourseL1] = useState(null);
   const [mobileCourseL2, setMobileCourseL2] = useState(null);
 
-  const navRef = useRef(null);
+  const closeTimerRef = useRef(null);
 
   useEffect(() => {
-    const closeOutside = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
-        setOpenDropdown(null);
-        setActiveCourseL1(null);
-        setActiveCourseL2(null);
-      }
-    };
-    document.addEventListener('mousedown', closeOutside);
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => {
-      document.removeEventListener('mousedown', closeOutside);
-      document.body.style.overflow = '';
-    };
+    return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
+  // Smooth Hover Handlers (Zero flicker!)
+  const handleMenuHoverOpen = (name) => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setLastMenu(name);
+    setOpenMenu(name);
+  };
+
+  const handleHeaderMouseLeave = () => {
+    closeTimerRef.current = setTimeout(() => {
+      setOpenMenu(null);
+    }, 130);
+  };
+
+  const handleHeaderMouseEnter = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+  };
+
   const closeAll = () => {
+    setOpenMenu(null);
     setMobileOpen(false);
     setMobileAccordion(null);
     setMobileCourseL1(null);
     setMobileCourseL2(null);
-    setOpenDropdown(null);
-    setActiveCourseL1(null);
-    setActiveCourseL2(null);
   };
 
-  const toggleDesktopMenu = (menuName) => {
-    setOpenDropdown((prev) => (prev === menuName ? null : menuName));
-    setActiveCourseL1(null);
-    setActiveCourseL2(null);
-  };
+  const activeCourseObj =
+    coursesMegaData.find((c) => c.key === activeCourseKey) || coursesMegaData[0];
+  const displayMenu = openMenu || lastMenu;
 
   return (
     <>
-      <header ref={navRef} className="navbar-glass sticky top-0 z-40 w-full">
+      {/* Dark Backdrop when Mega Curtain is Open */}
+      <div
+        onClick={() => setOpenMenu(null)}
+        className={`hidden lg:block mega-backdrop ${openMenu ? 'is-open' : ''}`}
+      />
+
+      <header
+        onMouseEnter={handleHeaderMouseEnter}
+        onMouseLeave={handleHeaderMouseLeave}
+        className="navbar-glass sticky top-0 z-40 w-full"
+      >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between h-16 lg:h-20 gap-2">
 
-         
-  {/* Logo Placeholders */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <Link to="/" onClick={closeAll}>
-              <div className="w-36 sm:w-40 h-10 lg:h-11 flex items-center">
+          {/* LEFT: REAL <img> TAGS FOR COMPANY LOGO & NEBOSH GOLD BADGE */}
+          <div className="flex items-center gap-3 shrink-0">
+            <Link to="/" onClick={closeAll} className="flex items-center">
+              {!logoFailed && companyLogoImg ? (
                 <img
-                    src="/Pictures/Logo-0.png"
-                    alt="Cognisphere Management and Consultancy"
-                    className="h-13 sm:h-13 lg:h-16 w-60"
+                  src={companyLogoImg}
+                  alt="Cognisphere Management and Consultancy"
+                  onError={() => setLogoFailed(true)}
+                  className="h-10 lg:h-12 w-auto max-w-[175px] object-contain"
                 />
-              </div>
+              ) : (
+                <div className="w-36 sm:w-40 h-10 lg:h-11 border-2 border-dashed border-[#c7bce4] rounded-lg bg-[#f8f7fc] flex items-center justify-center text-xs font-semibold text-[#211859]/60">
+                  Company Logo
+                </div>
+              )}
             </Link>
 
-            <div className="hidden xl:flex w-23 h-15 items-center justify-center">
+            <div className="hidden xl:flex items-center">
+              {!badgeFailed && neboshBadgeImg ? (
                 <img
-                src="/Pictures/Nebosh-logo-Horizontal.webp"
-                alt="NEBOSH Gold Learning Partner"
-                className="h-15 w-auto object-contain"
+                  src={neboshBadgeImg}
+                  alt="NEBOSH Gold Learning Partner 1844"
+                  onError={() => setBadgeFailed(true)}
+                  className="h-10 lg:h-11 w-auto max-w-[120px] object-contain"
                 />
+              ) : (
+                <div className="w-24 h-11 border-2 border-dashed border-amber-400/70 rounded-lg bg-amber-50/60 flex items-center justify-center text-[11px] font-semibold text-amber-700">
+                  NEBOSH Gold
+                </div>
+              )}
             </div>
           </div>
 
-          {/* CENTER: Desktop Navigation (>= 1024px) */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[13px] xl:text-[14px] font-medium">
-            <Link to="/" onClick={closeAll} className="nav-link-item px-2.5 py-2">Home</Link>
-
-            <Link to="/jobs" onClick={closeAll} className="nav-jobs-pill inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs xl:text-[13px] font-semibold mx-0.5">
-              <Briefcase className="w-3.5 h-3.5 text-[#a62675]" />
-              <span>Jobs</span>
+          {/* CENTER: EXACT ORDER — Hover triggers smooth curtain roll! */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 text-[13.5px] xl:text-[14px] font-medium">
+            <Link
+              to="/"
+              onMouseEnter={() => setOpenMenu(null)}
+              onClick={closeAll}
+              className="nav-link-item px-2.5 py-2"
+            >
+              Home
             </Link>
 
-            <Link to="/about" onClick={closeAll} className="nav-link-item px-2.5 py-2">About</Link>
-
-            {/* 1. Locations Dropdown */}
-            <div className="relative">
+            {['Courses', 'Locations', 'Corporate Trainings', 'Services'].map((menuName) => (
               <button
+                key={menuName}
                 type="button"
-                onClick={() => toggleDesktopMenu('Locations')}
+                onMouseEnter={() => handleMenuHoverOpen(menuName)}
+                onClick={() => handleMenuHoverOpen(menuName)}
                 className={`nav-link-item inline-flex items-center gap-1 px-2.5 py-2 cursor-pointer whitespace-nowrap ${
-                  openDropdown === 'Locations' ? 'text-[#a62675]' : ''
+                  openMenu === menuName ? 'is-active' : ''
                 }`}
               >
-                <span>Locations</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openDropdown === 'Locations' ? 'rotate-180 text-[#a62675]' : ''}`} />
-              </button>
-
-              {openDropdown === 'Locations' && (
-                <div className="nav-dropdown-card absolute left-0 mt-3 w-64 rounded-2xl py-2 z-50">
-                  {dropdownMenus.Locations.map((item) => (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      onClick={closeAll}
-                      className="flex items-center justify-between px-4 py-2 text-sm text-[#1e1b4b] hover:bg-[#f3effa] hover:text-[#a62675] font-medium"
-                    >
-                      <span>{item.label}</span>
-                      <ArrowRight className="w-3.5 h-3.5 opacity-40" />
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* 2. EXACT 3-LEVEL CASCADING COURSES DROPDOWN (Left Flyout Format!) */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => toggleDesktopMenu('Courses')}
-                className={`nav-link-item inline-flex items-center gap-1 px-2.5 py-2 cursor-pointer whitespace-nowrap ${
-                  openDropdown === 'Courses' ? 'text-[#a62675]' : ''
-                }`}
-              >
-                <span>Courses</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openDropdown === 'Courses' ? 'rotate-180 text-[#a62675]' : ''}`} />
-              </button>
-
-              {openDropdown === 'Courses' && (
-                <div className="nav-dropdown-card absolute left-0 mt-3 w-56 rounded-2xl py-2 z-50">
-                  {coursesTree.map((cat) => {
-                    const isL1Open = activeCourseL1 === cat.label;
-                    return (
-                      <div
-                        key={cat.label}
-                        className="relative"
-                        onMouseEnter={() => { setActiveCourseL1(cat.label); setActiveCourseL2(null); }}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => { setActiveCourseL1(cat.label); setActiveCourseL2(null); }}
-                          className={`w-full flex items-center justify-between px-4 py-2.5 text-left text-sm font-medium transition-colors cursor-pointer ${
-                            isL1Open
-                              ? 'bg-[#f3effa] text-[#a62675] font-semibold'
-                              : 'text-[#1e1b4b] hover:bg-[#f3effa] hover:text-[#a62675]'
-                          }`}
-                        >
-                          <span>{cat.label}</span>
-                          <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${isL1Open ? 'text-[#a62675]' : 'text-slate-400'}`} />
-                        </button>
-
-                        {/* LEVEL 2 FLYOUT (Opens to the Left cleanly!) */}
-                        {isL1Open && cat.children && (
-                          <div className="absolute right-full top-0 pr-1.5 z-50">
-                            <div className="nav-flyout-card w-60 rounded-2xl py-2">
-                              {cat.children.map((sub) => {
-                                const hasL3 = Array.isArray(sub.children);
-                                const isL2Open = activeCourseL2 === sub.label;
-
-                                if (!hasL3) {
-                                  return (
-                                    <Link
-                                      key={sub.label}
-                                      to={sub.path}
-                                      onClick={closeAll}
-                                      className="block px-4 py-2.5 text-[13.5px] font-medium text-[#1e1b4b] hover:bg-[#f3effa] hover:text-[#a62675] transition-colors"
-                                    >
-                                      {sub.label}
-                                    </Link>
-                                  );
-                                }
-
-                                return (
-                                  <div
-                                    key={sub.label}
-                                    className="relative"
-                                    onMouseEnter={() => setActiveCourseL2(sub.label)}
-                                  >
-                                    <button
-                                      type="button"
-                                      onClick={() => setActiveCourseL2(sub.label)}
-                                      className={`w-full flex items-center justify-between px-4 py-2.5 text-left text-[13.5px] font-medium transition-colors cursor-pointer ${
-                                        isL2Open
-                                          ? 'bg-[#f3effa] text-[#a62675] font-semibold'
-                                          : 'text-[#1e1b4b] hover:bg-[#f3effa] hover:text-[#a62675]'
-                                      }`}
-                                    >
-                                      <span>{sub.label}</span>
-                                      <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${isL2Open ? 'text-[#a62675]' : 'text-slate-400'}`} />
-                                    </button>
-
-                                    {/* LEVEL 3 FLYOUT (Opens to the Left of Level 2!) */}
-                                    {isL2Open && (
-                                      <div className="absolute right-full top-0 pr-1.5 z-50">
-                                        <div className="nav-flyout-card w-64 rounded-2xl py-2">
-                                          {sub.children.map((leaf) => (
-                                            <Link
-                                              key={leaf.label}
-                                              to={leaf.path}
-                                              onClick={closeAll}
-                                              className="block px-4 py-2.5 text-[13px] font-medium text-[#1e1b4b] hover:bg-[#f3effa] hover:text-[#a62675] transition-colors leading-snug"
-                                            >
-                                              {leaf.label}
-                                            </Link>
-                                          ))}
-                                        </div>
-                                      </div>
-                                    )}
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* 3. Corporate Trainings & Services Dropdowns */}
-            {['Corporate Trainings', 'Services'].map((menu) => (
-              <div key={menu} className="relative">
-                <button
-                  type="button"
-                  onClick={() => toggleDesktopMenu(menu)}
-                  className={`nav-link-item inline-flex items-center gap-1 px-2.5 py-2 cursor-pointer whitespace-nowrap ${
-                    openDropdown === menu ? 'text-[#a62675]' : ''
+                <span>{menuName}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                    openMenu === menuName ? 'rotate-180 text-[#a62675]' : ''
                   }`}
-                >
-                  <span>{menu}</span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${openDropdown === menu ? 'rotate-180 text-[#a62675]' : ''}`} />
-                </button>
-
-                {openDropdown === menu && (
-                  <div className="nav-dropdown-card absolute left-0 mt-3 w-60 rounded-2xl py-2 z-50">
-                    {dropdownMenus[menu].map((item) => (
-                      <Link
-                        key={item.path}
-                        to={item.path}
-                        onClick={closeAll}
-                        className="flex items-center justify-between px-4 py-2 text-sm text-[#1e1b4b] hover:bg-[#f3effa] hover:text-[#a62675] font-medium"
-                      >
-                        <span>{item.label}</span>
-                        <ArrowRight className="w-3.5 h-3.5 opacity-40" />
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
+                />
+              </button>
             ))}
 
-            <Link to="/blogs" onClick={closeAll} className="nav-link-item px-2.5 py-2">Blogs</Link>
+            <Link
+              to="/about"
+              onMouseEnter={() => setOpenMenu(null)}
+              onClick={closeAll}
+              className="nav-link-item px-2.5 py-2"
+            >
+              About
+            </Link>
+
+            <Link
+              to="/blogs"
+              onMouseEnter={() => setOpenMenu(null)}
+              onClick={closeAll}
+              className="nav-link-item px-2.5 py-2"
+            >
+              Blogs
+            </Link>
           </nav>
 
-          {/* RIGHT: Desktop Contact CTA + Mobile Hamburger */}
+          {/* RIGHT: Contact Us CTA + Mobile Hamburger */}
           <div className="flex items-center shrink-0">
-            <Link to="/contact" onClick={closeAll} className="nav-contact-cta hidden lg:inline-flex px-5 py-2.5 rounded-full text-sm font-semibold">
+            <Link
+              to="/contact"
+              onMouseEnter={() => setOpenMenu(null)}
+              onClick={closeAll}
+              className="nav-contact-cta hidden lg:inline-flex px-5 py-2.5 rounded-full text-sm font-semibold"
+            >
               Contact Us
             </Link>
 
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className={`flex lg:hidden flex-col items-center justify-center hamburger-btn ${mobileOpen ? 'is-open' : ''}`}
+              className={`flex lg:hidden flex-col items-center justify-center hamburger-btn ${
+                mobileOpen ? 'is-open' : ''
+              }`}
               aria-label="Toggle Menu"
             >
               <span className="hamburger-line line-top"></span>
@@ -404,33 +377,337 @@ function Navbar() {
           </div>
 
         </div>
+
+        {/* =================================================================
+            60FPS GPU CURTAIN MEGA MENU (COMPACT UAE LUXURY EDITION)
+           ================================================================= */}
+        <div className={`hidden lg:block mega-curtain-shell ${openMenu ? 'is-open' : ''}`}>
+          <div key={displayMenu} className="mega-animate-body max-w-7xl mx-auto px-6 py-5">
+
+            {/* A. COMPACT COURSES MEGA MENU (ONLY 4 BOARDS + FULL FORMS + HIGHFIELD 3 COLUMNS) */}
+            {displayMenu === 'Courses' && (
+              <div className="grid grid-cols-12 gap-6 items-start">
+
+                {/* Left 4 Course Boards */}
+                <div className="col-span-3 space-y-1 pr-2">
+                  <p className="text-[10.5px] font-bold uppercase tracking-widest text-[#E0B04A] mb-2">
+                    Accredited Courses
+                  </p>
+                  {coursesMegaData.map((cat) => (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      onMouseEnter={() => setActiveCourseKey(cat.key)}
+                      onClick={() => setActiveCourseKey(cat.key)}
+                      className={`mega-cat-btn w-full flex items-center justify-between px-3 py-2 rounded-r-xl text-left text-[13.5px] font-semibold cursor-pointer ${
+                        activeCourseKey === cat.key ? 'is-active' : ''
+                      }`}
+                    >
+                      <span>{cat.title}</span>
+                      <ChevronRight className={`w-4 h-4 ${activeCourseKey === cat.key ? 'text-[#E0B04A]' : 'opacity-40'}`} />
+                    </button>
+                  ))}
+                </div>
+
+                {/* Right Compact Details Panel */}
+                <div className="col-span-9 mega-col-divider pl-6">
+                  <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-white/10">
+                    <div>
+                      <h3 className="text-base font-bold text-white flex items-center gap-2">
+                        <BookOpen className="w-4 h-4 text-[#E0B04A]" />
+                        <span>{activeCourseObj.title}</span>
+                      </h3>
+                      <p className="text-[11.5px] text-purple-200/80">{activeCourseObj.subtitle}</p>
+                    </div>
+
+                    <Link
+                      to="/upcoming-batches"
+                      onClick={closeAll}
+                      className="text-[11px] font-bold px-3.5 py-1.5 rounded-full bg-[#a62675] hover:bg-[#be2d86] text-white transition-colors shrink-0"
+                    >
+                      Live Online Batches &rarr;
+                    </Link>
+                  </div>
+
+                  <div
+                    className={`grid gap-4 ${
+                      activeCourseObj.columns.length === 3 ? 'grid-cols-3' : 'grid-cols-2'
+                    }`}
+                  >
+                    {activeCourseObj.columns.map((col, cIdx) => (
+                      <div key={col.heading} className={cIdx > 0 ? 'mega-col-divider pl-4' : ''}>
+                        <p className="text-[10.5px] font-bold uppercase tracking-widest text-[#E0B04A] mb-2">
+                          {col.heading}
+                        </p>
+                        <div className="space-y-1.5">
+                          {col.items.map((item) => (
+                            <Link
+                              key={item.path}
+                              to={item.path}
+                              onClick={closeAll}
+                              className="mega-course-link block rounded-lg px-3 py-2 group"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-[13px] font-bold text-white group-hover:text-amber-300 transition-colors leading-tight">
+                                  {item.label}
+                                </span>
+                                <ArrowRight className="w-3 h-3 text-purple-300 opacity-60 group-hover:opacity-100 shrink-0" />
+                              </div>
+                              {item.fullForm && (
+                                <p className="text-[11px] text-purple-200/75 mt-0.5 leading-snug">
+                                  {item.fullForm}
+                                </p>
+                              )}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+              </div>
+            )}
+
+            {/* B. BALANCED SYMMETRICAL LOCATIONS MEGA MENU (UAE Flagship + 3x4 India Grid) */}
+            {displayMenu === 'Locations' && (
+              <div className="grid grid-cols-12 gap-6 items-start">
+
+                {/* Left: UAE Flagship Hubs */}
+                <div className="col-span-4 pr-2 space-y-3">
+                  <div>
+                    <div className="w-9 h-0.5 bg-[#E0B04A] mb-2" />
+                    <h3 className="text-lg font-bold text-white">Global &amp; UAE Hubs</h3>
+                    <p className="text-[11.5px] text-purple-200/80 mt-0.5">
+                      100% Live Interactive HSE Classes across Middle East &amp; India.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5 pt-1">
+                    {uaeLocations.map((uae) => (
+                      <Link
+                        key={uae.path}
+                        to={uae.path}
+                        onClick={closeAll}
+                        className="uae-hub-card rounded-xl p-3 flex flex-col justify-between group"
+                      >
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                          {uae.tag}
+                        </span>
+                        <span className="mt-1 text-sm font-bold text-white flex items-center justify-between">
+                          {uae.label}
+                          <ArrowRight className="w-3.5 h-3.5 text-amber-300 group-hover:translate-x-0.5 transition-transform" />
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Right: Balanced 3x4 India Training Centres Grid */}
+                <div className="col-span-8 mega-col-divider pl-6">
+                  <p className="text-[10.5px] font-bold uppercase tracking-widest text-[#E0B04A] mb-3">
+                    India Training Centres (12 Cities)
+                  </p>
+                  <div className="grid grid-cols-3 gap-2.5">
+                    {indiaLocations.map((city) => (
+                      <Link
+                        key={city.path}
+                        to={city.path}
+                        onClick={closeAll}
+                        className="mega-course-link rounded-lg px-3 py-2 flex items-center justify-between text-[13px] font-semibold text-purple-100 hover:text-amber-300 group"
+                      >
+                        <span className="inline-flex items-center gap-2">
+                          <MapPin className="w-3.5 h-3.5 text-[#a62675] shrink-0" />
+                          <span>{city.label}</span>
+                        </span>
+                        <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+              </div>
+            )}
+
+            {/* C. CORPORATE TRAININGS & SERVICES MEGA MENU */}
+            {simpleMegaMenus[displayMenu] && (
+              <div className="grid grid-cols-12 gap-6 items-start">
+                <div className="col-span-3 pr-2">
+                  <div className="w-9 h-0.5 bg-[#E0B04A] mb-2" />
+                  <h3 className="text-xl font-bold text-white">
+                    {simpleMegaMenus[displayMenu].title}
+                  </h3>
+                  <p className="text-xs text-purple-200/80 mt-2 leading-relaxed">
+                    {simpleMegaMenus[displayMenu].desc}
+                  </p>
+                </div>
+
+                <div className="col-span-9 grid grid-cols-3 gap-5">
+                  {simpleMegaMenus[displayMenu].groups.map((grp) => (
+                    <div key={grp.heading} className="mega-col-divider pl-4">
+                      <p className="text-[10.5px] font-bold uppercase tracking-widest text-[#E0B04A] mb-2.5">
+                        {grp.heading}
+                      </p>
+                      <ul className="space-y-1.5">
+                        {grp.items.map((item) => (
+                          <li key={item.path}>
+                            <Link
+                              to={item.path}
+                              onClick={closeAll}
+                              className="flex items-center justify-between gap-2 text-[12.5px] font-medium text-purple-100 hover:text-amber-300 py-1 transition-colors group"
+                            >
+                              <span className="inline-flex items-center gap-1.5">
+                                <ShieldCheck className="w-3.5 h-3.5 text-[#a62675] shrink-0" />
+                                <span>{item.label}</span>
+                              </span>
+                              <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+          </div>
+        </div>
       </header>
 
-      {/* ================= MOBILE BACKDROP & SMOOTH SIDE NAV DRAWER ================= */}
-
+      {/* ================= MOBILE SMOOTH SIDE NAV DRAWER (< 1024px) ================= */}
       <div onClick={closeAll} className={`mobile-backdrop ${mobileOpen ? 'is-open' : ''}`} />
 
       <aside className={`mobile-side-drawer ${mobileOpen ? 'is-open' : ''}`}>
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#ece8f5] bg-[#f8f7fc]">
-          <div className="w-32 h-9 border-2 rounded-md bg-white flex items-center justify-center text-[11px] font-semibold text-[#211859]/60">
+          {!logoFailed && companyLogoImg ? (
             <img
-                    src="/Pictures/Logo-0.png"
-                    alt="Cognisphere Management and Consultancy"
-                    className="h-13 sm:h-13 lg:h-16 w-60"
-                />
-          </div>
+              src={companyLogoImg}
+              alt="Cognisphere Logo"
+              onError={() => setLogoFailed(true)}
+              className="h-8 w-auto object-contain"
+            />
+          ) : (
+            <div className="w-32 h-8 border-2 border-dashed border-[#c7bce4] rounded-md bg-white flex items-center justify-center text-[11px] font-semibold text-[#211859]/60">
+              Cognisphere
+            </div>
+          )}
           <button type="button" onClick={closeAll} className="p-2 rounded-lg bg-white border border-[#e2daf3] text-[#211859] cursor-pointer">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto px-4 py-4 space-y-1.5">
-          <Link to="/" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">Home</Link>
-          <Link to="/jobs" onClick={closeAll} className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold bg-[#f3effa] text-[#211859]">
-            <span>Jobs &amp; Placements</span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#a62675] text-white">Live</span>
+          <Link to="/" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">
+            Home
           </Link>
-          <Link to="/about" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">About</Link>
+
+          {/* MOBILE JOB LISTING BUTTON */}
+          <Link
+            to="/jobs"
+            onClick={closeAll}
+            className="flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold bg-[#f3effa] text-[#211859] border border-[#dfd6f2] hover:bg-[#e7def7] transition-colors"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Briefcase className="w-4 h-4 text-[#a62675]" />
+              <span>Job Listing</span>
+            </span>
+            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#a62675] text-white">
+              Live
+            </span>
+          </Link>
+          
+          {/* Mobile 4 Courses Accordion */}
+          <div>
+            <button
+              type="button"
+              onClick={() => setMobileAccordion(mobileAccordion === 'Courses' ? null : 'Courses')}
+              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold cursor-pointer ${
+                mobileAccordion === 'Courses' ? 'bg-[#f3effa] text-[#a62675]' : 'text-[#211859]'
+              }`}
+            >
+              <span>Courses</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${mobileAccordion === 'Courses' ? 'rotate-180' : ''}`} />
+            </button>
+
+            {mobileAccordion === 'Courses' && (
+              <div className="pl-3 py-1 space-y-1 border-l-2 border-[#a62675] ml-3 my-1">
+                {coursesMegaData.map((cat) => {
+                  const isL1Open = mobileCourseL1 === cat.key;
+                  const hasMultiCols = cat.key === 'Highfield International';
+                  return (
+                    <div key={cat.key}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileCourseL1(isL1Open ? null : cat.key);
+                          setMobileCourseL2(null);
+                        }}
+                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm font-semibold cursor-pointer ${
+                          isL1Open ? 'text-[#a62675] bg-[#f8f7fc]' : 'text-[#211859]'
+                        }`}
+                      >
+                        <span>{cat.title}</span>
+                        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isL1Open ? 'rotate-180' : ''}`} />
+                      </button>
+
+                      {isL1Open && (
+                        <div className="pl-3 py-1 space-y-1 border-l border-[#dcd3ef] ml-2 my-1">
+                          {hasMultiCols ? (
+                            cat.columns.map((col) => {
+                              const isL2Open = mobileCourseL2 === col.heading;
+                              return (
+                                <div key={col.heading}>
+                                  <button
+                                    type="button"
+                                    onClick={() => setMobileCourseL2(isL2Open ? null : col.heading)}
+                                    className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[13px] font-semibold cursor-pointer ${
+                                      isL2Open ? 'text-[#a62675]' : 'text-[#211859]'
+                                    }`}
+                                  >
+                                    <span>{col.heading}</span>
+                                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isL2Open ? 'rotate-180' : ''}`} />
+                                  </button>
+                                  {isL2Open && (
+                                    <div className="pl-3 py-1 space-y-1 border-l border-[#a62675]/50 ml-2">
+                                      {col.items.map((leaf) => (
+                                        <Link
+                                          key={leaf.path}
+                                          to={leaf.path}
+                                          onClick={closeAll}
+                                          className="block px-2 py-1 text-xs text-slate-600 hover:text-[#a62675]"
+                                        >
+                                          {leaf.label}
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })
+                          ) : (
+                            cat.columns.flatMap((c) => c.items).map((item) => (
+                              <Link
+                                key={item.path}
+                                to={item.path}
+                                onClick={closeAll}
+                                className="block px-2.5 py-1.5 rounded-lg hover:bg-[#f8f7fc]"
+                              >
+                                <span className="block text-[13px] font-semibold text-[#211859]">{item.label}</span>
+                                {item.fullForm && (
+                                  <span className="block text-[11px] text-slate-500 leading-tight">{item.fullForm}</span>
+                                )}
+                              </Link>
+                            ))
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
           {/* Mobile Locations Accordion */}
           <div>
@@ -446,108 +723,17 @@ function Navbar() {
             </button>
             {mobileAccordion === 'Locations' && (
               <div className="pl-4 py-1 space-y-1 border-l-2 border-[#a62675] ml-3 my-1">
-                {dropdownMenus.Locations.map((item) => (
-                  <Link key={item.path} to={item.path} onClick={closeAll} className="block px-3 py-1.5 text-sm text-slate-700 hover:text-[#a62675]">
-                    {item.label}
+                {[...uaeLocations, ...indiaLocations].map((loc) => (
+                  <Link key={loc.path} to={loc.path} onClick={closeAll} className="block px-3 py-1.5 text-sm text-slate-700 hover:text-[#a62675]">
+                    {loc.label}
                   </Link>
                 ))}
               </div>
             )}
           </div>
 
-          {/* Mobile 3-Level Courses Accordion */}
-          <div>
-            <button
-              type="button"
-              onClick={() => setMobileAccordion(mobileAccordion === 'Courses' ? null : 'Courses')}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold cursor-pointer ${
-                mobileAccordion === 'Courses' ? 'bg-[#f3effa] text-[#a62675]' : 'text-[#211859]'
-              }`}
-            >
-              <span>Courses</span>
-              <ChevronDown className={`w-4 h-4 transition-transform ${mobileAccordion === 'Courses' ? 'rotate-180' : ''}`} />
-            </button>
-
-            {mobileAccordion === 'Courses' && (
-              <div className="pl-3 py-1 space-y-1 border-l-2 border-[#a62675] ml-3 my-1">
-                {coursesTree.map((cat) => {
-                  const isL1Open = mobileCourseL1 === cat.label;
-                  return (
-                    <div key={cat.label}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMobileCourseL1(isL1Open ? null : cat.label);
-                          setMobileCourseL2(null);
-                        }}
-                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm font-semibold cursor-pointer ${
-                          isL1Open ? 'text-[#a62675] bg-[#f8f7fc]' : 'text-[#211859]'
-                        }`}
-                      >
-                        <span>{cat.label}</span>
-                        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isL1Open ? 'rotate-180' : ''}`} />
-                      </button>
-
-                      {isL1Open && (
-                        <div className="pl-3 py-1 space-y-1 border-l border-[#dcd3ef] ml-2 my-1">
-                          {cat.children.map((sub) => {
-                            const hasL3 = Array.isArray(sub.children);
-                            const isL2Open = mobileCourseL2 === sub.label;
-
-                            if (!hasL3) {
-                              return (
-                                <Link
-                                  key={sub.label}
-                                  to={sub.path}
-                                  onClick={closeAll}
-                                  className="block px-2.5 py-1.5 text-[13px] text-slate-700 hover:text-[#a62675]"
-                                >
-                                  {sub.label}
-                                </Link>
-                              );
-                            }
-
-                            return (
-                              <div key={sub.label}>
-                                <button
-                                  type="button"
-                                  onClick={() => setMobileCourseL2(isL2Open ? null : sub.label)}
-                                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[13px] font-semibold cursor-pointer ${
-                                    isL2Open ? 'text-[#a62675]' : 'text-[#211859]'
-                                  }`}
-                                >
-                                  <span>{sub.label}</span>
-                                  <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isL2Open ? 'rotate-180' : ''}`} />
-                                </button>
-
-                                {isL2Open && (
-                                  <div className="pl-3 py-1 space-y-1 border-l border-[#a62675]/50 ml-2">
-                                    {sub.children.map((leaf) => (
-                                      <Link
-                                        key={leaf.label}
-                                        to={leaf.path}
-                                        onClick={closeAll}
-                                        className="block px-2 py-1 text-xs text-slate-600 hover:text-[#a62675]"
-                                      >
-                                        {leaf.label}
-                                      </Link>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Mobile Corporate Trainings & Services Accordions */}
-          {['Corporate Trainings', 'Services'].map((menu) => (
+          {/* Mobile Corporate Trainings & Services */}
+          {Object.keys(simpleMegaMenus).map((menu) => (
             <div key={menu}>
               <button
                 type="button"
@@ -562,7 +748,7 @@ function Navbar() {
 
               {mobileAccordion === menu && (
                 <div className="pl-4 py-1 space-y-1 border-l-2 border-[#a62675] ml-3 my-1">
-                  {dropdownMenus[menu].map((item) => (
+                  {simpleMegaMenus[menu].groups.flatMap((g) => g.items).map((item) => (
                     <Link key={item.path} to={item.path} onClick={closeAll} className="block px-3 py-1.5 text-sm text-slate-700 hover:text-[#a62675]">
                       {item.label}
                     </Link>
@@ -572,8 +758,15 @@ function Navbar() {
             </div>
           ))}
 
-          <Link to="/blogs" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">Blogs</Link>
-          <Link to="/lms-login" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">LMS Login</Link>
+          <Link to="/about" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">
+            About
+          </Link>
+          <Link to="/blogs" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">
+            Blogs
+          </Link>
+          <Link to="/lms-login" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">
+            Admin Login
+          </Link>
         </div>
 
         <div className="p-4 border-t border-[#ece8f5] bg-[#f8f7fc] space-y-2">

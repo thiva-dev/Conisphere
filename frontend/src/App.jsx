@@ -22,6 +22,7 @@ import NeboshIgc2 from './Pages/NeboshIgc2';
 import Jobs from './Pages/Jobs';
 
 
+
 // 1. Home Page Sections (Route "/" la mattum varum)
 function HomePage() {
   return (
@@ -40,14 +41,23 @@ function HomePage() {
 // 2. Layout Wrapper (Admin Dashboard-la Website Header/Footer hide panna)
 function AppLayout() {
   const location = useLocation();
+  
   const isAdminDashboard = location.pathname.startsWith('/admin-dashboard');
-
+useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname, location.hash]);
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Admin Dashboard illadha ella pages-layum TopBar & Navbar varum */}
-      {!isAdminDashboard && <TopBar />}
-      {!isAdminDashboard && <Navbar />}
-
+      {!isAdminDashboard && (
+        <div className="sticky top-0 z-[45] w-full">
+          <TopBar />
+          <Navbar />
+        </div>
+      )}
+      
       <main className="w-full flex-1">
         <Routes>
           {/* Main Home Page */}

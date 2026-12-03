@@ -7,8 +7,9 @@ import { fetchPublicBatches, submitEnquiry } from '../api';
 import GoogleRecaptcha from '../Components/GoogleRecaptcha';
 import './UpcomingBatches.css';
 import CognisphereLoader from './CognisphereLoader';
+import Breadcrumbs from '../Components/Breadcrumbs';
 
-const WHATSAPP_NUMBER = '919043133663';
+const WHATSAPP_NUMBER = '971 52 376 4712';
 
 function extractApiError(error) {
   const data = error?.response?.data;
@@ -123,6 +124,7 @@ export default function UpcomingBatches() {
   return (
     <section className="batches-page-bg w-full py-12 sm:py-16 px-4 sm:px-6 min-h-[82vh]">
       <div className="max-w-7xl mx-auto">
+        <Breadcrumbs variant="light" className="mb-6" />
 
         {/* ================= HEADING ================= */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">

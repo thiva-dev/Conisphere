@@ -2,41 +2,23 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
   User, Mail, Phone, BookOpen, MapPin, Send, CheckCircle2,
-  X, Image as ImageIcon, AlertCircle, Sparkles, Calendar
+  X, Image as ImageIcon, AlertCircle, Sparkles, Calendar, Clock
 } from 'lucide-react';
-import { fetchUpcomingBatches, submitEnquiry } from '../api';
+import { fetchUpcomingBatches, fetchPublicOffer, submitEnquiry } from '../api';
 import GoogleRecaptcha from './GoogleRecaptcha';
 import './RegisterSection.css';
 
 const sectionContactImg = '/Pictures/contactus.webp';
-// const offerBannerImg = '/images/offer-banner.jpg';
 
 const courseOptions = [
-'NEBOSH IGC ',
+  'NEBOSH IGC (International General Certificate)',
+  'NEBOSH HSW (Health & Safety at Work)',
   'NEBOSH IDIP (International Diploma)',
   'IOSH Managing Safely',
-  'Certified Safety Professional',
-  'Associate Safety Professional',
-  'Highfield International Level 4 Award in Health and Safety in the Workplace',
-  'Highfield Level 4 Award in HACCP for Management for Catering',
-  'Highfield Level 4 Award in Food Safety Management for Manufacturing',
-  'Highfield Level 3 Award in HACCP for Catering',
-  'Highfield Level 3 Award in HACCP for Food Manufacturing',
-  'Highfield Level 3 International Award in Delivering Training – IADT',
-  'Highfield Level 3 International Award in First Aid at Work and Use of an AED',
-  'Highfield Level 2 Award in Risk Assessment',
-  'Highfield Level 2 International Award in Fire Safety',
-  'Highfield Level 2 International Award in the Control of Substances Hazardous to Health (COSHH)',
-  'ISO 9001 2015 QMS Lead Auditor Training',
-  'ISO 14001 2015 EMS Lead Auditor Training',
-  'ISO 45001 2018 OHSMS Lead Auditor Training',
-  'Petro chemical process safety & engineering',
-  'Diploma in Fire Safety',
-  'Diploma in Construction Safety',
-  'Diploma in Oil & Gas Safety',
-  'Diploma in Industrial Safety',
-  'Advanced Diploma in Industrial Safety (ADIS)',
-  'Advanced Diploma in Occupational Safety, Health and Environmental Management',
+  'OSHA 30-Hour Construction / General',
+  'BCSP (ASP / CSP)',
+  'Highfield International Level 3',
+  'ISO 45001 Lead Auditor',
 ];
 
 const emptyForm = {
@@ -61,18 +43,40 @@ function extractApiError(error) {
   return Array.isArray(firstVal) ? firstVal[0] : String(firstVal);
 }
 
-// Helper: Selected course NEBOSH-aa irundha adhodaiya batches mattum filter pannum
 function getMatchingBatches(selectedCourse, allBatches) {
   if (!selectedCourse || !selectedCourse.toLowerCase().includes('nebosh')) return [];
   const lower = selectedCourse.toLowerCase();
   if (lower.includes('igc')) return allBatches.filter((b) => b.course_name === 'NEBOSH IGC');
   if (lower.includes('hsw')) return allBatches.filter((b) => b.course_name === 'NEBOSH HSW');
-  return allBatches; // Other NEBOSH courses (IDIP etc.) show available NEBOSH batches
+  return allBatches;
+}
+
+// Helper: Calculate Days, Hours, Mins, Secs until Offer End Time (Returns null if expired!)
+function calculateCountdown(startIso, endIso) {
+  const now = Date.now();
+  const start = new Date(startIso).getTime();
+  const end = new Date(endIso).getTime();
+
+  if (Number.isNaN(start) || Number.isNaN(end) || now < start || now >= end) {
+    return null; // Expired or not yet started -> Auto-disappears!
+  }
+
+  const diffSec = Math.floor((end - now) / 1000);
+  const days = Math.floor(diffSec / 86400);
+  const hours = Math.floor((diffSec % 86400) / 3600);
+  const mins = Math.floor((diffSec % 3600) / 60);
+  const secs = diffSec % 60;
+
+  return { days, hours, mins, secs };
 }
 
 export default function RegisterSection() {
   const location = useLocation();
   const [batches, setBatches] = useState([]);
+
+  // Dynamic Offer Banner & Live Countdown States
+  const [activeOffer, setActiveOffer] = useState(null);
+  const [countdown, setCountdown] = useState(null);
 
   // Page Form States
   const [pageForm, setPageForm] = useState(emptyForm);
@@ -93,14 +97,42 @@ export default function RegisterSection() {
   const [showPopup, setShowPopup] = useState(false);
   const nameRef = useRef(null);
 
-  // 1. Live Batches Load Pannum (NEBOSH select pannum podhu dropdown kaata)
+  // 1. Load Live Batches + Live Offer Banner
   useEffect(() => {
     fetchUpcomingBatches()
       .then((res) => setBatches(res.data || []))
       .catch(() => {});
+
+    fetchPublicOffer()
+      .then((res) => {
+        if (res.data?.active && res.data?.offer) {
+          setActiveOffer(res.data.offer);
+        }
+      })
+      .catch(() => {});
   }, []);
 
-  // 2. Upcoming Batches-la irundhu "ENROLL NOW" click panni vandha pre-fill + scroll pannum!
+  // 2. Real-Time 1-Second Countdown Tick (Auto-disappears immediately when time runs out!)
+  useEffect(() => {
+    if (!activeOffer) {
+      setCountdown(null);
+      return;
+    }
+
+    const updateTimer = () => {
+      const remaining = calculateCountdown(activeOffer.start_at, activeOffer.end_at);
+      setCountdown(remaining);
+      if (!remaining) {
+        setActiveOffer(null); // Time finished -> Auto-hide full offer banner section!
+      }
+    };
+
+    updateTimer();
+    const interval = setInterval(updateTimer, 1000);
+    return () => clearInterval(interval);
+  }, [activeOffer]);
+
+  // 3. Auto-Open Popup or Scroll-to-Register from Upcoming Batches
   useEffect(() => {
     const navState = location.state;
     if (navState?.scrollToRegister) {
@@ -121,15 +153,20 @@ export default function RegisterSection() {
         nameRef.current?.focus();
       }, 150);
 
-      // Refresh panna thirumba scroll aagama state clear pannum
       window.history.replaceState({}, document.title);
       return;
     }
 
-    // Normal website load-la 1.2s kazhichu Offer Popup varum
-    const timer = setTimeout(() => setShowPopup(true), 1200);
+    const timer = setTimeout(() => setShowPopup(true), 7000);
     return () => clearTimeout(timer);
   }, [location.state]);
+
+  // 4. Listen for Hero "Book Your Seat" Popup Trigger
+  useEffect(() => {
+    const openPopupHandler = () => setShowPopup(true);
+    window.addEventListener('open-register-popup', openPopupHandler);
+    return () => window.removeEventListener('open-register-popup', openPopupHandler);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = showPopup ? 'hidden' : '';
@@ -138,11 +175,7 @@ export default function RegisterSection() {
 
   const handleCourseChange = (isPopup, value) => {
     const updater = isPopup ? setPopupForm : setPageForm;
-    updater((prev) => ({
-      ...prev,
-      preferred_course: value,
-      batch: '', // Course maarumbodhu old batch selection clear pannum
-    }));
+    updater((prev) => ({ ...prev, preferred_course: value, batch: '' }));
   };
 
   const handleFormSubmit = async (e, type) => {
@@ -185,14 +218,27 @@ export default function RegisterSection() {
 
   const pageMatchingBatches = getMatchingBatches(pageForm.preferred_course, batches);
   const popupMatchingBatches = getMatchingBatches(popupForm.preferred_course, batches);
+  const hasLiveOffer = Boolean(activeOffer && activeOffer.banner_image && countdown);
+
+  const formattedEndDate = activeOffer
+    ? new Date(activeOffer.end_at).toLocaleString('en-IN', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      })
+    : '';
 
   return (
     <>
       {/* =====================================================================
           PART 1: ON-PAGE REGISTER NOW SECTION
          ===================================================================== */}
-      <section id="register" className="w-full bg-white py-14 sm:py-18 px-4 sm:px-6 border-t border-[#ece7f6]">
-        <div className="max-w-7xl mx-auto">
+      <section id="register" className="w-full bg-white py-14 sm:py-18 border-t border-[#ece7f6]">
+        <div className="w-[90%] max-w-[1400px] mx-auto">
 
           <div className="text-center mb-9 sm:mb-12">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
@@ -207,14 +253,20 @@ export default function RegisterSection() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-
-            {/* LEFT: Top-Aligned Full-Fit Contact Photo Card */}
             <div className="lg:col-span-7 reg-left-card rounded-3xl h-full min-h-[260px] sm:min-h-[360px]">
+              {sectionContactImg ? (
                 <img src={sectionContactImg} alt="Contact Cognisphere" className="reg-left-img" />
-
+              ) : (
+                <div className="w-full h-full min-h-[260px] sm:min-h-[360px] flex flex-col items-center justify-center text-center p-6 bg-[#faf9fd] text-[#211859]/60">
+                  <ImageIcon className="w-12 h-12 text-[#a62675]/75 mb-2" />
+                  <p className="text-sm font-bold text-[#211859]">Big Contact Photo Slot</p>
+                  <span className="text-xs text-slate-400 mt-1">
+                    Add your image path in <code className="text-[#a62675]">sectionContactImg</code>
+                  </span>
+                </div>
+              )}
             </div>
 
-            {/* RIGHT: Compact Height-Matched API Form */}
             <div className="lg:col-span-5 reg-form-card rounded-3xl p-5 sm:p-7 flex flex-col justify-center">
               {pageSuccess ? (
                 <div className="text-center py-10">
@@ -226,7 +278,7 @@ export default function RegisterSection() {
                   <button
                     type="button"
                     onClick={() => setPageSuccess('')}
-                    className="brand-glow-btn mt-6 px-6 py-2.5 rounded-full text-xs font-semibold cursor-pointer"
+                    className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden mt-6 px-6 py-2.5 rounded-full text-xs font-semibold cursor-pointer"
                   >
                     Submit Another Enquiry
                   </button>
@@ -234,7 +286,14 @@ export default function RegisterSection() {
               ) : (
                 <form onSubmit={(e) => handleFormSubmit(e, 'home_page')} className="space-y-3">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="text-lg font-bold text-[#211859]">Register Now</h3>
+                    <h3 className="text-lg font-bold text-[#211859]">Request Free Counselling</h3>
+                    <button
+                      type="button"
+                      onClick={() => setShowPopup(true)}
+                      className="text-[11px] font-semibold text-[#a62675] hover:underline cursor-pointer"
+                    >
+                      Open Popup ✨
+                    </button>
                   </div>
 
                   {pageError && (
@@ -296,7 +355,6 @@ export default function RegisterSection() {
                     </select>
                   </div>
 
-                  {/* AUTO-APPEARS ONLY WHEN NEBOSH COURSE IS SELECTED */}
                   {pageMatchingBatches.length > 0 && (
                     <div className="relative">
                       <Calendar className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -309,7 +367,7 @@ export default function RegisterSection() {
                         <option value="">Select Upcoming NEBOSH Batch *</option>
                         {pageMatchingBatches.map((b) => (
                           <option key={b.id} value={b.id} disabled={!b.is_flexible && b.seats_left === 0}>
-                           {b.course_name} • {b.schedule_days} ({b.date_range}) — {b.is_flexible ? 'Easy to Book' : `${b.seats_left}/${b.total_seats} Seats`}
+                            {b.course_name} • {b.schedule_days} ({b.date_range}) — {b.is_flexible ? 'Easy to Book' : `${b.seats_left}/${b.total_seats} Seats`}
                           </option>
                         ))}
                       </select>
@@ -333,7 +391,7 @@ export default function RegisterSection() {
                   <button
                     type="submit"
                     disabled={pageLoading}
-                    className="brand-glow-btn w-full py-3 rounded-xl text-sm font-semibold gap-2 cursor-pointer disabled:opacity-60"
+                    className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden w-full py-3 rounded-xl text-sm font-semibold gap-2 cursor-pointer disabled:opacity-60"
                   >
                     <Send className="w-4 h-4" />
                     <span>{pageLoading ? 'Submitting...' : 'Register Now'}</span>
@@ -341,22 +399,23 @@ export default function RegisterSection() {
                 </form>
               )}
             </div>
-
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          PART 2: AUTO-OPEN POPUP MODAL (Dynamic NEBOSH Batch Dropdown Included!)
+          PART 2: AUTO-OPEN POPUP MODAL WITH LIVE ADMIN OFFER BANNER + COUNTDOWN
          ===================================================================== */}
       {showPopup && (
         <div
           onClick={() => setShowPopup(false)}
-          className="popup-backdrop fixed inset-0 z-50 bg-[#0d0826]/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+          className="popup-backdrop fixed inset-0 z-50 bg-[#0d0826]/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="popup-modal-shell bg-white rounded-2xl max-w-[560px] w-full max-h-[92vh] overflow-y-auto md:overflow-visible flex flex-col md:flex-row relative"
+            className={`popup-modal-shell bg-white rounded-2xl w-full max-h-[92vh] overflow-y-auto md:overflow-visible flex flex-col md:flex-row relative transition-all duration-300 ${
+              hasLiveOffer ? 'max-w-[870px]' : 'max-w-[540px]'
+            }`}
           >
             <button
               type="button"
@@ -367,7 +426,52 @@ export default function RegisterSection() {
               <X className="w-4 h-4 stroke-[2.5]" />
             </button>
 
-            <div className="flex-1 p-6 sm:p-8 bg-white rounded-2xl flex flex-col justify-center">
+            {/* LEFT OFFER BANNER + LIVE COUNTDOWN (Zero Crop + Zero Side Space + Small Border!) */}
+            {hasLiveOffer && (
+              <div className="popup-dark-banner w-full md:w-[335px] shrink-0 md:rounded-l-2xl p-2.5 flex flex-col justify-between gap-2.5 text-white">
+                {/* Full Uncropped Poster (bg-white matches poster cleanly) */}
+                <div className="offer-banner-frame rounded-xl overflow-hidden bg-white flex items-center justify-center">
+                  <img
+                    src={activeOffer.banner_image}
+                    alt={activeOffer.title || 'Special Offer'}
+                    className="w-full h-auto max-h-[405px] object-contain block mx-auto"
+                  />
+                </div>
+
+                {/* Live Countdown Strip */}
+                <div className="offer-countdown-strip rounded-xl p-3 text-center space-y-2 shrink-0">
+                  <span className="offer-pulse-tag inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-widest">
+                    <Clock className="w-3 h-3 animate-pulse" />
+                    <span>{activeOffer.title || 'Offer Ends In'}</span>
+                  </span>
+
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {[
+                      { val: countdown.days, label: 'Days' },
+                      { val: countdown.hours, label: 'Hours' },
+                      { val: countdown.mins, label: 'Mins' },
+                      { val: countdown.secs, label: 'Secs' },
+                    ].map((unit) => (
+                      <div key={unit.label} className="offer-time-box rounded-lg py-1.5 px-1">
+                        <span className="block text-base font-extrabold tabular-nums text-white leading-none">
+                          {String(unit.val).padStart(2, '0')}
+                        </span>
+                        <span className="block text-[9px] font-bold uppercase tracking-wider text-amber-300 mt-1">
+                          {unit.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <p className="text-[11px] text-purple-200">
+                    Offer Ends: <strong className="text-white">{formattedEndDate}</strong>
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* RIGHT FORM PANEL */}
+            <div className={`flex-1 p-5 sm:p-8 bg-white flex flex-col justify-center ${hasLiveOffer ? 'md:rounded-r-2xl' : 'rounded-2xl'}`}>
               {popupSuccess ? (
                 <div className="text-center py-8">
                   <CheckCircle2 className="w-14 h-14 text-emerald-600 mx-auto mb-3" />
@@ -376,9 +480,9 @@ export default function RegisterSection() {
                   <button
                     type="button"
                     onClick={() => { setPopupSuccess(''); setShowPopup(false); }}
-                    className="brand-glow-btn mt-6 px-7 py-2.5 rounded-full text-xs font-semibold cursor-pointer"
+                    className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden mt-6 px-7 py-2.5 rounded-full text-xs font-semibold cursor-pointer"
                   >
-                    Back to Home
+                    Back to Website
                   </button>
                 </div>
               ) : (
@@ -388,7 +492,7 @@ export default function RegisterSection() {
                       <Sparkles className="w-3.5 h-3.5" /> NEBOSH Gold Partner Admissions
                     </span>
                     <h3 className="text-xl font-bold text-[#211859] mt-0.5">
-                      Request for Enquiry
+                      Claim Your Live Online Seat
                     </h3>
                   </div>
 
@@ -476,7 +580,6 @@ export default function RegisterSection() {
                     </select>
                   </div>
 
-                  {/* AUTO-APPEARS ONLY WHEN NEBOSH COURSE IS SELECTED IN POPUP */}
                   {popupMatchingBatches.length > 0 && (
                     <div>
                       <label className="block text-[10.5px] font-bold uppercase tracking-wider text-[#211859] mb-1">
@@ -491,7 +594,7 @@ export default function RegisterSection() {
                         <option value="">Choose Batch Date *</option>
                         {popupMatchingBatches.map((b) => (
                           <option key={b.id} value={b.id} disabled={!b.is_flexible && b.seats_left === 0}>
-                            {b.course_name} • {b.days_label} ({b.date_range}) — {b.is_flexible ? b.flexible_label : `${b.seats_left}/${b.total_seats} Seats`}
+                            {b.course_name} • {b.schedule_days} ({b.date_range}) — {b.is_flexible ? 'Easy to Book' : `${b.seats_left}/${b.total_seats} Seats`}
                           </option>
                         ))}
                       </select>
@@ -503,7 +606,7 @@ export default function RegisterSection() {
                   <button
                     type="submit"
                     disabled={popupLoading}
-                    className="brand-glow-btn w-full sm:w-auto px-8 py-3 rounded-lg text-xs sm:text-sm font-bold tracking-wide gap-2 cursor-pointer disabled:opacity-60"
+                    className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden w-full sm:w-auto px-8 py-3 rounded-lg text-xs sm:text-sm font-bold tracking-wide gap-2 cursor-pointer disabled:opacity-60"
                   >
                     <span>{popupLoading ? 'SUBMITTING...' : 'REGISTER NOW'}</span>
                     <Send className="w-3.5 h-3.5" />

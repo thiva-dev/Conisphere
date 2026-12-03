@@ -1,10 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Bot, X, Send, Sparkles, RotateCcw, PhoneCall } from 'lucide-react';
+import { Bot, X, Send, RotateCcw, PhoneCall } from 'lucide-react';
 import { sendChatMessage } from '../api';
 import './Floatingwidgets.css';
 
-const WHATSAPP_NUMBER = '919043133663';
+// 1. UAE Office WhatsApp Number (+971 52 376 4712)
+const WHATSAPP_NUMBER = '971523764712';
 const DEFAULT_WA_TEXT = 'Hi Cognisphere MC, I would like to book my seat and know about HSE courses.';
+
+// 2. Chatbot Header Top-Left Image Slot (Keep your existing image path here!)
+const chatbotAvatarImg = ''; // <-- e.g. '/images/chatbot-avatar.png'
 
 const quickPrompts = [
   'Next NEBOSH IGC batch?',
@@ -17,12 +21,11 @@ const initialMessages = [
   {
     id: 1,
     sender: 'bot',
-    text: "Hi! I'm **Cognisphere AI** 👋\nAsk me anything about **NEBOSH IGC/HSW, IOSH, OSHA, Live Batches, Exam Dates, or Job Placements** — even in casual words!",
+    text: "Hi! I'm **Cognisphere AI** 👋\nAsk me anything about **NEBOSH IGC/HSW, IOSH, OSHA, Live Batches, Exam Dates, or Job Placements**!",
     showWhatsapp: false,
   },
 ];
 
-// Clean Mini-Markdown Formatter (**bold** + line breaks)
 function FormatBotText({ text }) {
   return (
     <div className="space-y-1.5 leading-relaxed">
@@ -54,8 +57,19 @@ export default function FloatingWidgets() {
 
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
+  const userToggledRef = useRef(false);
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(DEFAULT_WA_TEXT)}`;
+
+  // 15 seconds apram Chatbot auto-open aagum (manual-aa toggle pannalana)
+  useEffect(() => {
+    const autoTimer = setTimeout(() => {
+      if (!userToggledRef.current) {
+        setChatOpen(true);
+      }
+    }, 15000);
+    return () => clearTimeout(autoTimer);
+  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -65,9 +79,14 @@ export default function FloatingWidgets() {
 
   useEffect(() => {
     if (chatOpen) {
-      setTimeout(() => inputRef.current?.focus(), 150);
+      setTimeout(() => inputRef.current?.focus(), 200);
     }
   }, [chatOpen]);
+
+  const handleToggleChat = () => {
+    userToggledRef.current = true;
+    setChatOpen((prev) => !prev);
+  };
 
   const handleSend = async (customText) => {
     const userText = (typeof customText === 'string' ? customText : input).trim();
@@ -93,7 +112,7 @@ export default function FloatingWidgets() {
         {
           id: Date.now() + 1,
           sender: 'bot',
-          text: res.data?.reply || 'Please reach out to our team on WhatsApp (+91 90431 33663).',
+          text: res.data?.reply || 'Please reach out to our team on WhatsApp (+971 52 376 4712).',
           showWhatsapp: Boolean(res.data?.show_whatsapp),
         },
       ]);
@@ -103,7 +122,7 @@ export default function FloatingWidgets() {
         {
           id: Date.now() + 1,
           sender: 'bot',
-          text: 'Our admissions team can assist you right away on WhatsApp **+91 90431 33663**!',
+          text: 'Our admissions team can assist you right away on WhatsApp **+971 52 376 4712**!',
           showWhatsapp: true,
         },
       ]);
@@ -118,143 +137,149 @@ export default function FloatingWidgets() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-6 z-[48] flex flex-col items-end gap-2.5">
 
-      {/* ================= REAL-WORLD AI CHATBOT WINDOW ================= */}
-      {chatOpen && (
-        <div className="ai-chat-window w-[calc(100vw-32px)] sm:w-[395px] h-[510px] max-h-[78vh] rounded-3xl overflow-hidden flex flex-col">
-
-          {/* Header */}
-          <div className="ai-chat-header px-4 py-3.5 text-white flex items-center justify-between gap-2 shrink-0">
-            <div className="flex items-center gap-2.5">
-              <div className="relative w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center">
-                <Sparkles className="w-5 h-5 text-amber-300" />
-                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#211859] rounded-full" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold leading-tight">Cognisphere AI</h3>
-                <p className="text-[10.5px] text-purple-200">HSE Course &amp; Career Advisor • Online</p>
-              </div>
+      {/* ================= REAL-WORLD AI CHATBOT WINDOW (Never Overlaps Navbar!) ================= */}
+      <div
+        className={`ai-chat-window w-[calc(100vw-32px)] sm:w-[390px] h-[450px] max-h-[calc(100dvh-175px)] rounded-3xl overflow-hidden flex flex-col ${
+          chatOpen ? 'is-open' : ''
+        }`}
+        aria-hidden={!chatOpen}
+      >
+        {/* Header */}
+        <div className="ai-chat-header px-4 py-3 text-white flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2.5">
+            <div className="relative w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center overflow-hidden shrink-0">
+              {chatbotAvatarImg ? (
+                <img
+                  src={chatbotAvatarImg}
+                  alt="Cognisphere AI"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <Bot className="w-5 h-5 text-amber-300" />
+              )}
+              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#211859] rounded-full" />
             </div>
-
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={handleResetChat}
-                title="Reset Conversation"
-                className="p-1.5 rounded-lg hover:bg-white/15 text-purple-100 cursor-pointer"
-              >
-                <RotateCcw className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setChatOpen(false)}
-                aria-label="Close Chat"
-                className="p-1.5 rounded-lg hover:bg-white/15 text-white cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
+            <div>
+              <h3 className="text-sm font-bold leading-tight">Cognisphere AI</h3>
+              <p className="text-[10.5px] text-purple-200">HSE Course &amp; Career Advisor • Online</p>
             </div>
           </div>
 
-          {/* Messages Scroll Area */}
-          <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#f8f7fc]">
-            {messages.map((msg) => (
-              <div
-                key={msg.id}
-                className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
-              >
-                <div
-                  className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] shadow-sm ${
-                    msg.sender === 'user'
-                      ? 'bg-gradient-to-br from-[#211859] to-[#a62675] text-white rounded-br-sm'
-                      : 'bg-white text-slate-700 border border-[#e6e0f3] rounded-bl-sm'
-                  }`}
-                >
-                  {msg.sender === 'user' ? (
-                    <p className="leading-relaxed">{msg.text}</p>
-                  ) : (
-                    <FormatBotText text={msg.text} />
-                  )}
-                </div>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={handleResetChat}
+              title="Reset Conversation"
+              className="p-1.5 rounded-lg hover:bg-white/15 text-purple-100 cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => { userToggledRef.current = true; setChatOpen(false); }}
+              aria-label="Close Chat"
+              className="p-1.5 rounded-lg hover:bg-white/15 text-white cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
 
-                {/* Smart Office WhatsApp Handoff Card inside Chat */}
-                {msg.sender === 'bot' && msg.showWhatsapp && (
-                  <div className="mt-2 max-w-[86%] bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-2 shadow-sm">
-                    <p className="text-[11px] font-bold text-emerald-800">
-                      Need exact fees, discounts, or 1-to-1 counselling?
-                    </p>
-                    <a
-                      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                        'Hi Cognisphere Office, I chatted with Cognisphere AI and would like course & admission details.'
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#25d366] hover:bg-[#1ebe5d] text-white text-xs font-bold shadow-sm transition-colors"
-                    >
-                      <PhoneCall className="w-3.5 h-3.5" />
-                      <span>WhatsApp Office (+91 90431 33663)</span>
-                    </a>
-                  </div>
+        {/* Messages Scroll Area */}
+        <div ref={scrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#f8f7fc]">
+          {messages.map((msg) => (
+            <div
+              key={msg.id}
+              className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
+            >
+              <div
+                className={`max-w-[86%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] shadow-sm ${
+                  msg.sender === 'user'
+                    ? 'bg-gradient-to-br from-[#211859] to-[#a62675] text-white rounded-br-sm'
+                    : 'bg-white text-slate-700 border border-[#e6e0f3] rounded-bl-sm'
+                }`}
+              >
+                {msg.sender === 'user' ? (
+                  <p className="leading-relaxed">{msg.text}</p>
+                ) : (
+                  <FormatBotText text={msg.text} />
                 )}
               </div>
-            ))}
 
-            {/* Quick Starter Prompt Chips (Only on 1st screen) */}
-            {messages.length === 1 && !thinking && (
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {quickPrompts.map((q) => (
-                  <button
-                    key={q}
-                    type="button"
-                    onClick={() => handleSend(q)}
-                    className="px-3 py-1.5 rounded-full bg-white hover:bg-[#f3effa] border border-[#dcd3ef] hover:border-[#a62675] text-[11px] font-semibold text-[#211859] transition-colors cursor-pointer"
+              {msg.sender === 'bot' && msg.showWhatsapp && (
+                <div className="mt-2 max-w-[86%] bg-emerald-50 border border-emerald-200 rounded-2xl p-3 space-y-2 shadow-sm">
+                  <p className="text-[11px] font-bold text-emerald-800">
+                    Need exact fees, discounts, or 1-to-1 counselling?
+                  </p>
+                  <a
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                      'Hi Cognisphere Office, I chatted with Cognisphere AI and would like course & admission details.'
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#25d366] hover:bg-[#1ebe5d] text-white text-xs font-bold shadow-sm transition-colors"
                   >
-                    {q}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {/* Thinking Dots Indicator */}
-            {thinking && (
-              <div className="flex items-start">
-                <div className="bg-white border border-[#e6e0f3] rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1.5 shadow-sm">
-                  <span className="ai-dot" />
-                  <span className="ai-dot" />
-                  <span className="ai-dot" />
+                    <PhoneCall className="w-3.5 h-3.5" />
+                    <span>WhatsApp Office (+971 52 376 4712)</span>
+                  </a>
                 </div>
+              )}
+            </div>
+          ))}
+
+          {messages.length === 1 && !thinking && (
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {quickPrompts.map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  onClick={() => handleSend(q)}
+                  className="px-3 py-1.5 rounded-full bg-white hover:bg-[#f3effa] border border-[#dcd3ef] hover:border-[#a62675] text-[11px] font-semibold text-[#211859] transition-colors cursor-pointer"
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {thinking && (
+            <div className="flex items-start">
+              <div className="bg-white border border-[#e6e0f3] rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1.5 shadow-sm">
+                <span className="ai-dot" />
+                <span className="ai-dot" />
+                <span className="ai-dot" />
               </div>
-            )}
-          </div>
-
-          {/* Input Bar */}
-          <form
-            onSubmit={(e) => { e.preventDefault(); handleSend(); }}
-            className="p-3 bg-white border-t border-[#ece7f6] flex items-center gap-2 shrink-0"
-          >
-            <input
-              ref={inputRef}
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask anything about NEBOSH, batches, jobs..."
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#faf9fd] border border-[#dcd3ef] text-xs sm:text-sm text-[#211859] focus:outline-none focus:border-[#a62675]"
-            />
-            <button
-              type="submit"
-              disabled={!input.trim() || thinking}
-              aria-label="Send Message"
-              className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#211859] to-[#a62675] text-white flex items-center justify-center shadow-md hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-45 shrink-0"
-            >
-              <Send className="w-4 h-4" />
-            </button>
-          </form>
-
+            </div>
+          )}
         </div>
-      )}
 
-      {/* ================= FLOATING STACK (WHATSAPP + AI CHATBOT ICON) ================= */}
+        {/* Input Bar */}
+        <form
+          onSubmit={(e) => { e.preventDefault(); handleSend(); }}
+          className="p-2.5 bg-white border-t border-[#ece7f6] flex items-center gap-2 shrink-0"
+        >
+          <input
+            ref={inputRef}
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Ask anything about NEBOSH, batches, jobs..."
+            className="flex-1 px-3.5 py-2 rounded-xl bg-[#faf9fd] border border-[#dcd3ef] text-xs sm:text-sm text-[#211859] focus:outline-none focus:border-[#a62675]"
+          />
+          <button
+            type="submit"
+            disabled={!input.trim() || thinking}
+            aria-label="Send Message"
+            className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#211859] to-[#a62675] text-white flex items-center justify-center shadow-md hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-45 shrink-0"
+          >
+            <Send className="w-4 h-4" />
+          </button>
+        </form>
+      </div>
+
+      {/* ================= FLOATING STACK ================= */}
       {!chatOpen && (
         <a
           href={whatsappUrl}
@@ -276,9 +301,10 @@ export default function FloatingWidgets() {
         </a>
       )}
 
+      {/* Smooth Rotating Bot <-> X Toggle Button */}
       <button
         type="button"
-        onClick={() => setChatOpen((prev) => !prev)}
+        onClick={handleToggleChat}
         aria-label="Cognisphere AI Assistant"
         className="group relative flex items-center cursor-pointer"
       >
@@ -286,9 +312,10 @@ export default function FloatingWidgets() {
           {chatOpen ? 'Close AI Chat' : 'Ask Cognisphere AI'}
         </span>
 
-        <div className="float-bot-btn relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white">
-          {chatOpen ? <X className="w-6 h-6" /> : <Bot className="w-6 h-6 sm:w-7 sm:h-7" />}
-          <span className="absolute top-0.5 right-0.5 w-3 h-3 bg-emerald-400 border-2 border-white rounded-full" />
+        <div className={`float-bot-btn relative w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-white ${chatOpen ? 'is-open' : ''}`}>
+          <Bot className="bot-swap-icon icon-bot w-6 h-6 sm:w-7 sm:h-7" />
+          <X className="bot-swap-icon icon-x w-6 h-6" />
+          <span className="absolute top-0.5 right-0.5 w-3 h-3 bg-emerald-400 border-2 border-white rounded-full z-10" />
         </div>
       </button>
 
