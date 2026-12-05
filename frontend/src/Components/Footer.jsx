@@ -202,7 +202,7 @@ export default function Footer() {
               </h4>
               <div className="flex flex-col gap-2.5 max-w-[245px]">
                 <Link
-                  to="/lms-login"
+                  to=""
                   className="footer-portal-btn inline-flex items-center justify-between py-2.5 px-4 rounded-xl text-xs font-bold tracking-wide"
                 >
                   <span className="inline-flex items-center gap-2">

@@ -13,6 +13,7 @@ from .views import (
     GoogleReviewsPublicView,
     PublicOfferBannerView,
     AdminOfferBannerView,
+    QuickMobileLeadView,
 )
 
 urlpatterns = [
@@ -30,4 +31,5 @@ urlpatterns = [
     path('reviews/', GoogleReviewsPublicView.as_view(), name='google-reviews'),
     path('offer/', PublicOfferBannerView.as_view(), name='public-offer'),
     path('admin/offer/', AdminOfferBannerView.as_view(), name='admin-offer'),
+    path('quick-lead/', QuickMobileLeadView.as_view(), name='quick-lead'),
 ]

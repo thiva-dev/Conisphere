@@ -764,9 +764,6 @@ function Navbar() {
           <Link to="/blogs" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">
             Blogs
           </Link>
-          <Link to="/lms-login" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">
-            Admin Login
-          </Link>
         </div>
 
         <div className="p-4 border-t border-[#ece8f5] bg-[#f8f7fc] space-y-2">
@@ -774,9 +771,9 @@ function Navbar() {
             <span>Contact Us</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-          <a href="tel:+919043133663" className="w-full flex items-center justify-center gap-2 py-2 rounded-full border border-[#d9d0ee] bg-white text-[#211859] text-xs font-semibold">
+          <a href="tel:+971 52 376 4712" className="w-full flex items-center justify-center gap-2 py-2 rounded-full border border-[#d9d0ee] bg-white text-[#211859] text-xs font-semibold">
             <PhoneCall className="w-3.5 h-3.5 text-[#a62675]" />
-            <span>+91 90431 33663</span>
+            <span>+971 52 376 4712</span>
           </a>
         </div>
       </aside>

@@ -49,16 +49,6 @@ function TopBar() {
         {/* ================= DESKTOP VIEW (Laptop / Wide Screen) ================= */}
         <div className="hidden lg:flex items-center justify-between gap-4 text-[13px]">
 
-          {/* LEFT: Phone Number */}
-          <a
-            href="tel:+971523764712"
-            className="topbar-phone-pill inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md text-white font-semibold tracking-wide"
-          >
-            <span className="support-pulse-dot" title="Admissions Open"></span>
-            <Phone className="w-3.5 h-3.5 text-sky-300" />
-            <span>+971523764712</span>
-          </a>
-
           <div>
             <h6>We&apos;re Proud to be a NEBOSH Gold Learning Partner | Empowering Safety, Protecting Lives</h6>
           </div>
@@ -80,16 +70,15 @@ function TopBar() {
               <Calendar className="w-3.5 h-3.5 text-sky-400" />
               <span>Upcoming batches</span>
             </Link>
-
-            <span className="text-slate-600 select-none">|</span>
-
-            <Link
-              to="/lms-login"
-              className="topbar-lms-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-slate-100 font-semibold"
-            >
-              <LogIn className="w-3.5 h-3.5 text-violet-300" />
-              <span>Admin Login </span>
-            </Link>
+             {/* LEFT: Phone Number */}
+          <a
+            href="tel:+971523764712"
+            className="topbar-phone-pill inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md text-white font-semibold tracking-wide"
+          >
+            <span className="support-pulse-dot" title="Admissions Open"></span>
+            <Phone className="w-3.5 h-3.5 text-sky-300" />
+            <span>+971523764712</span>
+          </a>
           </div>
 
         </div>
@@ -104,7 +93,7 @@ function TopBar() {
           >
             <span className="support-pulse-dot shrink-0"></span>
             <Phone className="w-3 h-3 text-sky-300 shrink-0" />
-            <span>+91 90431 33663</span>
+            <span>+971 52 376 4712</span>
           </a>
 
           {/* RIGHT: Compact Upcoming Batches */}

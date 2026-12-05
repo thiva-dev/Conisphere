@@ -56,7 +56,7 @@ export default function AdminDashboard() {
   // Route Guard: Token illana Login-ku redirect pannum
   useEffect(() => {
     if (!localStorage.getItem('admin_access_token')) {
-      navigate('/lms-login', { replace: true });
+     navigate('/adminlogin', { replace: true });
     }
   }, [navigate]);
 
@@ -141,7 +141,7 @@ export default function AdminDashboard() {
   const handleLogout = () => {
     localStorage.removeItem('admin_access_token');
     localStorage.removeItem('admin_user');
-    navigate('/lms-login', { replace: true });
+    navigate('/adminlogin', { replace: true });
   };
 
   const getStatusBadge = (val) =>
@@ -314,6 +314,7 @@ export default function AdminDashboard() {
                   <option value="upcoming_batches">Upcoming Batches</option>
                   <option value="nebosh_igc_page">NEBOSH IGC Popup</option>
                   <option value="nebosh_igc_bottom_form">NEBOSH IGC Form</option>
+                  <option value="quick_mobile_popup">Quick Mobile Popup</option>
                 </select>
               </div>
 

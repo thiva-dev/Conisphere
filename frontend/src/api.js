@@ -124,8 +124,8 @@ apiClient.interceptors.response.use(
     if (error.response?.status === 401 && !isLoginCall) {
       localStorage.removeItem('admin_access_token');
       localStorage.removeItem('admin_user');
-      if (window.location.pathname !== '/lms-login') {
-        window.location.href = '/lms-login';
+     if (window.location.pathname !== '/adminlogin') {
+        window.location.href = '/adminlogin';
       }
     }
     return Promise.reject(error);
@@ -182,3 +182,6 @@ export const fetchPublicOffer = () => apiClient.get('/offer/');
 export const fetchAdminOffer = () => apiClient.get('/admin/offer/');
 export const saveAdminOffer = (data) => apiClient.post('/admin/offer/', data);
 export const deleteAdminOffer = () => apiClient.delete('/admin/offer/');
+
+// MOBILE NUMBER GETTER SECTION
+export const submitQuickMobileLead = (payload) => apiClient.post('/quick-lead/', payload);

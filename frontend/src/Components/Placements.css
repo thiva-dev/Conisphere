@@ -31,25 +31,33 @@
   color: #ffffff;
 }
 
-/* ================= PART 2: PLACEMENT OFFER CARDS ================= */
-
-.offer-card {
-  background: #ffffff;
-  border: 1.5px solid #dfd7f2;
-  box-shadow: 0 12px 28px rgba(33, 24, 89, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+/* ================= PART 2: ELEARNING INDIVIDUALS & CORPORATE ================= */
+.elearn-split-card {
+  background: linear-gradient(155deg, #ffffff 0%, #f8f7fc 100%);
+  border: 1.5px solid #e4dcf3;
+  box-shadow: 0 12px 32px rgba(33, 24, 89, 0.06);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
-.offer-card:hover {
-  transform: translateY(-8px);
+.elearn-split-card:hover {
+  transform: translateY(-5px);
   border-color: #a62675;
-  box-shadow: 0 22px 44px rgba(166, 38, 117, 0.18);
+  box-shadow: 0 20px 42px rgba(166, 38, 117, 0.13);
 }
 
-/* Mobile Horizontal Scrollbar Hide (Clean Swipe Look) */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.elearn-badge-ring {
+  background: #ffffff;
+  border: 2px solid #211859;
+  color: #211859;
+  box-shadow: 0 8px 20px rgba(33, 24, 89, 0.1);
+  transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
 
+.elearn-split-card:hover .elearn-badge-ring {
+  transform: scale(1.06);
+  border-color: #a62675;
+  color: #a62675;
+}
 
 /* ================= PART 3: COLLABORATING COMPANIES ================= */
 .collab-box {

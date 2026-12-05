@@ -64,7 +64,7 @@ useEffect(() => {
           <Route path="/" element={<HomePage />} />
 
           {/* Admin Portal Routes */}
-          <Route path="/lms-login" element={<AdminLogin />} />
+         <Route path="/adminlogin" element={<AdminLogin />} />
           <Route path="/admin-dashboard" element={<AdminDashboard />} />
           <Route path="/jobs" element={<Jobs />} />
            <Route

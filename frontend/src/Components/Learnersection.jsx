@@ -2,14 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectCoverflow, Pagination } from 'swiper/modules';
-import { User, Award, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Award, ShieldCheck } from 'lucide-react';
 
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
 import './Learnersection.css';
 
-// Compact Learners List (img empty-aa irundha Avatar placeholder kaatum)
+// Compact Learners List
 const learners = [
   { name: 'Ms. MARIYA KHATIP', course: 'Hightfeild International Level 3 IADT', img: '/Pictures/learner-1.webp', to: '/courses/iosh' },
   { name: 'Mr. ALEX KANNAN', course: 'NEBOSH IGC', img: '/Pictures/learner-2.webp', to: '/courses/nebosh-igc' },
@@ -19,24 +19,25 @@ const learners = [
   { name: 'Mr. PRANEET', course: 'IOSH MS', img: '/Pictures/learner-6.webp', to: '/courses/nebosh-idip' },
   { name: 'Mr. KALIYAPERUMAL', course: 'NEBOSH IGC', img: '/Pictures/learner-7.webp', to: '/courses/bcsp' },
 ];
-const neboshCertImg = '/Pictures/Gold-Certificate.webp'; 
 
- function Learnersection() {
+const neboshCertImg = '/Pictures/Gold-Certificate.webp';
+
+function Learnersection() {
   return (
-    <section className="w-full bg-white py-7 sm:py-10 px-4 sm:px-6 overflow-hidden">
-      <div className="max-w-6xl mx-auto">
+    <section className="w-full bg-white py-7 sm:py-10 overflow-hidden">
+      <div className="w-[90%] max-w-[1400px] mx-auto">
 
         {/* Heading */}
         <div className="text-center mb-8 sm:mb-10">
           <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
-            WE'RE PROUD TO SHOWCASE THE SUCCESSFUL
+            WE&apos;RE PROUD TO SHOWCASE THE SUCCESSFUL
           </p>
           <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-[#211859]">
             Course Completed Learners
           </h2>
         </div>
 
-        {/* 3D Curved Coverflow Slider */}
+        {/* 3D Curved Coverflow Slider (Mobile: Clean 1-by-1, No Side Edges | Desktop: Balanced 3 Cards) */}
         <Swiper
           modules={[Autoplay, EffectCoverflow, Pagination]}
           effect="coverflow"
@@ -47,26 +48,32 @@ const neboshCertImg = '/Pictures/Gold-Certificate.webp';
           speed={2500}
           autoplay={{ delay: 2500, disableOnInteraction: false, pauseOnMouseEnter: true }}
           pagination={{ clickable: true }}
-          coverflowEffect={{ rotate: 26, stretch: 0, depth: 140, modifier: 1.15, slideShadows: false }}
+          coverflowEffect={{
+            rotate: 22,
+            stretch: 28,
+            depth: 110,
+            modifier: 1,
+            slideShadows: false,
+          }}
           breakpoints={{
-            0: { slidesPerView: 1.35, spaceBetween: 14 },
-            640: { slidesPerView: 2.2, spaceBetween: 20 },
-            1024: { slidesPerView: 3, spaceBetween: 28 },
+            0: { slidesPerView: 1, spaceBetween: 56 },
+            640: { slidesPerView: 2.2, spaceBetween: 16 },
+            1024: { slidesPerView: 3, spaceBetween: 12 },
           }}
           className="learners-swiper"
         >
           {learners.map((item) => (
             <SwiperSlide key={item.name}>
               <div className="learner-card flex flex-col items-center text-center py-2">
-                
-                {/* Photo Slot */}
-                <div className="learner-photo-box w-44 h-52 sm:w-48 sm:h-56 rounded-2xl overflow-hidden bg-[#f8f7fc] flex items-center justify-center">
-                  {item.img ? (
-                    <img src={item.img} alt={item.name} className="w-full h-full object-cover object-top" />
-                  ) : (
-                    <div className="flex flex-col items-center text-[#211859]/50">
-                      
-                    </div>
+
+                {/* Photo Slot (Compact on Phone | Larger on Laptop to fill space!) */}
+                <div className="learner-photo-box w-48 h-56 sm:w-56 sm:h-64 lg:w-[275px] lg:h-[305px] rounded-2xl overflow-hidden bg-[#f8f7fc] flex items-center justify-center">
+                  {item.img && (
+                    <img
+                      src={item.img}
+                      alt={item.name}
+                      className="w-full h-full object-cover object-top"
+                    />
                   )}
                 </div>
 
@@ -75,10 +82,10 @@ const neboshCertImg = '/Pictures/Gold-Certificate.webp';
                   {item.name}
                 </h3>
 
-                {/* Redirect Course Button */}
+                {/* Redirect Course Button (Cleanly visible on Mobile & Desktop) */}
                 <Link
                   to={item.to}
-                  className="brand-glow-btn hidden lg:inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-xs font-semibold text-white max-w-[225px]"
+                  className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden mt-2.5 gap-1.5 px-5 py-2 rounded-lg text-xs font-semibold text-white max-w-[235px] lg:max-w-[275px]"
                 >
                   <Award className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                   <span>{item.course}</span>
@@ -89,8 +96,7 @@ const neboshCertImg = '/Pictures/Gold-Certificate.webp';
           ))}
         </Swiper>
 
-  {/* ================= PART 2: NEBOSH GOLD LEARNING PARTNER CERTIFICATE ================= */}
-       
+        {/* ================= PART 2: NEBOSH GOLD LEARNING PARTNER CERTIFICATE ================= */}
         <div className="mt-8 sm:mt-10 pt-8 sm:pt-10 border-t border-[#ece7f6]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
@@ -118,11 +124,11 @@ const neboshCertImg = '/Pictures/Gold-Certificate.webp';
               </div>
             </div>
 
-            {/* RIGHT: Title, Description & Redirect CTA */}
+            {/* RIGHT: Title, Description */}
             <div className="lg:col-span-7 text-left">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f3effa] border border-[#e2daf3] text-xs font-semibold text-[#211859] mb-4">
                 <ShieldCheck className="w-4 h-4 text-[#E0B04A]" />
-                Accredited Gold Status 
+                Accredited Gold Status
               </span>
 
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#211859] leading-snug">
@@ -154,17 +160,6 @@ const neboshCertImg = '/Pictures/Gold-Certificate.webp';
                   career-focused training.
                 </p>
               </div>
-
-              {/* Redirect Button with Global Hover Effect */}
-              {/* <div className="mt-7">
-                <Link
-                  to="/courses/nebosh-igc"
-                  className="brand-glow-btn px-7 py-3 rounded-full text-sm font-semibold gap-2"
-                >
-                  <span>Explore NEBOSH Courses</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div> */}
             </div>
 
           </div>
@@ -174,4 +169,5 @@ const neboshCertImg = '/Pictures/Gold-Certificate.webp';
     </section>
   );
 }
+
 export default Learnersection;

@@ -182,8 +182,10 @@
 
 
 /* ================= MOBILE PARTNER SWIPER SLIDER ================= */
+/* Zero horizontal padding on . */
 .partners-mobile-swiper {
-  padding: 10px 4px 36px !important;
+  padding: 10px 0 38px !important;
+  overflow: hidden !important;
 }
 
 /* Loop clones invisible aagama irukka opacity: 1 force panrom */

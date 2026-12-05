@@ -77,7 +77,9 @@ function ReviewerAvatar({ name, src }) {
 export default function ReviewsAndFeedback() {
   const [activeVideo, setActiveVideo] = useState(null);
   const [expandedId, setExpandedId] = useState(null);
-  const [showAll, setShowAll] = useState(false);
+
+  // Every click +3 reviews (3 -> 6 -> 9 -> 12 -> 15), then "Show Fewer Reviews" back to 3!
+  const [visibleCount, setVisibleCount] = useState(3);
 
   const [reviews, setReviews] = useState(fallbackReviews);
   const [summary, setSummary] = useState({
@@ -90,7 +92,7 @@ export default function ReviewsAndFeedback() {
     fetchGoogleReviews()
       .then((res) => {
         if (res.data?.reviews?.length > 0) {
-          setReviews(res.data.reviews);
+          setReviews(res.data.reviews.slice(0, 15));
         }
         if (res.data?.summary) {
           setSummary(res.data.summary);
@@ -99,13 +101,22 @@ export default function ReviewsAndFeedback() {
       .catch(() => {});
   }, []);
 
-  const visibleReviews = showAll ? reviews : reviews.slice(0, 3);
+  const hasMoreReviews = visibleCount < reviews.length;
+  const visibleReviews = reviews.slice(0, visibleCount);
+
+  const handleToggleReviews = () => {
+    if (hasMoreReviews) {
+      setVisibleCount((prev) => Math.min(prev + 3, reviews.length));
+    } else {
+      setVisibleCount(3);
+    }
+  };
 
   return (
     <>
-      {/* ================= PART 1: CANDIDATES VIDEO REVIEWS ================= */}
-      <section className="w-full bg-white py-7 sm:py-10 px-4 sm:px-6 border-t border-[#ece7f6]">
-        <div className="max-w-6xl mx-auto">
+      {/* ================= PART 1 (90% UNIFORM WIDTH): CANDIDATES VIDEO REVIEWS ================= */}
+      <section className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
+        <div className="w-[90%] max-w-[1400px] mx-auto">
           <div className="text-center mb-5 sm:mb-6">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
               VIDEO TESTIMONIALS
@@ -161,9 +172,9 @@ export default function ReviewsAndFeedback() {
         </div>
       </section>
 
-      {/* ================= PART 2: LIVE GOOGLE REVIEWS (CLICK TO GOOGLE MAPS!) ================= */}
-      <section className="w-full bg-white py-7 sm:py-10 px-4 sm:px-6 border-t border-[#ece7f6]">
-        <div className="max-w-6xl mx-auto">
+      {/* ================= PART 2 (90% UNIFORM WIDTH): LIVE GOOGLE REVIEWS (3-BY-3 INCREMENT) ================= */}
+      <section className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
+        <div className="w-[90%] max-w-[1400px] mx-auto">
 
           <div className="text-center mb-5 sm:mb-6">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
@@ -207,13 +218,14 @@ export default function ReviewsAndFeedback() {
             </a>
           </div>
 
-          {/* 3-Column Review Cards (Click Card -> Redirects to Google Maps Review!) */}
+          {/* 3-Column Review Cards (Incremental +3 each click up to 15) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {visibleReviews.map((rev) => {
               const isExpanded = expandedId === rev.id;
               const text = rev.review_text || '';
               const isLong = text.length > 105;
-             const targetUrl = rev.review_link || summary.google_url || DEFAULT_GOOGLE_URL;
+              const targetUrl = rev.review_link || summary.google_url || DEFAULT_GOOGLE_URL;
+
               return (
                 <a
                   key={rev.id}
@@ -282,15 +294,18 @@ export default function ReviewsAndFeedback() {
             })}
           </div>
 
+          {/* Every 3 Reviews -> "View More Learner Reviews" | At End -> "Show Fewer Reviews" */}
           {reviews.length > 3 && (
             <div className="text-center mt-8 sm:mt-10">
               <button
                 type="button"
-                onClick={() => setShowAll((prev) => !prev)}
+                onClick={handleToggleReviews}
                 className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-7 py-3 rounded-full text-xs sm:text-sm font-semibold gap-2 cursor-pointer"
               >
-                <span>{showAll ? 'Show Fewer Reviews' : `View More Learner Reviews`}</span>
-                {showAll ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                <span>
+                  {hasMoreReviews ? 'View More Learner Reviews' : 'Show Fewer Reviews'}
+                </span>
+                {hasMoreReviews ? <ChevronDown className="w-4 h-4" /> : <ChevronUp className="w-4 h-4" />}
               </button>
             </div>
           )}
@@ -322,7 +337,7 @@ export default function ReviewsAndFeedback() {
               </button>
             </div>
 
-           <div className="w-full h-[68vh] max-h-[540px] bg-black flex items-center justify-center">
+            <div className="w-full h-[68vh] max-h-[540px] bg-black flex items-center justify-center">
               {activeVideo.youtubeId ? (
                 <iframe
                   src={`https://www.youtube.com/embed/${String(activeVideo.youtubeId).trim().split('?')[0].split('/').pop()}?rel=0&playsinline=1`}

@@ -43,7 +43,7 @@ def _send_emails_task(enquiry):
         f"New Student Enquiry Received\n"
         f"----------------------------\n"
         f"Name     : {enquiry.full_name}\n"
-        f"Email    : {enquiry.email}\n"
+        f"Email    : {enquiry.email or 'Not Provided'}\n"
         f"WhatsApp : {enquiry.whatsapp_number}\n"
         f"Course   : {enquiry.preferred_course or 'Not Specified'}\n"
         f"Batch    : {batch_text}\n"

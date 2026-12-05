@@ -57,6 +57,8 @@ class Enquiry(models.Model):
     whatsapp_number = models.CharField(max_length=20, db_index=True)
     preferred_course = models.CharField(max_length=150, blank=True, default='')
     city = models.CharField(max_length=100, blank=True, default='')
+    full_name = models.CharField(max_length=150, blank=True, default='Mobile Visitor')
+    email = models.EmailField(db_index=True, blank=True, default='')
 
     # Link to Upcoming Batch (Seat decrease & Enquired count sync-ku!)
     batch = models.ForeignKey(

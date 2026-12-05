@@ -112,9 +112,10 @@ export default function TrainingAndContacts() {
   return (
     <>
 
-     {/* ================= PART 2: OUR POPULAR COURSES (4-COLUMN REFERENCE STYLE) ================= */}
-      <section id="popular-courses" className="scroll-mt-24 w-full bg-white py-14 sm:py-16 border-t border-[#ece7f6]">
-        <div className="max-w-7xl mx-auto">
+
+     {/* ================= PART 2: OUR POPULAR COURSES ================= */}
+      <section className="w-full bg-white py-12 sm:py-16 border-t border-[#ece7f6]">
+        <div className="w-[90%] max-w-[1400px] mx-auto">
 
           <div className="text-center mb-9 sm:mb-11">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">

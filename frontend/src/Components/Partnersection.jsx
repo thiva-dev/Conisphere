@@ -115,50 +115,52 @@ function Partnersection() {
           ))}
         </div>
 
-        {/* ================= MOBILE & TABLET VIEW (< 1024px): Smooth Slider ================= */}
+
+        {/* ================= MOBILE & TABLET VIEW (< 1024px): 1-by-1 Clean Full Slider ================= */}
         <div className="relative mt-7 block lg:hidden">
           <Swiper
             modules={[Autoplay, Pagination]}
-            centeredSlides
+            slidesPerView={1}
+            spaceBetween={24}
+            centeredSlides={false}
             loop
             grabCursor
-            speed={750}
+            speed={700}
             autoplay={{ delay: 2400, disableOnInteraction: false, pauseOnMouseEnter: true }}
             pagination={{ clickable: true }}
             breakpoints={{
-              0: { slidesPerView: 1.55, spaceBetween: 14 },
-              480: { slidesPerView: 2.2, spaceBetween: 16 },
-              640: { slidesPerView: 3, spaceBetween: 18 },
+              0: { slidesPerView: 1, spaceBetween: 24 },
+              640: { slidesPerView: 2, spaceBetween: 20 },
             }}
             className="partners-mobile-swiper"
           >
             {partners.map((p) => (
-              <SwiperSlide key={`mob-${p.name}`}>
-                <span
+              <SwiperSlide key={`mob-${p.name}`} className="px-2">
+                <Link
                   to={p.redirectTo}
                   aria-label={`${p.name} - ${p.code}`}
-                  className="partner-card group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border-t-[3.5px] border-[#E0B04A] bg-white p-3.5 shadow-[0_12px_26px_rgba(10,8,40,0.38)] h-[112px] sm:h-[124px] w-full"
+                  className="partner-card group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border-t-[4px] border-[#E0B04A] bg-white p-5 shadow-[0_12px_26px_rgba(10,8,40,0.12)] h-[132px] sm:h-[140px] w-full"
                 >
                   {p.src ? (
                     <img
                       src={p.src}
                       alt={p.name}
-                      className="max-h-[82%] max-w-[88%] object-contain"
+                      className="max-h-[82%] max-w-[85%] object-contain"
                     />
                   ) : (
                     <div className="flex flex-col items-center justify-center text-center">
-                      <Award className="w-5 h-5 text-[#E0B04A] mb-1" />
-                      <span className="text-[11px] font-bold text-[#211859] leading-tight">
+                      <Award className="w-6 h-6 text-[#E0B04A] mb-1.5" />
+                      <span className="text-xs font-bold text-[#211859] leading-tight">
                         {p.name}
                       </span>
-                      <span className="mt-1 text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-[#f3effa] text-[#a62675]">
+                      <span className="mt-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#f3effa] text-[#a62675]">
                         {p.code}
                       </span>
                     </div>
                   )}
-                    {/* Gold Shine Sweep on Hover */}
+
                   <span className="pointer-events-none absolute left-[-75%] top-0 h-full w-2/5 -skew-x-[20deg] bg-[#E0B04A]/25 transition-[left] duration-700 group-hover:left-[135%]" />
-                </span>
+                </Link>
               </SwiperSlide>
             ))}
           </Swiper>

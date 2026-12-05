@@ -28,7 +28,7 @@
   background: #0b5ed7;
 }
 
-/* Sitthappa 'AvenirLTStd-Medium.woff2' file kudutha, public/fonts/ la pottu idha uncomment pannunga:
+/*'AvenirLTStd-Medium.woff2' file kudutha, public/fonts/ la pottu idha uncomment panna num:
 @font-face {
   font-family: 'Avenir LT Std';
   src: url('/fonts/AvenirLTStd-Medium.woff2') format('woff2');
@@ -56,4 +56,9 @@ select {
   font-family: inherit;
 }
 
-
+@media (max-width: 1023px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
