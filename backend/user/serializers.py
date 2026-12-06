@@ -255,16 +255,3 @@ class OfferBannerSerializer(serializers.ModelSerializer):
         if start and end and end <= start:
             raise serializers.ValidationError('Ending Date & Time must be after Starting Date & Time.')
         return attrs
-
-
-class QuickMobileLeadSerializer(serializers.Serializer):
-    whatsapp_number = serializers.CharField(max_length=20)
-    preferred_course = serializers.CharField(max_length=150, required=False, allow_blank=True, default='')
-    page_path = serializers.CharField(max_length=200, required=False, allow_blank=True, default='')
-
-    def validate_whatsapp_number(self, value):
-        cleaned = re.sub(r'\s+', '', value.strip())
-        digits = re.sub(r'\D', '', cleaned)
-        if len(digits) < 8 or len(digits) > 15:
-            raise serializers.ValidationError('Please enter a valid mobile number (8 to 15 digits).')
-        return cleaned

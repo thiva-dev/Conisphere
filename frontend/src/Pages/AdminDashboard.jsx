@@ -314,7 +314,6 @@ export default function AdminDashboard() {
                   <option value="upcoming_batches">Upcoming Batches</option>
                   <option value="nebosh_igc_page">NEBOSH IGC Popup</option>
                   <option value="nebosh_igc_bottom_form">NEBOSH IGC Form</option>
-                  <option value="quick_mobile_popup">Quick Mobile Popup</option>
                 </select>
               </div>
 

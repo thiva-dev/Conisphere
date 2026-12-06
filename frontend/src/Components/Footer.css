@@ -1,90 +1,152 @@
 /* =========================================================
-   Light & Classy Footer (Cognisphere #211859 & #A62675 Theme)
+   Version 2: Deep Royal Indigo Corporate Footer
    ========================================================= */
 
 .footer-surface {
-  background: linear-gradient(180deg, #f5f2fb 0%, #faf9fd 60%, #ffffff 100%);
-  border-top: 2px solid #e4dcf3;
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(166, 38, 117, 0.25) 0%, transparent 42%),
+    radial-gradient(circle at 88% 80%, rgba(224, 176, 74, 0.14) 0%, transparent 45%),
+    linear-gradient(155deg, #150e3b 0%, #211859 55%, #1a1147 100%);
+  color: #ffffff;
 }
 
+/* Top Gold -> Magenta Brand Accent Strip */
+.footer-surface::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #E0B04A 0%, #a62675 55%, #38bdf8 100%);
+}
+
+/* Text Directly on Dark Indigo Surface */
+.footer-surface h3 {
+  color: #ffffff;
+}
+
+.footer-surface h4 {
+  color: #fcd34d;
+}
+
+.footer-surface > div:first-child p.text-xs.font-medium {
+  color: #f9a8d4;
+}
+
+/* Crisp White Elevated Cards (Map, ISO, Presence, Email, Branch) */
 .footer-card {
   background: #ffffff;
-  border: 1px solid #e7e1f4;
-  box-shadow: 0 8px 22px rgba(33, 24, 89, 0.05);
+  color: #211859;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 16px 36px rgba(10, 6, 34, 0.35);
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-/* Social Media Circular Buttons */
+.footer-card:hover {
+  transform: translateY(-2px);
+  border-color: #E0B04A;
+}
+
+/* Social Media Glass Buttons */
 .footer-social-btn {
-  background: #ffffff;
-  color: #211859;
-  border: 1px solid #e2daf3;
-  box-shadow: 0 3px 10px rgba(33, 24, 89, 0.06);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
   transition: all 0.25s ease;
 }
 
 .footer-social-btn:hover {
-  background: linear-gradient(135deg, #211859, #a62675);
+  background: linear-gradient(135deg, #a62675, #E0B04A);
   color: #ffffff;
   border-color: transparent;
   transform: translateY(-3px);
-  box-shadow: 0 8px 18px rgba(166, 38, 117, 0.28);
+  box-shadow: 0 8px 20px rgba(166, 38, 117, 0.45);
 }
 
-/* Region & Branch Interactive Tabs */
-.footer-tab-pill {
-  background: #ffffff;
-  color: #211859;
-  border: 1px solid #dfd7f0;
+/* Quick Links & Policy Links on Dark BG */
+.footer-link-item {
+  color: rgba(255, 255, 255, 0.88);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-link-item svg {
+  color: #fcd34d !important;
+}
+
+.footer-link-item:hover {
+  color: #fcd34d;
+  transform: translateX(3px);
+}
+
+/* Region & Branch Tabs */
+.footer-surface > div:first-child .footer-tab-pill {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   transition: all 0.22s ease;
 }
 
-.footer-tab-pill:hover {
+/* Branch tabs inside white card stay sharp dark-text with crisp visible border */
+
+.footer-surface .footer-card .footer-tab-pill:not(.is-active),
+.footer-surface .footer-tab-pill:not(.is-active) {
+  background: #f3effa;
+  color: #211859;
+  border: 1.5px solid #b8a9df;
+  transition: all 0.22s ease;
+}
+
+.footer-surface .footer-card .footer-tab-pill:not(.is-active):hover,
+.footer-surface .footer-tab-pill:not(.is-active):hover {
+  background: #eae2f8;
   border-color: #a62675;
   color: #a62675;
 }
 
-.footer-tab-pill.is-active {
-  background: linear-gradient(135deg, #211859, #a62675);
-  color: #ffffff;
-  border-color: transparent;
-  box-shadow: 0 4px 12px rgba(166, 38, 117, 0.25);
+.footer-surface .footer-tab-pill.is-active {
+  background: linear-gradient(135deg, #a62675, #db2777) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px rgba(166, 38, 117, 0.4);
 }
 
-/* Subtle Link Hover Shift */
-.footer-link-item {
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.footer-link-item:hover {
-  color: #a62675;
-  transform: translateX(3px);
-}
-
-/* ================= UNIQUE PORTAL & PAYMENT BUTTONS ================= */
+/* Unique Portal & Payment CTA Buttons */
 .footer-portal-btn {
-  background: linear-gradient(135deg, #211859 0%, #4338ca 100%);
+  background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
   color: #ffffff;
-  border: 1px solid rgba(165, 180, 252, 0.35);
-  box-shadow: 0 8px 20px rgba(33, 24, 89, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 22px rgba(10, 6, 34, 0.35);
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .footer-portal-btn:hover {
-  background: linear-gradient(135deg, #1a124a 0%, #a62675 100%);
+  background: linear-gradient(135deg, #a62675 0%, #db2777 100%);
+  border-color: #fcd34d;
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(166, 38, 117, 0.32);
 }
 
 .footer-payment-btn {
   background: linear-gradient(135deg, #fcd34d 0%, #eab308 100%);
   color: #211859;
-  border: 1px solid #d97706;
-  box-shadow: 0 8px 20px rgba(234, 179, 8, 0.28);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 8px 22px rgba(234, 179, 8, 0.32);
   transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .footer-payment-btn:hover {
-  filter: brightness(1.04);
+  filter: brightness(1.06);
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(217, 119, 6, 0.38);
+}
+
+/* Dark Bottom Copyright Bar */
+.footer-surface > div:last-child {
+  background: rgba(10, 6, 34, 0.55) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.footer-surface > div:last-child p {
+  color: rgba(255, 255, 255, 0.82) !important;
 }

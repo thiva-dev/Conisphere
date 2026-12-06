@@ -12,6 +12,7 @@ import { fetchPublicBatches, submitEnquiry } from '../api';
 import GoogleRecaptcha from '../Components/GoogleRecaptcha';
 import './NeboshIgc.css';
 import Breadcrumbs from '../Components/Breadcrumbs';
+import PhoneInput from '../Components/PhoneInput';
 
 // Image Slots
 const neboshHeroImg = '/Course/Niboshigc-banner.webp';
@@ -554,7 +555,7 @@ export default function NeboshIgc() {
                       </h3>
                     </div>
 
-                    <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                    <p className="text-sm sm:text-[15px] text-black leading-relaxed">
                       NEBOSH International General Certificate in Occupational Health and Safety will
                       continue to be accredited and credit rated by the Scottish Qualifications
                       Authority (SQA) Accreditation.
@@ -565,7 +566,7 @@ export default function NeboshIgc() {
                         This is listed in the <strong>Scottish Credit and Qualifications Framework (SCQF)</strong> at{' '}
                         <strong className="text-[#a62675]">SCQF Level 6 with 11 SCQF credit points</strong>.
                       </p>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-black leading-relaxed">
                         SCQF Level 6 is comparable to <strong>RQF/CQFW Level 3</strong> in England,
                         Wales and Northern Ireland.
                       </p>
@@ -619,7 +620,7 @@ export default function NeboshIgc() {
                   Online Mode Only
                 </span>
                 <h3 className="text-2xl font-bold text-[#211859]">Online NEBOSH Course</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-black leading-relaxed">
                   Flexible, interactive, and designed for working professionals across India, Dubai, GCC &amp; worldwide.
                 </p>
                 <div className="pt-1">
@@ -728,13 +729,9 @@ export default function NeboshIgc() {
 
                 <div className="relative">
                   <Phone className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="tel"
-                    required
-                    value={form.whatsapp_number}
-                    onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })}
-                    placeholder="WhatsApp Number (+91 ...)"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#faf9fd] border border-[#dcd3ef] text-sm focus:outline-none focus:border-[#a62675]"
+                  <PhoneInput
+                      value={form.whatsapp_number}
+                      onChange={(val) => setForm({ ...form, whatsapp_number: val })}
                   />
                 </div>
 

@@ -10,6 +10,7 @@ import {
 import { fetchPublicBatches, submitEnquiry } from '../api';
 import GoogleRecaptcha from '../Components/GoogleRecaptcha';
 import './NeboshIgc.css';
+import PhoneInput from '../Components/PhoneInput';
 
 const learnersJourneyImg = '/Course/journey.webp';
 const posterLeftImg = '/Course/Reg-1.webp';
@@ -630,10 +631,10 @@ export default function NeboshIgc2() {
                 <span className="inline-block px-3 py-1 rounded-full bg-[#f3effa] text-[#a62675] text-[11px] font-bold uppercase tracking-wider">
                   Step-by-Step Support
                 </span>
-                <h3 className="text-2xl font-bold text-[#211859] leading-snug">
+                <h4 className=" font-bold text-[#211859] leading-snug">
                   NEBOSH IGC Training &ndash; Learner&rsquo;s Journey at Cognisphere
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                </h4>
+                <p className="text-sm text-black leading-relaxed">
                   At Cognisphere Management and Consultancy, learners are supported at every stage of
                   their NEBOSH IGC journey&mdash;from initial inquiry to certification and beyond.
                 </p>
@@ -724,7 +725,10 @@ export default function NeboshIgc2() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div className="relative">
                         <Phone className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                        <input type="tel" required value={form.whatsapp_number} onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })} placeholder="Enter Your WhatsApp Number" className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#faf9fd] border border-[#dcd3ef] text-sm focus:outline-none focus:border-[#a62675]" />
+                        <PhoneInput
+                            value={form.whatsapp_number}
+                            onChange={(val) => setForm({ ...form, whatsapp_number: val })}
+                        />
                       </div>
 
                       <div className="relative">

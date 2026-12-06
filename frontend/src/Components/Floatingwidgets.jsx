@@ -67,7 +67,7 @@ export default function FloatingWidgets() {
       if (!userToggledRef.current) {
         setChatOpen(true);
       }
-    }, 15000);
+    }, 25000);
     return () => clearTimeout(autoTimer);
   }, []);
 

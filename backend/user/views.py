@@ -12,7 +12,7 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from .chatbot import generate_ai_chat_reply
 from .emails import send_enquiry_emails_async
 from .models import Batch, Enquiry,GoogleReview, GoogleReviewSummary,JobListing,OfferBanner
-from .serializers import BatchPublicSerializer, EnquiryAdminSerializer,EnquiryCreateSerializer,GoogleReviewSerializer,JobListingSerializer,OfferBannerSerializer,QuickMobileLeadSerializer
+from .serializers import BatchPublicSerializer, EnquiryAdminSerializer,EnquiryCreateSerializer,GoogleReviewSerializer,JobListingSerializer,OfferBannerSerializer
 from django.conf import settings
 from .reviews_sync import sync_google_reviews_if_needed
 
@@ -419,31 +419,3 @@ class AdminOfferBannerView(APIView):
     def delete(self, request):
         OfferBanner.objects.all().delete()
         return Response({'detail': 'Offer banner removed successfully.'}, status=status.HTTP_200_OK)
-
-#   mobile number getter section
-class QuickMobileLeadView(APIView):
-    permission_classes = [AllowAny]
-
-    def post(self, request):
-        serializer = QuickMobileLeadSerializer(data=request.data)
-        if not serializer.is_valid():   
-            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
-        phone = serializer.validated_data['whatsapp_number']
-        course = serializer.validated_data.get('preferred_course', '')
-        page_path = serializer.validated_data.get('page_path', '')
-
-        last_24_hours = timezone.now() - timedelta(hours=24)
-        if Enquiry.objects.filter(whatsapp_number=phone, created_at__gte=last_24_hours).exists():
-            return Response({'message': 'WELCOME TO COGNISPHERE', 'duplicate': True}, status=status.HTTP_200_OK)
-
-        enquiry = Enquiry.objects.create(
-            full_name='Mobile Visitor',
-            email='',
-            whatsapp_number=phone,
-            preferred_course=course or 'Website Enquiry',
-            source='quick_mobile_popup',
-            notes=f'Quick Mobile Popup on {page_path}' if page_path else 'Quick Mobile Popup',
-        )
-        send_enquiry_emails_async(enquiry)
-        return Response({'message': 'WELCOME TO COGNISPHERE', 'id': enquiry.id}, status=status.HTTP_201_CREATED)

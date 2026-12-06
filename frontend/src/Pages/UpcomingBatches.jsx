@@ -8,6 +8,7 @@ import GoogleRecaptcha from '../Components/GoogleRecaptcha';
 import './UpcomingBatches.css';
 import CognisphereLoader from './CognisphereLoader';
 import Breadcrumbs from '../Components/Breadcrumbs';
+import PhoneInput from '../Components/PhoneInput';
 
 const WHATSAPP_NUMBER = '971 52 376 4712';
 
@@ -438,13 +439,9 @@ export default function UpcomingBatches() {
 
                 <div className="relative">
                   <Phone className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="tel"
-                    required
+                  <PhoneInput
                     value={form.whatsapp_number}
-                    onChange={(e) => setForm({ ...form, whatsapp_number: e.target.value })}
-                    placeholder="WhatsApp Number (+91 ...)"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#faf9fd] border border-[#dcd3ef] text-sm focus:outline-none focus:border-[#a62675]"
+                    onChange={(val) => setForm({ ...form, whatsapp_number: val })}
                   />
                 </div>
 

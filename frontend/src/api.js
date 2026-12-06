@@ -183,5 +183,3 @@ export const fetchAdminOffer = () => apiClient.get('/admin/offer/');
 export const saveAdminOffer = (data) => apiClient.post('/admin/offer/', data);
 export const deleteAdminOffer = () => apiClient.delete('/admin/offer/');
 
-// MOBILE NUMBER GETTER SECTION
-export const submitQuickMobileLead = (payload) => apiClient.post('/quick-lead/', payload);

@@ -267,7 +267,7 @@ function Navbar() {
         onMouseLeave={handleHeaderMouseLeave}
         className="navbar-glass sticky top-0 z-40 w-full"
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 flex items-center justify-between h-16 lg:h-20 gap-2">
+        <div className="max-w-7xl mx-auto px-1 sm:px-1 flex items-center justify-between h-16 lg:h-20 gap-2">
 
           {/* LEFT: REAL <img> TAGS FOR COMPANY LOGO & NEBOSH GOLD BADGE */}
           <div className="flex items-center gap-3 shrink-0">
@@ -277,7 +277,7 @@ function Navbar() {
                   src={companyLogoImg}
                   alt="Cognisphere Management and Consultancy"
                   onError={() => setLogoFailed(true)}
-                  className="h-10 lg:h-12 w-auto max-w-[175px] object-contain"
+                  className="h-10 lg:h-15 w-auto max-w-[175px] object-contain"
                 />
               ) : (
                 <div className="w-36 sm:w-40 h-10 lg:h-11 border-2 border-dashed border-[#c7bce4] rounded-lg bg-[#f8f7fc] flex items-center justify-center text-xs font-semibold text-[#211859]/60">

@@ -14,8 +14,6 @@ const quickLinks = [
   { label: 'NEBOSH HSW', to: '/courses/nebosh-hsw' },
   { label: 'IOSH', to: '/courses/iosh' },
   { label: 'Highfield International', to: '/courses/highfield' },
-  { label: 'National Diploma', to: '/courses/national-diploma' },
-  { label: 'BCSP', to: '/courses/bcsp' },
   { label: 'ISO', to: '/courses/iso-lead-auditor' },
   { label: 'OSHA 30hrs General Industry', to: '/courses/osha-30-general' },
   { label: 'OSHA 10hrs General Industry', to: '/courses/osha-10-general' },
@@ -31,15 +29,20 @@ const policyLinks = [
 
 const presenceData = {
   UAE: [
-    'Abu Dhabi',
-    'Ajman',
-    'Dubai',
-    'Fujairah',
-    'Ras Al Khaimah',
-    'Sharjah',
-    'Umm Al Quwain',
+    { name: 'Abu Dhabi', href: '/locations/abu-dhabi' },
+    { name: 'Ajman', href: '/locations/ajman' },
+    { name: 'Dubai', href: '/locations/dubai' },
+    { name: 'Fujairah', href: '/locations/fujairah' },
+    { name: 'Ras Al Khaimah', href: '/locations/ras-al-khaimah' },
+    { name: 'Sharjah', href: '/locations/sharjah' },
+    { name: 'Umm Al Quwain', href: '/locations/umm-al-quwain' },
   ],
-  India: ['Chennai'],
+  India: [
+    { name: 'Delhi', href: '/locations/delhi' },
+    { name: 'Chennai', href: '/locations/chennai' },
+    { name: 'Trichy', href: '/locations/trichy' },
+    { name: 'Coimbatore', href: '/locations/coimbatore' },
+  ],
 };
 
 // Branch Offices (Dubai & Chennai Only — Click panna Address + Phone + Column 1 Map sync aagum!)
@@ -53,12 +56,37 @@ const branchOffices = [
     mapQuery: 'Giovanni Boutique Suites Dubai Sports City Dubai',
   },
   {
+    id: 'Delhi',
+    label: 'India - Delhi',
+    short: 'Delhi',
+    address: 'E 44/3, Pocket D, Okhla Phase II, Okhla Industrial Estate, New Delhi, Delhi  110020.',
+    phones: ['+91 96670 78893'],
+    mapQuery: ' E 44/3 Pocket D Okhla Phase II New Delhi Delhi  110020',
+  },
+
+  {
     id: 'chennai',
     label: 'India - Chennai',
     short: 'Chennai',
     address: 'Cabin No. 301, Regus Shyamala Gardens, 136, Arcot Road 3rd Floor, Shyamala Tower, Saligramam, Chennai, Tamil Nadu 600092.',
     phones: ['+91 73057 33883'],
     mapQuery: 'Shyamala Tower Saligramam Chennai 600092',
+  },
+  {
+    id: 'coimbatore',
+    label: 'India - Coimbatore',
+    short: 'Coimbatore',
+    address: '35/9, Desabandhu St, Ramarkovk, Ram Nagar, Coimbatore, Tamil Nadu 641009.',
+    phones: ['+91 90431 33993'],
+    mapQuery: '35/9 Desabandhu St Ram Nagar Coimbatore 641009',
+  },
+  {
+    id: 'trichy',
+    label: 'India - Trichy',
+    short: 'Trichy',
+    address: '60/3, Krishna Complex, Second Floor, Sastri Road, Thennur, Trichy - 620 017. Landmark: Opposite Old Sippy Theatre.',
+    phones: ['+91 90431 33663', '+91 97899 35573'],
+    mapQuery: 'Krishna Complex Sastri Road Thennur Trichy 620017',
   },
 ];
 
@@ -262,13 +290,14 @@ export default function Footer() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {presenceData[regionTab].map((loc) => (
-                  <div
-                    key={loc}
-                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#faf9fd] border border-[#ece7f6] text-xs font-medium text-[#211859]"
+                  <a
+                    key={loc.name}
+                    href={loc.href}
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#faf9fd] border border-[#ece7f6] text-xs font-medium text-[#211859] no-underline cursor-pointer transition-all hover:bg-[#f3effa] hover:border-[#a62675] hover:text-[#a62675]"
                   >
                     <MapPin className="w-3 h-3 text-[#a62675] shrink-0" />
-                    <span className="truncate">{loc}</span>
-                  </div>
+                    <span className="truncate">{loc.name}</span>
+                  </a>
                 ))}
               </div>
             </div>

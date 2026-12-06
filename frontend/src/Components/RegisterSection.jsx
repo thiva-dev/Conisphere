@@ -7,9 +7,10 @@ import {
 import { fetchUpcomingBatches, fetchPublicOffer, submitEnquiry } from '../api';
 import GoogleRecaptcha from './GoogleRecaptcha';
 import './RegisterSection.css';
+import PhoneInput from './PhoneInput';
 
 // Circular Portrait Image Slot (Unga round photo path inga podunga, e.g. '/Pictures/contactus.webp')
-const supportHeroImg = '/Pictures/contactus.webp';
+const supportHeroImg = '/Homepages/support.jpg';
 
 const courseOptions = [
   'NEBOSH IGC (International General Certificate)',
@@ -195,29 +196,27 @@ export default function RegisterSection() {
     }
   }, [location.state]);
 
-  // 4. Existing Mobile-Popup & Hero Trigger Listeners (100% UNTOUCHED!)
+  // 4. Website open aagi 6 Seconds-la Offer Banner + Register Form Popup Auto-Open!
   useEffect(() => {
     let offerTimer;
-    const handleAfterMobilePopup = () => {
-      clearTimeout(offerTimer);
+
+    if (!location.state?.scrollToRegister) {
       offerTimer = setTimeout(() => {
         setShowPopup(true);
       }, 6000);
-    };
+    }
 
     const handleDirectOpen = () => {
       clearTimeout(offerTimer);
       setShowPopup(true);
     };
 
-    window.addEventListener('mobile-popup-finished', handleAfterMobilePopup);
     window.addEventListener('open-register-popup', handleDirectOpen);
     return () => {
       clearTimeout(offerTimer);
-      window.removeEventListener('mobile-popup-finished', handleAfterMobilePopup);
       window.removeEventListener('open-register-popup', handleDirectOpen);
     };
-  }, []);
+  }, [location.state]);
 
   useEffect(() => {
     document.body.style.overflow = showPopup || showRegisterModal ? 'hidden' : '';
@@ -496,13 +495,9 @@ export default function RegisterSection() {
 
                 <div className="relative">
                   <Phone className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="tel"
-                    required
-                    value={pageForm.whatsapp_number}
-                    onChange={(e) => setPageForm({ ...pageForm, whatsapp_number: e.target.value })}
-                    placeholder="WhatsApp Number (e.g. +91 9043133663)"
-                    className="reg-input w-full pl-10 pr-4 py-2.5 rounded-xl text-sm"
+                  <PhoneInput
+                    value={popupForm.whatsapp_number}
+                    onChange={(val) => setPopupForm({ ...popupForm, whatsapp_number: val })}
                   />
                 </div>
 
@@ -700,14 +695,10 @@ export default function RegisterSection() {
                       <label className="block text-[10.5px] font-bold uppercase tracking-wider text-[#211859] mb-1">
                         <span className="text-[#a62675]">*</span> WHATSAPP NUMBER
                       </label>
-                      <input
-                        type="tel"
-                        required
-                        value={popupForm.whatsapp_number}
-                        onChange={(e) => setPopupForm({ ...popupForm, whatsapp_number: e.target.value })}
-                        placeholder="+91 9043133663"
-                        className="reg-input w-full px-3.5 py-2.5 rounded-lg text-xs sm:text-sm"
-                      />
+                      <PhoneInput
+                        value={pageForm.whatsapp_number}
+                        onChange={(val) => setPageForm({ ...pageForm, whatsapp_number: val })}
+                      />      
                     </div>
 
                     <div>
