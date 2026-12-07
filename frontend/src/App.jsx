@@ -105,6 +105,7 @@ useEffect(() => {
       {/* Admin Dashboard illadha ella pages-layum Footer & FloatingWidgets varum */}
       {!isAdminDashboard && <Footer />}
       {!isAdminDashboard && <FloatingWidgets />}
+    
     </div>
   );
 }

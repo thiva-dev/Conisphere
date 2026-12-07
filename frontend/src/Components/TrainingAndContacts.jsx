@@ -69,7 +69,7 @@ const popularCourses = [
     to: '/courses/iosh-managing-safely',
   },
   {
-    title: 'Delivering Training – IADT',
+    title: ' Train the Trainer – IADT',
     passRate: 'Highfield L3',
     accent: 'from-[#211859] to-[#E0B04A]',
     img: '/Homepages/popular-2.jpg', // <-- ADD '/images/course-highfield-iadt.jpg'
