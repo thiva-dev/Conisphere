@@ -138,7 +138,18 @@
   border-color: rgba(255, 255, 255, 0.85);
 }
 
+/* Fix Swiper Fade Click-Through (Only Active Slide Receives Clicks) */
+.hero-slider-wrapper .swiper-slide {
+  pointer-events: none !important;
+}
+
+.hero-slider-wrapper .swiper-slide-active {
+  pointer-events: auto !important;
+  z-index: 10 !important;
+}
+
 @media (min-width: 640px) {
   .hero-dot { width: 10px; height: 10px; }
   .hero-dot.is-active { width: 30px; }
 }
+

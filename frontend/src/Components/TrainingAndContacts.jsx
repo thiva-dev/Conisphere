@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import {
   Image as ImageIcon, Award, ShieldCheck, MapPin,
-  Phone, Copy, Check, ArrowRight
+  Phone, Copy, Check, Flame, TrendingUp
 } from 'lucide-react';
 
 import 'swiper/css';
@@ -22,9 +22,9 @@ const approachSteps = [
 
 // Official UAE Dirham Symbol SVG (Never shows missing font boxes!)
 const UaeDirhamIcon = () => (
-  <svg
+    <svg
     viewBox="0 0 24 24"
-    className="w-5 h-5 inline-block text-[#211859] shrink-0"
+    className="w-4 h-4 inline-block text-[#211859] shrink-0"
     fill="none"
     stroke="currentColor"
     strokeWidth="2.3"
@@ -39,42 +39,52 @@ const UaeDirhamIcon = () => (
   </svg>
 );
 
-// Part 2: Our Popular Courses (img & price values later easily add pannalam!)
+const WHATSAPP_NUMBER = '919043133663'; // <-- Unga WhatsApp number (without + or spaces)
+
+// Part 2: Our Popular Courses (1st card: XXXX | Others: XXX)
 const popularCourses = [
   {
     title: 'NEBOSH IGC',
     passRate: 'Most Enrolled',
+    badgeStyle: 'bg-gradient-to-r from-[#211859]/90 to-[#a62675]/90 text-white',
+    badgeIcon: Flame,
     accent: 'from-[#211859] to-[#a62675]',
-    img: '/Homepages/popular-2.jpg', 
+    img: '/Homepages/popular-2.jpg',
     desc: 'Internationally recognised qualification in Occupational Health & Safety — ideal for safety officers and HSE leaders globally.',
-    price: 'XXXX', // <-- 1st Course Price Shown (4-digit XXXX)
+    price: 'XXXX',
     to: '/courses/nebosh-igc',
   },
   {
     title: 'OSHA 30hrs General Industry',
     passRate: '95% Pass Rate',
+    badgeStyle: 'bg-[#211859]/88 text-amber-300',
+    badgeIcon: TrendingUp,
     accent: 'from-[#a62675] to-[#e14b9e]',
-    img: '/Homepages/popular-2.jpg', // <-- ADD '/images/course-osha-30.jpg'
+    img: '/Homepages/popular-2.jpg',
     desc: 'Comprehensive US OSHA workplace safety program covering hazard recognition, avoidance, abatement, and prevention.',
-    price: '', // <-- Later add 4-digit price here (e.g. '1500')
+    price: 'XXX',
     to: '/courses/osha-30-general',
   },
   {
     title: 'IOSH Managing Safely',
     passRate: '95% Pass Rate',
+    badgeStyle: 'bg-[#211859]/88 text-emerald-300',
+    badgeIcon: TrendingUp,
     accent: 'from-[#372985] to-[#6d28d9]',
-    img: '/Homepages/popular-2.jpg', // <-- ADD '/images/course-iosh.jpg'
+    img: '/Homepages/popular-2.jpg',
     desc: 'Leading UK qualification equipping managers and supervisors with practical tools to assess and control workplace risks.',
-    price: '', // <-- Later add 4-digit price here (e.g. '1200')
+    price: 'XXX',
     to: '/courses/iosh-managing-safely',
   },
   {
-    title: ' Train the Trainer – IADT',
+    title: 'Train the Trainer – IADT',
     passRate: 'Highfield L3',
+    badgeStyle: 'bg-gradient-to-r from-[#a62675]/90 to-[#211859]/90 text-amber-300',
+    badgeIcon: Award,
     accent: 'from-[#211859] to-[#E0B04A]',
-    img: '/Homepages/popular-2.jpg', // <-- ADD '/images/course-highfield-iadt.jpg'
+    img: '/Homepages/popular-2.jpg',
     desc: 'Highfield International Level 3 Award designed for aspiring HSE trainers to plan, deliver, and assess safety sessions.',
-    price: '', // <-- Later add 4-digit price here (e.g. '1800')
+    price: 'XXX',
     to: '/courses/highfield-l3-iadt',
   },
 ];
@@ -127,80 +137,96 @@ export default function TrainingAndContacts() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {popularCourses.map((course) => (
-              <Link
-                key={course.title}
-                to={course.to}
-                className="popular-course-card group rounded-3xl p-4 sm:p-5 flex flex-col justify-between h-full"
-              >
+            {popularCourses.map((course) => {
+              const BadgeIcon = course.badgeIcon;
+              const waText = `Hi Cognisphere MC, I would like to contact you for the price and batch details of ${course.title}.`;
+              const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+              return (
+                <div
+                  key={course.title}
+                  className="popular-course-card group rounded-3xl p-4 sm:p-5 flex flex-col justify-between h-full"
+                >
                   <span className="popular-top-bar" aria-hidden="true" />
-                <div>
-                  {/* Top Photo Box + Pass Rate Floating Badge (Matches Reference Layout!) */}
-                  <div className="relative h-44 rounded-2xl overflow-hidden bg-[#f4f1fb] border border-[#e8e2f5]">
-                    {course.img ? (
-                      <img
-                        src={course.img}
-                        alt={course.title}
-                        className="course-thumb-img w-full h-full object-cover"
+
+                  {/* Top Clickable Course Area (Navigates to Course Page) */}
+                  <Link to={course.to} className="block">
+                    <div className="relative h-44 rounded-2xl overflow-hidden bg-[#f4f1fb] border border-[#e8e2f5]">
+                      {course.img ? (
+                        <img
+                          src={course.img}
+                          alt={course.title}
+                          className="course-thumb-img w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center text-[#211859]/55 p-4 text-center">
+                          <Award className="w-8 h-8 text-[#E0B04A] mb-1.5" />
+                          <span className="text-[11px] font-semibold">Course Photo Slot</span>
+                        </div>
+                      )}
+
+                      {/* Subtle Right-Edge Brand Accent Curve */}
+                      <div
+                        aria-hidden="true"
+                        className={`absolute inset-y-0 right-0 w-3 bg-gradient-to-b ${course.accent} opacity-90`}
                       />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-[#211859]/55 p-4 text-center">
-                        <Award className="w-8 h-8 text-[#E0B04A] mb-1.5" />
-                        <span className="text-[11px] font-semibold">Course Photo Slot</span>
+
+                      {/* Upgraded Attractive Glass Hint Badge */}
+                      <div
+                        className={`course-hint-pill absolute bottom-2.5 left-2.5 px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 ${course.badgeStyle}`}
+                      >
+                        <BadgeIcon className="w-3.5 h-3.5 shrink-0" />
+                        <span className="text-[11px] font-bold tracking-wide">
+                          {course.passRate}
+                        </span>
                       </div>
-                    )}
+                    </div>
 
-                    {/* Subtle Right-Edge Brand Accent Curve */}
-                    <div
-                      aria-hidden="true"
-                      className={`absolute inset-y-0 right-0 w-3 bg-gradient-to-b ${course.accent} opacity-90`}
-                    />
+                    <h3 className="mt-4 text-lg font-bold text-[#211859] group-hover:text-[#a62675] transition-colors leading-snug">
+                      {course.title}
+                    </h3>
 
-                    {/* Bottom-Left Pass Rate Badge */}
-                    <div className="absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-xl shadow-md border border-[#ece7f6] text-left leading-tight">
-                      <span className="block text-[11px] font-extrabold text-[#211859]">
-                        {course.passRate}
-                      </span>
+                    <p className="mt-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                      {course.desc}
+                    </p>
+                  </Link>
+
+                  {/* Bottom Divider + Left Price & Right-Side Opposite WhatsApp Button */}
+                  <div className="mt-6 pt-4">
+                    <div className={`w-10 h-[3px] rounded-full bg-gradient-to-r ${course.accent} mb-3`} />
+
+                    <div className="flex items-end justify-between gap-2 flex-nowrap">
+                      <div className="shrink-0">
+                        <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-500">
+                          Prices Start From
+                        </p>
+                        <div className="mt-0.5 flex items-center gap-1 text-lg xl:text-xl font-extrabold text-[#211859] leading-none">
+                          <UaeDirhamIcon />
+                          <span>{course.price}</span>
+                        </div>
+                      </div>
+
+                      <a
+                        href={waLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="course-wa-btn ml-auto inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[10px] xl:text-[11px] font-bold whitespace-nowrap shrink-0"
+                      >
+                        <svg viewBox="0 0 32 32" className="w-3.5 h-3.5 fill-white shrink-0" aria-hidden="true">
+                          <path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 29l6.78-1.78a12.75 12.75 0 0 0 6.13 1.56h.01c7.06 0 12.79-5.73 12.79-12.8 0-3.42-1.33-6.64-3.75-9.05A12.72 12.72 0 0 0 16.01 3.2zm7.46 18.17c-.31.88-1.82 1.68-2.52 1.78-.65.1-1.47.14-2.37-.15-.55-.18-1.26-.41-2.16-.8-3.8-1.64-6.28-5.48-6.47-5.73-.19-.26-1.55-2.06-1.55-3.93 0-1.87.98-2.79 1.33-3.17.35-.38.76-.48 1.01-.48.25 0 .51 0 .73.01.24.01.55-.09.86.66.31.76 1.07 2.62 1.17 2.81.09.19.16.41.03.67-.13.26-.19.42-.38.64-.19.22-.4.5-.57.67-.19.19-.39.4-.17.78.22.38.98 1.62 2.11 2.62 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.25.95-1.11 1.2-1.49.26-.38.51-.32.86-.19.35.13 2.24 1.06 2.62 1.25.38.19.64.28.73.44.1.16.1.91-.21 1.79z" />
+                        </svg>
+                        <span>Contact for price</span>
+                      </a>
                     </div>
                   </div>
-
-                  {/* Course Title & Description */}
-                  <h3 className="mt-4 text-lg font-bold text-[#211859] group-hover:text-[#a62675] transition-colors leading-snug">
-                    {course.title}
-                  </h3>
-
-                  <p className="mt-2 text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                    {course.desc}
-                  </p>
                 </div>
-
-                {/* Bottom Divider + Price (Shown when `price` is set; 1st Course has XXXX!) */}
-                <div className="mt-6 pt-4">
-                  <div className={`w-10 h-[3px] rounded-full bg-gradient-to-r ${course.accent} mb-3`} />
-
-                  {course.price ? (
-                    <div>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                        Prices Start From
-                      </p>
-                      <div className="mt-1 flex items-center gap-1.5 text-2xl font-extrabold text-[#211859]">
-                        <UaeDirhamIcon />
-                        <span>{course.price}</span>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#a62675] group-hover:translate-x-1 transition-transform">
-                      <span>Explore Course</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </div>
-                  )}
-                </div>
-              </Link>
-            ))}
+              );
+            })}
           </div>
 
         </div>
       </section>
+
 
       {/* ================= PART 2: INTERACTIVE REGIONAL CONTACTS (PURE WHITE) ================= */}
       <section className="w-full bg-white py-7 sm:py-10 px-4 sm:px-6 border-t border-[#ece7f6]">

@@ -122,25 +122,36 @@ const coursesMegaData = [
   },
 ];
 
-// 3. SYMMETRICAL LOCATIONS DATA (UAE Flagship + Balanced 3x4 India Grid)
-const uaeLocations = [
-  { label: 'Dubai', tag: 'UAE HQ', path: '/locations/dubai' },
-  { label: 'Abu Dhabi', tag: 'UAE Hub', path: '/locations/abu-dhabi' },
-];
-
-const indiaLocations = [
-  { label: 'Delhi', path: '/locations/delhi' },
-  { label: 'Mumbai', path: '/locations/mumbai' },
-  { label: 'Chennai', path: '/locations/chennai' },
-  { label: 'Bangalore', path: '/locations/bangalore' },
-  { label: 'Hyderabad', path: '/locations/hyderabad' },
-  { label: 'Kochi', path: '/locations/kochi' },
-  { label: 'Kolkata', path: '/locations/kolkata' },
-  { label: 'Pune', path: '/locations/pune' },
-  { label: 'Patna', path: '/locations/patna' },
-  { label: 'Coimbatore', path: '/locations/coimbatore' },
-  { label: 'Madurai', path: '/locations/madurai' },
-  { label: 'Trichy', path: '/locations/trichy' },
+// 3. INTERACTIVE LOCATIONS DATA (Dubai & GCC Hubs Only)
+const locationHubs = [
+  {
+    key: 'Dubai',
+    label: 'Dubai',
+    tag: 'UAE Hub',
+    rightHeading: 'UAE Training Centres (7 Cities)',
+    cities: [
+      { label: 'Abu Dhabi', path: '/locations/abu-dhabi' },
+      { label: 'Ajman', path: '/locations/ajman' },
+      { label: 'Dubai', path: '/locations/dubai' },
+      { label: 'Fujairah', path: '/locations/fujairah' },
+      { label: 'Ras Al Khaimah', path: '/locations/ras-al-khaimah' },
+      { label: 'Sharjah', path: '/locations/sharjah' },
+      { label: 'Umm Al Quwain', path: '/locations/umm-al-quwain' },
+    ],
+  },
+  {
+    key: 'GCC',
+    label: 'GCC',
+    tag: 'GCC Hub',
+    rightHeading: 'GCC Training Countries (5 Regions)',
+    cities: [
+      { label: 'Saudi', path: '/locations/saudi' },
+      { label: 'Kuwait', path: '/locations/kuwait' },
+      { label: 'Qatar', path: '/locations/qatar' },
+      { label: 'Oman', path: '/locations/oman' },
+      { label: 'Bahrain', path: '/locations/bahrain' },
+    ],
+  },
 ];
 
 // 4. CORPORATE TRAININGS & SERVICES DATA
@@ -210,6 +221,9 @@ function Navbar() {
   const [lastMenu, setLastMenu] = useState('Courses');
   const [activeCourseKey, setActiveCourseKey] = useState('NEBOSH');
 
+  const [activeLocationHub, setActiveLocationHub] = useState('Dubai');
+  const [mobileLocHub, setMobileLocHub] = useState(null);
+
   const [logoFailed, setLogoFailed] = useState(false);
   const [badgeFailed, setBadgeFailed] = useState(false);
 
@@ -253,6 +267,9 @@ function Navbar() {
   const activeCourseObj =
     coursesMegaData.find((c) => c.key === activeCourseKey) || coursesMegaData[0];
   const displayMenu = openMenu || lastMenu;
+
+  const activeLocationObj =
+    locationHubs.find((h) => h.key === activeLocationHub) || locationHubs[0];
 
   return (
     <>
@@ -484,32 +501,38 @@ function Navbar() {
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5 pt-1">
-                    {uaeLocations.map((uae) => (
-                      <Link
-                        key={uae.path}
-                        to={uae.path}
-                        onClick={closeAll}
-                        className="uae-hub-card rounded-xl p-3 flex flex-col justify-between group"
-                      >
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                          {uae.tag}
-                        </span>
-                        <span className="mt-1 text-sm font-bold text-white flex items-center justify-between">
-                          {uae.label}
-                          <ArrowRight className="w-3.5 h-3.5 text-amber-300 group-hover:translate-x-0.5 transition-transform" />
-                        </span>
-                      </Link>
-                    ))}
+                    {locationHubs.map((hub) => {
+                      const isHubActive = activeLocationHub === hub.key;
+                      return (
+                        <button
+                          key={hub.key}
+                          type="button"
+                          onClick={() => setActiveLocationHub(hub.key)}
+                          onMouseEnter={() => setActiveLocationHub(hub.key)}
+                          className={`uae-hub-card rounded-xl p-3 flex flex-col justify-between text-left group cursor-pointer ${
+                            isHubActive ? 'ring-2 ring-[#E0B04A] brightness-110' : 'opacity-85 hover:opacity-100'
+                          }`}
+                        >
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                            {hub.tag}
+                          </span>
+                          <span className="mt-1 text-sm font-bold text-white flex items-center justify-between w-full">
+                            {hub.label}
+                            <ArrowRight className="w-3.5 h-3.5 text-amber-300 group-hover:translate-x-0.5 transition-transform" />
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* Right: Balanced 3x4 India Training Centres Grid */}
+                {/* Right: 3-Column Cities Grid (Updates Dynamically for Dubai / GCC!) */}
                 <div className="col-span-8 mega-col-divider pl-6">
                   <p className="text-[10.5px] font-bold uppercase tracking-widest text-[#E0B04A] mb-3">
-                    India Training Centres (12 Cities)
+                    {activeLocationObj.rightHeading}
                   </p>
                   <div className="grid grid-cols-3 gap-2.5">
-                    {indiaLocations.map((city) => (
+                    {activeLocationObj.cities.map((city) => (
                       <Link
                         key={city.path}
                         to={city.path}
@@ -709,7 +732,7 @@ function Navbar() {
             )}
           </div>
 
-          {/* Mobile Locations Accordion */}
+          {/* Mobile Locations Accordion (Dubai & GCC) */}
           <div>
             <button
               type="button"
@@ -722,16 +745,42 @@ function Navbar() {
               <ChevronDown className={`w-4 h-4 transition-transform ${mobileAccordion === 'Locations' ? 'rotate-180' : ''}`} />
             </button>
             {mobileAccordion === 'Locations' && (
-              <div className="pl-4 py-1 space-y-1 border-l-2 border-[#a62675] ml-3 my-1">
-                {[...uaeLocations, ...indiaLocations].map((loc) => (
-                  <Link key={loc.path} to={loc.path} onClick={closeAll} className="block px-3 py-1.5 text-sm text-slate-700 hover:text-[#a62675]">
-                    {loc.label}
-                  </Link>
-                ))}
+              <div className="pl-3 py-1 space-y-1 border-l-2 border-[#a62675] ml-3 my-1">
+                {locationHubs.map((hub) => {
+                  const isOpen = mobileLocHub === hub.key;
+                  return (
+                    <div key={hub.key}>
+                      <button
+                        type="button"
+                        onClick={() => setMobileLocHub(isOpen ? null : hub.key)}
+                        className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm font-semibold cursor-pointer ${
+                          isOpen ? 'text-[#a62675] bg-[#f8f7fc]' : 'text-[#211859]'
+                        }`}
+                      >
+                        <span>{hub.label}</span>
+                        <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                      </button>
+                      {isOpen && (
+                        <div className="pl-3 py-1 space-y-1 border-l border-[#dcd3ef] ml-2 my-1">
+                          {hub.cities.map((city) => (
+                            <Link
+                              key={city.path}
+                              to={city.path}
+                              onClick={closeAll}
+                              className="block px-2.5 py-1 text-xs text-slate-700 hover:text-[#a62675]"
+                            >
+                              {city.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             )}
           </div>
-
+          
           {/* Mobile Corporate Trainings & Services */}
           {Object.keys(simpleMegaMenus).map((menu) => (
             <div key={menu}>

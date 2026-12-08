@@ -11,6 +11,7 @@ import { fetchPublicBatches, submitEnquiry } from '../api';
 import GoogleRecaptcha from '../Components/GoogleRecaptcha';
 import './NeboshIgc.css';
 import PhoneInput from '../Components/PhoneInput';
+import ReviewsAndFeedback from '../Components/ReviewsAndFeedback';
 
 const learnersJourneyImg = '/Course/journey.webp';
 const posterLeftImg = '/Course/Reg-1.webp';
@@ -613,7 +614,7 @@ export default function NeboshIgc2() {
 
         </div>
       </section>
-
+<ReviewsAndFeedback />
      {/* =====================================================================
           REMAINING: LEARNER'S JOURNEY + REGISTER COURSE & EXAM (30% IMG + 70% FORM)
          ===================================================================== */}

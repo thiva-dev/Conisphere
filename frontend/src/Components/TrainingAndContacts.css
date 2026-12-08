@@ -73,6 +73,29 @@
 .course-thumb-img {
   transition: transform 0.45s ease;
 }
+
+/* Classy Frosted Glass Top-Hint Pill */
+.course-hint-pill {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 6px 16px rgba(13, 8, 40, 0.28);
+}
+
+/* Official WhatsApp Green "Contact for price" Pill Button */
+.course-wa-btn {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(37, 211, 102, 0.32);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.course-wa-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.48);
+}
+
 /* ================= PART 3: INTERACTIVE REGIONAL SUPPORT ================= */
 .region-filter-pill {
   background: #f8f7fc;

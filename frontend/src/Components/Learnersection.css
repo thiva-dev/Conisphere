@@ -9,13 +9,26 @@
   transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1) !important;
 }
 
+/* Default: Outer 4th/5th clipped edges invisible-aa irukum */
 .learner-card {
-  opacity: 0.82;
-  transition: opacity 1.2s ease, transform 1.2s ease;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.75s ease, transform 0.75s ease;
 }
 
+/* Active Center Card eppovum 100% sharp-aa visible */
 .swiper-slide-active .learner-card {
   opacity: 1;
+  pointer-events: auto;
+}
+
+/* Tablet & Desktop (>= 640px): Left (prev) + Center (active) + Right (next) — Strictly 3 Full Cards! */
+@media (min-width: 640px) {
+  .swiper-slide-prev .learner-card,
+  .swiper-slide-next .learner-card {
+    opacity: 0.88;
+    pointer-events: auto;
+  }
 }
 
 /* Photo Hover Smooth Zoom */

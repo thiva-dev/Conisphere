@@ -4,31 +4,24 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectFade, Keyboard } from 'swiper/modules';
 import { ChevronLeft, ChevronRight, ArrowRight, Image as ImageIcon } from 'lucide-react';
 
-// Swiper Base + Fade Effect CSS mattum (Ugly default navigation CSS load pannala!)
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 import './Heroslider.css';
 
-/* =====================================================================
-   SLIDES DATA ARRAY:
-   - image: Inga unga banner image path kudunga (e.g. '/images/banner1.jpg')
-   - buttonText: Button-la enna text varanum
-   - redirectTo: Click panna endha page-ku poganum (Future-la mathikalam)
-   ===================================================================== */
 const slidesData = [
   {
     id: 1,
-    image: '/Pictures/banner-1.webp', 
+    image: '/Pictures/banner-1.webp',
     alt: 'Cognisphere NEBOSH IGC Results Banner',
     buttonText: 'Book Your Seat',
-    redirectTo: '/contact',
+    redirectTo: '#get-in-touch',
   },
   {
     id: 2,
-    image: '/Pictures/banner-2.webp', 
+    image: '/Pictures/banner-2.webp',
     alt: 'Global HSE Certification Courses - NEBOSH, IOSH, OSHA',
     buttonText: 'Explore Courses',
-    redirectTo: '/courses/nebosh-igc',
+    redirectTo: '#popular-courses',
   },
   {
     id: 3,
@@ -40,11 +33,35 @@ const slidesData = [
 ];
 
 function Heroslider() {
-  // Swiper instance & current slide index-ah React state-la control panrom
   const [swiperRef, setSwiperRef] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // Future-la external link (https://...) or internal route (/contact) rendum work aaga helper
+  // 1. "Book Your Seat" -> Triggers RegisterSection's exact "Get in Touch" Popup!
+  const handleOpenGetInTouchPopup = () => {
+    const getInTouchBtn = Array.from(document.querySelectorAll('#register button')).find(
+      (btn) => btn.textContent?.toLowerCase().includes('get in touch')
+    );
+    if (getInTouchBtn) {
+      getInTouchBtn.click();
+    } else {
+      document.getElementById('register')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  // 2. "Explore Courses" -> Scrolls smoothly to TrainingAndContacts "Our Popular Courses"!
+  const handleScrollToPopularCourses = () => {
+    const byId = document.getElementById('popular-courses');
+    if (byId) {
+      byId.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    const heading = Array.from(document.querySelectorAll('h2')).find((el) =>
+      el.textContent?.toLowerCase().includes('our popular courses')
+    );
+    const target = heading?.closest('section') || heading;
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const renderRedirectButton = (slide) => {
     const btnClasses =
       'hero-cta-btn inline-flex items-center gap-1.5 sm:gap-2.5 pl-2.5 pr-1 py-0.5 sm:pl-6 sm:pr-2.5 sm:py-2 lg:pl-7 lg:pr-3 lg:py-2.5 rounded-full text-[9.5px] sm:text-xs lg:text-sm font-extrabold tracking-wide cursor-pointer';
@@ -58,35 +75,22 @@ function Heroslider() {
       </>
     );
 
-    // 1. Book Your Seat -> Offer Popup Open Pannum
-    if (slide.redirectTo === '#open-popup' || slide.buttonText.toLowerCase().includes('book')) {
+    if (slide.redirectTo === '#get-in-touch') {
       return (
-        <button
-          type="button"
-          onClick={() => window.dispatchEvent(new CustomEvent('open-register-popup'))}
-          className={btnClasses}
-        >
+        <button type="button" onClick={handleOpenGetInTouchPopup} className={btnClasses}>
           {content}
         </button>
       );
     }
 
-    // 2. Explore Courses -> Home Page Our Popular Courses-ku Scroll Pannum
-    if (slide.redirectTo === '#popular-courses' || slide.buttonText.toLowerCase().includes('explore')) {
+    if (slide.redirectTo === '#popular-courses') {
       return (
-        <button
-          type="button"
-          onClick={() =>
-            document.getElementById('popular-courses')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          }
-          className={btnClasses}
-        >
+        <button type="button" onClick={handleScrollToPopularCourses} className={btnClasses}>
           {content}
         </button>
       );
     }
 
-    // 3. External URL or Internal Route (e.g. /jobs)
     if (slide.redirectTo.startsWith('http')) {
       return (
         <a href={slide.redirectTo} target="_blank" rel="noopener noreferrer" className={btnClasses}>
@@ -123,13 +127,8 @@ function Heroslider() {
       >
         {slidesData.map((slide) => (
           <SwiperSlide key={slide.id} className="relative w-full overflow-hidden">
-
             {slide.image ? (
-              <img
-                src={slide.image}
-                alt={slide.alt}
-                className="hero-slide-img"
-              />
+              <img src={slide.image} alt={slide.alt} className="hero-slide-img" />
             ) : (
               <div className="w-full min-h-[300px] sm:min-h-[420px] flex flex-col items-center justify-center text-center px-6 bg-gradient-to-br from-[#1b144a] via-[#211859] to-[#3a1654]">
                 <div className="border-2 border-dashed border-purple-300/35 rounded-2xl px-6 py-8 sm:px-14 sm:py-12 bg-white/5 backdrop-blur-sm max-w-xl w-full">
@@ -137,9 +136,7 @@ function Heroslider() {
                   <p className="text-white font-semibold text-sm sm:text-lg">
                     Slide {slide.id} — Banner Image Slot
                   </p>
-                  <p className="text-purple-200/75 text-xs sm:text-sm mt-1">
-                    {slide.alt}
-                  </p>
+                  <p className="text-purple-200/75 text-xs sm:text-sm mt-1">{slide.alt}</p>
                 </div>
               </div>
             )}
@@ -150,12 +147,10 @@ function Heroslider() {
                 {renderRedirectButton(slide)}
               </div>
             </div>
-
           </SwiperSlide>
         ))}
       </Swiper>
 
-      {/* ================= CUSTOM LEFT / RIGHT GLASS ARROWS ================= */}
       {/* CUSTOM LEFT / RIGHT GLASS ARROWS */}
       <button
         type="button"
@@ -186,7 +181,6 @@ function Heroslider() {
           />
         ))}
       </div>
-
     </section>
   );
 }

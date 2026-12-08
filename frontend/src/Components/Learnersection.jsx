@@ -49,16 +49,16 @@ function Learnersection() {
           autoplay={{ delay: 2500, disableOnInteraction: false, pauseOnMouseEnter: true }}
           pagination={{ clickable: true }}
           coverflowEffect={{
-            rotate: 22,
-            stretch: 28,
-            depth: 110,
+            rotate: 18,
+            stretch: 0,
+            depth: 95,
             modifier: 1,
             slideShadows: false,
           }}
           breakpoints={{
-            0: { slidesPerView: 1, spaceBetween: 56 },
-            640: { slidesPerView: 2.2, spaceBetween: 16 },
-            1024: { slidesPerView: 3, spaceBetween: 12 },
+            0: { slidesPerView: 1, spaceBetween: 24 },
+            640: { slidesPerView: 3, spaceBetween: 16 },
+            1024: { slidesPerView: 3, spaceBetween: 24 },
           }}
           className="learners-swiper"
         >
