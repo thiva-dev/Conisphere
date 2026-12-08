@@ -39,7 +39,7 @@ const UaeDirhamIcon = () => (
   </svg>
 );
 
-const WHATSAPP_NUMBER = '919043133663'; // <-- Unga WhatsApp number (without + or spaces)
+const WHATSAPP_NUMBER = '971523764712'; // <--  WhatsApp number (without + or spaces)
 
 // Part 2: Our Popular Courses (1st card: XXXX | Others: XXX)
 const popularCourses = [
