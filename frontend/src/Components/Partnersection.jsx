@@ -7,47 +7,31 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import './Partnersection.css';
 
-/* =====================================================================
-   PARTNERS DATA:
-   - Sitthappa PNG logos kudutha udane 'public/partners/' la pottu
-     src: '/partners/nebosh.png' nu add pannunga.
-   ===================================================================== */
+// 4 Accredited Partners (Equal Size & Symmetrical Alignment)
 const partners = [
   {
     name: 'NEBOSH Learning Partner',
     code: 'Gold 1844',
     src: '/Pictures/Nebosh-logo-Horizontal.webp',
     redirectTo: '/courses/nebosh-igc',
-    desktopSize: 'lg:w-[155px] lg:h-[105px] xl:w-[178px] xl:h-[120px]',
   },
   {
     name: 'IOSH Approved Provider',
     code: 'Centre 5331',
     src: '/Pictures/partner-1.webp',
     redirectTo: '/courses/iosh',
-    desktopSize: 'lg:w-[168px] lg:h-[115px] xl:w-[192px] xl:h-[132px]',
   },
   {
     name: 'BCSP Certified',
     code: 'CSP & ASP',
-    src: '/Pictures/partner-2.webp', 
+    src: '/Pictures/partner-2.webp',
     redirectTo: '/courses/bcsp',
-    desktopSize: 'lg:w-[190px] lg:h-[132px] xl:w-[218px] xl:h-[150px]', // Center Highlight
-    isFeatured: true,
   },
   {
     name: 'Highfield Approved Centre',
     code: 'No. 37570',
-    src: '/Pictures/partner-3.webp', 
+    src: '/Pictures/partner-3.webp',
     redirectTo: '/courses/highfield',
-    desktopSize: 'lg:w-[168px] lg:h-[115px] xl:w-[192px] xl:h-[132px]',
-  },
-  {
-    name: 'Approved Training Code',
-    code: 'TN / GCC / 97525',
-    src: '/Pictures/partner-4.webp',
-    redirectTo: '/about',
-    desktopSize: 'lg:w-[155px] lg:h-[105px] xl:w-[178px] xl:h-[120px]',
   },
 ];
 
@@ -61,46 +45,45 @@ function Diamond() {
 
 function Partnersection() {
   return (
-    /* Outer Wrapper: Box full width pogama centered-aa alavoda vaikum */
-    <section className="w-full py-6 sm:py-8 px-4 sm:px-6">
-      <div className="partners-box-bg relative max-w-6xl mx-auto rounded-2xl sm:rounded-3xl overflow-hidden px-5 sm:px-8 lg:px-10 py-6 sm:py-9">
+    <section className="w-full py-6 sm:py-8">
+      <div className="partners-box-bg relative w-[90%] max-w-[1400px] mx-auto rounded-2xl sm:rounded-3xl overflow-hidden px-5 sm:px-8 lg:px-10 py-7 sm:py-10">
 
-        {/* Magenta Glow */}
+        {/* Subtle Brand Ambient Glow */}
         <div
           aria-hidden="true"
           className="partners-glow pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[300px] sm:h-[420px] sm:w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full"
         />
 
-        {/* Compact Reduced Heading */}
+        {/* Heading */}
         <div className="relative flex items-center justify-center gap-3 sm:gap-4">
           <span className="hidden h-0.5 w-12 sm:block md:w-20 bg-gradient-to-r from-transparent to-[#E0B04A]" />
           <Diamond />
-          <h2 className="text-center text-xl sm:text-2xl lg:text-[30px] font-semibold tracking-wide text-white">
+          <h2 className="text-center text-xl sm:text-2xl lg:text-[30px] font-semibold tracking-wide text-[#211859]">
             Accredited Partners
           </h2>
           <Diamond />
           <span className="hidden h-0.5 w-12 sm:block md:w-20 bg-gradient-to-l from-transparent to-[#E0B04A]" />
         </div>
 
-        {/* ================= DESKTOP VIEW (>= 1024px): Symmetrical Podium Row ================= */}
-        <div className="relative mt-10 hidden lg:flex lg:items-center lg:justify-center gap-4 xl:gap-5">
+        {/* ================= DESKTOP VIEW (>= 1024px): Equal 4-Column Symmetrical Row ================= */}
+        <div className="relative mt-9 hidden lg:grid lg:grid-cols-4 gap-5 xl:gap-7 items-center">
           {partners.map((p, i) => (
-            <span
+            <Link
               key={p.name}
               to={p.redirectTo}
               aria-label={`${p.name} - ${p.code}`}
-              style={{ animationDelay: `${0.1 + i * 0.1}s, ${0.4 + i * 0.25}s` }}
-              className={`partner-card group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border-t-[3.5px] border-[#E0B04A] bg-white p-3 shadow-[0_12px_28px_rgba(10,8,40,0.4)] transition-[transform,box-shadow] duration-300 hover:-translate-y-2.5 hover:scale-105 hover:shadow-[0_20px_42px_rgba(166,38,117,0.5)] ${p.desktopSize}`}
+              style={{ animationDelay: `${0.08 + i * 0.1}s, ${0.35 + i * 0.22}s` }}
+              className="partner-card group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border-t-[4px] border-[#E0B04A] bg-white p-5 h-[132px] xl:h-[148px] w-full transition-[transform,box-shadow] duration-300 hover:-translate-y-2.5 hover:scale-[1.03]"
             >
               {p.src ? (
                 <img
                   src={p.src}
                   alt={p.name}
-                  className="max-h-[80%] max-w-[88%] object-contain"
+                  className="max-h-[78%] max-w-[84%] object-contain"
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center text-center">
-                  <Award className="w-5 h-5 text-[#E0B04A] mb-1" />
+                  <Award className="w-6 h-6 text-[#E0B04A] mb-1" />
                   <span className="text-xs font-bold text-[#211859] leading-tight">
                     {p.name}
                   </span>
@@ -110,19 +93,18 @@ function Partnersection() {
                 </div>
               )}
 
+              {/* Gold Shine Sweep */}
               <span className="pointer-events-none absolute left-[-75%] top-0 h-full w-2/5 -skew-x-[20deg] bg-[#E0B04A]/25 transition-[left] duration-700 group-hover:left-[135%]" />
-            </span>
+            </Link>
           ))}
         </div>
 
-
-        {/* ================= MOBILE & TABLET VIEW (< 1024px): 1-by-1 Clean Full Slider ================= */}
+        {/* ================= MOBILE & TABLET VIEW (< 1024px): Clean Slider ================= */}
         <div className="relative mt-7 block lg:hidden">
           <Swiper
             modules={[Autoplay, Pagination]}
             slidesPerView={1}
             spaceBetween={24}
-            centeredSlides={false}
             loop
             grabCursor
             speed={700}
@@ -139,7 +121,7 @@ function Partnersection() {
                 <Link
                   to={p.redirectTo}
                   aria-label={`${p.name} - ${p.code}`}
-                  className="partner-card group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border-t-[4px] border-[#E0B04A] bg-white p-5 shadow-[0_12px_26px_rgba(10,8,40,0.12)] h-[132px] sm:h-[140px] w-full"
+                  className="partner-card group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border-t-[4px] border-[#E0B04A] bg-white p-5 h-[132px] sm:h-[140px] w-full"
                 >
                   {p.src ? (
                     <img
@@ -172,4 +154,3 @@ function Partnersection() {
 }
 
 export default Partnersection;
- 

@@ -1,5 +1,5 @@
 /* =========================================================
-   PartnersSection Boxed Styles (Blended Light Lavender-Glass Theme)
+   PartnersSection Boxed Styles (Light Lavender-Glass Theme)
    ========================================================= */
 
 .partners-box-bg {
@@ -14,12 +14,11 @@
     inset 0 2px 4px #ffffff;
 }
 
-/* Heading-ah Dark Navy (#211859)-kku automatic-aa maathum (No JSX edit needed!) */
 .partners-box-bg h2 {
   color: #211859 !important;
 }
 
-/* Subtle Warm Magenta Ambient Aura Behind Cards */
+/* Subtle Ambient Brand Glow Behind Cards */
 .partners-glow {
   background: radial-gradient(
     circle,
@@ -30,7 +29,7 @@
   animation: partners-pulse 4.5s ease-in-out infinite;
 }
 
-/* Clean White Partner Cards Popping Against Lavender Surface */
+/* Equal Symmetrical Partner Cards */
 .partner-card {
   opacity: 0;
   border-left: 1px solid #ece7f6;
@@ -83,112 +82,12 @@
   }
 }
 
-/* =========================================================
-   LearnersSection Custom Styles (White BG + 3D Curve Turn)
-   ========================================================= */
-
-.learners-section {
-  background-color: #ffffff;
-}
-
-/* 3D Perspective for Smooth Curved Turning */
-.learners-swiper {
-  perspective: 1200px;
-  padding-top: 16px !important;
-  padding-bottom: 24px !important;
-}
-
-/* Side Curved Cards vs Active Center Card */
-.learner-slide-card {
-  transition: transform 0.45s ease, opacity 0.45s ease;
-  opacity: 0.82;
-}
-
-.swiper-slide-active .learner-slide-card {
-  opacity: 1;
-}
-
-/* Portrait Photo Frame */
-.learner-photo-frame {
-  background: #f8f7fc;
-  border: 1px solid #ece7f6;
-  box-shadow: 0 12px 28px rgba(33, 24, 89, 0.08);
-  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
-}
-
-.swiper-slide-active .learner-photo-frame {
-  border-color: rgba(166, 38, 117, 0.35);
-  box-shadow: 0 18px 36px rgba(33, 24, 89, 0.14);
-}
-
-.learner-photo-frame:hover img {
-  transform: scale(1.06);
-}
-
-.learner-photo-frame img {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Course Badge Button (Matches PDF Indigo + Magenta Theme) */
-.learner-course-btn {
-  background: linear-gradient(135deg, #211859 0%, #372985 100%);
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(33, 24, 89, 0.22);
-  transition: all 0.28s ease;
-}
-
-.learner-course-btn:hover {
-  background: linear-gradient(135deg, #a62675 0%, #8c1d61 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(166, 38, 117, 0.32);
-}
-
-/* Subtle Nav Arrows on White Background */
-.learner-nav-btn {
-  background: #ffffff;
-  color: #211859;
-  border: 1px solid #e4dcf2;
-  box-shadow: 0 6px 18px rgba(33, 24, 89, 0.1);
-  transition: all 0.25s ease;
-}
-
-.learner-nav-btn:hover {
-  background: #a62675;
-  color: #ffffff;
-  border-color: #a62675;
-  transform: scale(1.08);
-}
-
-/* Custom Pagination Dots */
-.learner-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: #d8d0ea;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.learner-dot:hover {
-  background: #a62675;
-  opacity: 0.7;
-}
-
-.learner-dot.is-active {
-  width: 24px;
-  background: linear-gradient(90deg, #211859, #a62675);
-}
-
-
-
 /* ================= MOBILE PARTNER SWIPER SLIDER ================= */
-/* Zero horizontal padding on . */
 .partners-mobile-swiper {
   padding: 10px 0 38px !important;
   overflow: hidden !important;
 }
 
-/* Loop clones invisible aagama irukka opacity: 1 force panrom */
 .partners-mobile-swiper .partner-card {
   opacity: 1 !important;
   animation: partners-float 6s ease-in-out infinite;
@@ -197,7 +96,7 @@
 .partners-mobile-swiper .swiper-pagination-bullet {
   width: 8px;
   height: 8px;
-  background: rgba(255, 255, 255, 0.4);
+  background: #cfc6e4;
   opacity: 1;
   transition: all 0.3s ease;
 }
@@ -205,5 +104,5 @@
 .partners-mobile-swiper .swiper-pagination-bullet-active {
   width: 24px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #E0B04A, #e879c0);
+  background: linear-gradient(90deg, #211859, #a62675);
 }
