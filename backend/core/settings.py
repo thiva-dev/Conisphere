@@ -176,29 +176,25 @@ GROQ_API_KEY = os.getenv('GROQ_API_KEY', '').strip()
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-FRONTEND_URL = [
-    url.strip().rstrip('/')
-    for url in os.getenv('FRONTEND_URL', 'http://localhost:5173').split(',')
-    if url.strip()
+_raw_frontend_urls = os.getenv('FRONTEND_URL', '')
+FRONTEND_URLS = [
+    u.strip().rstrip('/')
+    for u in _raw_frontend_urls.split(',')
+    if u.strip()
 ]
+FRONTEND_URL = FRONTEND_URLS[0] if FRONTEND_URLS else "http://localhost:5173"
 
-CORS_ALLOWED_ORIGINS = FRONTEND_URL + [
+CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    *FRONTEND_URLS,
 ]
 
-CSRF_TRUSTED_ORIGINS = FRONTEND_URL + [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-]
-
-if FRONTEND_URL:
-    CORS_ALLOWED_ORIGINS.append(FRONTEND_URL)
-
-# All conisphere / cognisphere Vercel preview + production + official domain links for auto-allow!
+# All cognisphere / domain links auto-allowed
 CORS_ALLOWED_ORIGIN_REGEXES = [
     r"^https://co[g]?nisphere.*\.vercel\.app$",
     r"^https://([a-zA-Z0-9-]+\.)?cognispheremc\.com$",
+    r"^https://([a-zA-Z0-9-]+\.)?cognispheresafety\.ae$",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
@@ -206,9 +202,8 @@ CSRF_TRUSTED_ORIGINS = [
     "http://127.0.0.1:5173",
     "https://*.onrender.com",
     "https://*.vercel.app",
+    *FRONTEND_URLS,
 ]
-if FRONTEND_URL:
-    CSRF_TRUSTED_ORIGINS.append(FRONTEND_URL)
 
 SERPAPI_KEY = os.getenv('SERPAPI_KEY', '').strip()
 GOOGLE_MAPS_DATA_ID = '0x3baaf5a42602173f:0x4cdf01deaf04df44'
