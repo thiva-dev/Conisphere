@@ -176,14 +176,22 @@ GROQ_API_KEY = os.getenv('GROQ_API_KEY', '').strip()
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-FRONTEND_URL = os.getenv('FRONTEND_URL', '').strip().rstrip('/')
+FRONTEND_URL = [
+    url.strip().rstrip('/')
+    for url in os.getenv('FRONTEND_URL', 'http://localhost:5173').split(',')
+    if url.strip()
+]
 
-FRONTEND_URL = os.getenv('FRONTEND_URL', '').strip().rstrip('/')
-
-CORS_ALLOWED_ORIGINS = [
+CORS_ALLOWED_ORIGINS = FRONTEND_URL + [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
+
+CSRF_TRUSTED_ORIGINS = FRONTEND_URL + [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
 if FRONTEND_URL:
     CORS_ALLOWED_ORIGINS.append(FRONTEND_URL)
 
