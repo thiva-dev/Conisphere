@@ -496,8 +496,8 @@ export default function RegisterSection() {
                 <div className="relative">
                   <Phone className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <PhoneInput
-                    value={popupForm.whatsapp_number}
-                    onChange={(val) => setPopupForm({ ...popupForm, whatsapp_number: val })}
+                    value={pageForm.whatsapp_number}
+                    onChange={(val) => setPageForm((prev) => ({ ...prev, whatsapp_number: val }))}
                   />
                 </div>
 
@@ -697,8 +697,8 @@ export default function RegisterSection() {
                       </label>
                       <PhoneInput
                         value={pageForm.whatsapp_number}
-                        onChange={(val) => setPageForm({ ...pageForm, whatsapp_number: val })}
-                      />      
+                        onChange={(val) => setPageForm((prev) => ({ ...prev, whatsapp_number: val }))}
+                      />   
                     </div>
 
                     <div>
