@@ -419,3 +419,9 @@ class AdminOfferBannerView(APIView):
     def delete(self, request):
         OfferBanner.objects.all().delete()
         return Response({'detail': 'Offer banner removed successfully.'}, status=status.HTTP_200_OK)
+
+class HealthCheckView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        return Response({'status': 'ok'}, status=status.HTTP_200_OK)

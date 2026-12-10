@@ -14,12 +14,12 @@ import ReviewsAndFeedback from './Components/ReviewsAndFeedback';
 import RegisterSection from './Components/RegisterSection';
 import Footer from './Components/Footer';
 import FloatingWidgets from './Components/Floatingwidgets';
-import AdminLogin from './Pages/AdminLogin';
-import AdminDashboard from './Pages/AdminDashboard';
-import UpcomingBatches from './Pages/UpcomingBatches';
-import NeboshIgc from './Pages/NeboshIgc';
-import NeboshIgc2 from './Pages/NeboshIgc2';
-import Jobs from './Pages/Jobs';
+const AdminLogin = lazy(() => import('./Pages/AdminLogin'));
+const AdminDashboard = lazy(() => import('./Pages/AdminDashboard'));
+const UpcomingBatches = lazy(() => import('./Pages/UpcomingBatches'));
+const NeboshIgc = lazy(() => import('./Pages/NeboshIgc'));
+const NeboshIgc2 = lazy(() => import('./Pages/NeboshIgc2'));
+const Jobs = lazy(() => import('./Pages/Jobs'));
 
 
 

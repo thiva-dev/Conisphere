@@ -13,9 +13,12 @@ from .views import (
     GoogleReviewsPublicView,
     PublicOfferBannerView,
     AdminOfferBannerView,
+    HealthCheckView,
 )
 
 urlpatterns = [
+    path('health/', HealthCheckView.as_view(), name='health-check'),
+
     path('batches/', PublicBatchListView.as_view(), name='public-batch-list'),
     path('enquiries/', EnquiryCreateView.as_view(), name='enquiry-create'),
 

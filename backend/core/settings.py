@@ -49,6 +49,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'django.middleware.gzip.GZipMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'corsheaders.middleware.CorsMiddleware',
@@ -212,3 +213,4 @@ GOOGLE_REVIEWS_URL = (
     '+-+NEBOSH+Gold+Learning+Partner+(1844),+Tiruchirappalli&ludocid=5539148122619699012'
     '#lrd=0x3baaf5a42602173f:0x4cdf01deaf04df44,1'
 )
+
