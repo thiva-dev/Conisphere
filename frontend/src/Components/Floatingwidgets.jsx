@@ -57,10 +57,20 @@ export default function FloatingWidgets() {
 
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
+  const chatWindowRef = useRef(null);
   const userToggledRef = useRef(false);
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(DEFAULT_WA_TEXT)}`;
 
+   useEffect(() => {
+    const el = chatWindowRef.current;
+    if (!el) return;
+    if (!chatOpen && el.contains(document.activeElement)) {
+      document.activeElement?.blur();
+    }
+    el.inert = !chatOpen;
+  }, [chatOpen]);
+  
   // 15 seconds apram Chatbot auto-open aagum (manual-aa toggle pannalana)
   useEffect(() => {
     const autoTimer = setTimeout(() => {

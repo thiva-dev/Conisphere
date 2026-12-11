@@ -696,9 +696,9 @@ export default function RegisterSection() {
                         <span className="text-[#a62675]">*</span> WHATSAPP NUMBER
                       </label>
                       <PhoneInput
-                        value={pageForm.whatsapp_number}
-                        onChange={(val) => setPageForm((prev) => ({ ...prev, whatsapp_number: val }))}
-                      />   
+                        value={popupForm.whatsapp_number}
+                        onChange={(val) => setPopupForm((prev) => ({ ...prev, whatsapp_number: val }))}
+                      />
                     </div>
 
                     <div>
