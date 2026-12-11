@@ -1,4 +1,4 @@
-import React, { useEffect, lazy } from 'react';
+import React, { useEffect,Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Link} from 'react-router-dom';
 import './App.css';
 import { attachGlobalEmailValidation } from './api';
@@ -57,9 +57,9 @@ useEffect(() => {
           <Navbar />
         </div>
       )}
-      
       <main className="w-full flex-1">
-        <Routes>
+        <Suspense fallback={<CognisphereLoader label="Loading page..." />}>
+          <Routes>
           {/* Main Home Page */}
           <Route path="/" element={<HomePage />} />
 
@@ -100,6 +100,7 @@ useEffect(() => {
             }
            />
         </Routes>
+        </Suspense>
       </main>
 
       {/* Admin Dashboard illadha ella pages-layum Footer & FloatingWidgets varum */}
