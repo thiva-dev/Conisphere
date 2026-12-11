@@ -16,22 +16,28 @@ const partners = [
     redirectTo: '/courses/nebosh-igc',
   },
   {
+    name: 'IASP',
+    code: 'Centre 5331',
+    src: '/Pictures/partner-2.png',
+    redirectTo: '/courses/iosh',
+  },
+   {
     name: 'IOSH Approved Provider',
     code: 'Centre 5331',
     src: '/Pictures/partner-1.webp',
     redirectTo: '/courses/iosh',
   },
   {
-    name: 'BCSP Certified',
-    code: 'CSP & ASP',
-    src: '/Pictures/partner-2.webp',
-    redirectTo: '/courses/bcsp',
-  },
-  {
     name: 'Highfield Approved Centre',
     code: 'No. 37570',
-    src: '/Pictures/partner-3.webp',
+    src: '/Pictures/partner-4.webp',
     redirectTo: '/courses/highfield',
+  },
+  {
+    name: 'BCSP Certified',
+    code: 'CSP & ASP',
+    src: '/Pictures/partner-3.webp',
+    redirectTo: '/courses/bcsp',
   },
 ];
 
@@ -65,21 +71,21 @@ function Partnersection() {
           <span className="hidden h-0.5 w-12 sm:block md:w-20 bg-gradient-to-l from-transparent to-[#E0B04A]" />
         </div>
 
-        {/* ================= DESKTOP VIEW (>= 1024px): Equal 4-Column Symmetrical Row ================= */}
-        <div className="relative mt-9 hidden lg:grid lg:grid-cols-4 gap-5 xl:gap-7 items-center">
+        {/* ================= DESKTOP VIEW (>= 1024px): Auto-Fit Single Aligned Row ================= */}
+        <div className="relative mt-9 hidden lg:flex lg:flex-nowrap lg:items-stretch gap-4 xl:gap-6">
           {partners.map((p, i) => (
             <Link
               key={p.name}
               to={p.redirectTo}
               aria-label={`${p.name} - ${p.code}`}
               style={{ animationDelay: `${0.08 + i * 0.1}s, ${0.35 + i * 0.22}s` }}
-              className="partner-card group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border-t-[4px] border-[#E0B04A] bg-white p-5 h-[132px] xl:h-[148px] w-full transition-[transform,box-shadow] duration-300 hover:-translate-y-2.5 hover:scale-[1.03]"
+              className="partner-card group relative flex-1 min-w-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl border-t-[4px] border-[#E0B04A] bg-white p-3.5 xl:p-4 h-[126px] xl:h-[142px] transition-[transform,box-shadow] duration-300 hover:-translate-y-2.5 hover:scale-[1.03]"
             >
               {p.src ? (
                 <img
                   src={p.src}
                   alt={p.name}
-                  className="max-h-[78%] max-w-[84%] object-contain"
+                  className="max-h-[82%] max-w-[88%] object-contain"
                 />
               ) : (
                 <div className="flex flex-col items-center justify-center text-center">
@@ -117,12 +123,7 @@ function Partnersection() {
             className="partners-mobile-swiper"
           >
             {partners.map((p) => (
-              <SwiperSlide key={`mob-${p.name}`} className="px-2">
-                <Link
-                  to={p.redirectTo}
-                  aria-label={`${p.name} - ${p.code}`}
-                  className="partner-card group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border-t-[4px] border-[#E0B04A] bg-white p-5 h-[132px] sm:h-[140px] w-full"
-                >
+              <SwiperSlide key={`mob-${p.name}`} className="px-2">            
                   {p.src ? (
                     <img
                       src={p.src}
@@ -142,7 +143,6 @@ function Partnersection() {
                   )}
 
                   <span className="pointer-events-none absolute left-[-75%] top-0 h-full w-2/5 -skew-x-[20deg] bg-[#E0B04A]/25 transition-[left] duration-700 group-hover:left-[135%]" />
-                </Link>
               </SwiperSlide>
             ))}
           </Swiper>

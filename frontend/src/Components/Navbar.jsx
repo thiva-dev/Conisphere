@@ -304,6 +304,7 @@ function Navbar() {
             </Link>
 
             <div className="hidden xl:flex items-center">
+              <Link to="https://apps.nebosh.org.uk/where-to-study/SearchResult?tab=partner&keyword=1844" className="flex items-center">
               {!badgeFailed && neboshBadgeImg ? (
                 <img
                   src={neboshBadgeImg}
@@ -316,6 +317,7 @@ function Navbar() {
                   NEBOSH Gold
                 </div>
               )}
+              </Link>
             </div>
           </div>
 
