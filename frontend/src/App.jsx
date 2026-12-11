@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation, Link } from 'react-router-dom';
+import React, { useEffect, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation, Link} from 'react-router-dom';
 import './App.css';
 import { attachGlobalEmailValidation } from './api';
 import ErrorBoundary from './Components/ErrorBoundary';
