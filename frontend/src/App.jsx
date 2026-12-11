@@ -14,6 +14,7 @@ import ReviewsAndFeedback from './Components/ReviewsAndFeedback';
 import RegisterSection from './Components/RegisterSection';
 import Footer from './Components/Footer';
 import FloatingWidgets from './Components/Floatingwidgets';
+import CognisphereLoader from './Pages/CognisphereLoader';
 const AdminLogin = lazy(() => import('./Pages/AdminLogin'));
 const AdminDashboard = lazy(() => import('./Pages/AdminDashboard'));
 const UpcomingBatches = lazy(() => import('./Pages/UpcomingBatches'));
@@ -58,7 +59,14 @@ useEffect(() => {
         </div>
       )}
       <main className="w-full flex-1">
-        <Suspense fallback={<CognisphereLoader label="Loading page..." />}>
+        <Suspense
+          fallback={
+            <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
+              <div className="w-10 h-10 rounded-full border-4 border-[#e5ddf5] border-t-[#a62675] animate-spin" />
+              <p className="text-xs font-bold text-[#211859]">Loading...</p>
+            </div>
+          }
+        >
           <Routes>
           {/* Main Home Page */}
           <Route path="/" element={<HomePage />} />
