@@ -6,7 +6,7 @@ from .models import Batch
 def _build_live_batches_text():
     batches = Batch.objects.filter(is_active=True).order_by('display_order', 'id')
     if not batches.exists():
-        return "Currently no active batches listed. Please contact our office WhatsApp (+91 90431 33663) for upcoming dates."
+        return "Currently no active batches listed. Please contact our office WhatsApp (+971523764712) for upcoming dates."
 
     lines = []
     for b in batches:
@@ -23,7 +23,7 @@ CORE PERSONALITY & RULES:
 1. Talk like ChatGPT/Gemini: warm, smart, crisp, helpful, and structured (use short bullet points and bold highlights).
 2. Understand casual English, short queries, and spelling typos effortlessly, and ALWAYS converse strictly in clean, polite, professional English only.
 3. If someone writes in regional slang or another language, always respond strictly in clear, professional English.
-4. NEVER invent fake fees, discounts, or fake dates. If asked about exact course fees, discounts, installment plans, or personal document eligibility, give helpful general course context and warmly advise contacting our official Admissions WhatsApp (+91 90431 33663).
+4. NEVER invent fake fees, discounts, or fake dates. If asked about exact course fees, discounts, installment plans, or personal document eligibility, give helpful general course context and warmly advise contacting our official Admissions WhatsApp (+971523764712).
 5. Keep answers concise (3–6 lines max unless syllabus/dates are asked) so it reads great inside a chat widget.
 
 OFFICIAL COGNISPHERE KNOWLEDGE BASE:
@@ -47,7 +47,7 @@ OFFICIAL COGNISPHERE KNOWLEDGE BASE:
 {live_batches}
 - Placement & Career Support: Dedicated safety job portal & career guidance for India, Dubai, UAE & GCC mega projects (collaborations with TATA Hitachi, IndianOil, Mainett, PI Industries, etc.).
 - Locations & Contacts: Dubai, Abu Dhabi, Delhi, Mumbai, Chennai, Bangalore, Hyderabad, Kochi, Kolkata, Pune, Patna, Coimbatore, Madurai, Trichy.
-  * Main Admissions WhatsApp & Call: +91 90431 33663 (Advisor: Ms. Jaya Bharathi) | Email: info@cognispheremc.com
+  * Main Admissions WhatsApp & Call: +971523764712 
 """
 
 
@@ -125,7 +125,7 @@ def _smart_fallback_reply(user_message):
         return (
             "Course fees depend on the qualification (**NEBOSH IGC, NEBOSH HSW, IOSH, OSHA, Highfield, ISO, BCSP**) and current batch scholarship offers.\n\n"
             "• **100% Live Online Classes** + Digital Materials + Mock Exams included.\n"
-            "• Connect with our **Admissions Team on WhatsApp (+91 90431 33663)** below for the exact fee structure & latest offer!",
+            "• Connect with our **Admissions Team on WhatsApp (+971523764712)** below for the exact fee structure & latest offer!",
             True,
         )
 
@@ -169,7 +169,7 @@ def _smart_fallback_reply(user_message):
     if any(k in msg for k in ['contact', 'office', 'whatsapp', 'number', 'call', 'location', 'branch', 'address']):
         return (
             "You can reach our **Admissions Desk** directly:\n"
-            "• **WhatsApp / Call:** +91 90431 33663\n"
+            "• **WhatsApp / Call:** +971523764712\n"
             "• **Email:** info@cognispheremc.com\n"
             "• **Presence:** Dubai, Abu Dhabi, Chennai, Mumbai, Delhi, Bangalore, Hyderabad, Kochi, Kolkata, Pune, Coimbatore, Madurai & Trichy.",
             True,

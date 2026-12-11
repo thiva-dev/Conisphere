@@ -43,7 +43,7 @@ def _send_emails_task(enquiry):
         f"New Student Enquiry Received\n"
         f"----------------------------\n"
         f"Name     : {enquiry.full_name}\n"
-        f"Email    : {escape(enquiry.email or 'Not Provided')}\n"
+        f"Email    : {enquiry.email or 'Not Provided'}\n"
         f"WhatsApp : {enquiry.whatsapp_number}\n"
         f"Course   : {enquiry.preferred_course or 'Not Specified'}\n"
         f"Batch    : {batch_text}\n"
@@ -62,7 +62,7 @@ def _send_emails_task(enquiry):
       <div style="padding: 20px 24px; background: #ffffff;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
           <tr><td style="padding: 8px; border-bottom: 1px solid #f0ebf8; font-weight: bold; color: #211859;">Full Name</td><td style="padding: 8px; border-bottom: 1px solid #f0ebf8;">{escape(enquiry.full_name)}</td></tr>
-          <tr><td style="padding: 8px; border-bottom: 1px solid #f0ebf8; font-weight: bold; color: #211859;">Email</td><td style="padding: 8px; border-bottom: 1px solid #f0ebf8;">{escape(enquiry.email)}</td></tr>
+          <tr><td style="padding: 8px; border-bottom: 1px solid #f0ebf8; font-weight: bold; color: #211859;">Email</td><td style="padding: 8px; border-bottom: 1px solid #f0ebf8;">{escape(enquiry.email or 'Not Provided')}</td></tr>
           <tr><td style="padding: 8px; border-bottom: 1px solid #f0ebf8; font-weight: bold; color: #211859;">WhatsApp</td><td style="padding: 8px; border-bottom: 1px solid #f0ebf8;">{escape(enquiry.whatsapp_number)}</td></tr>
           <tr><td style="padding: 8px; border-bottom: 1px solid #f0ebf8; font-weight: bold; color: #211859;">Course</td><td style="padding: 8px; border-bottom: 1px solid #f0ebf8; color: #a62675; font-weight: bold;">{escape(enquiry.preferred_course or 'Not Specified')}</td></tr>
           <tr><td style="padding: 8px; border-bottom: 1px solid #f0ebf8; font-weight: bold; color: #211859;">Batch</td><td style="padding: 8px; border-bottom: 1px solid #f0ebf8;">{escape(batch_text)}</td></tr>
@@ -104,25 +104,43 @@ def _send_emails_task(enquiry):
         print("BREVO_API_KEY not set — Email preview:\n", plain_team)
         return
 
-    try:
-        for recipient in team_recipients:
+    # 1. Send to Admin + Office Staff (Separate try/except so one failure never stops others!)
+    for recipient in team_recipients:
+        try:
             _send_via_brevo(
-                api_key, settings.SENDER_NAME, settings.SENDER_EMAIL,
-                recipient, enquiry.email or settings.ADMIN_EMAIL, enquiry.full_name, enquiry.full_name,
-                subject_team, html_team, plain_team
+                api_key,
+                settings.SENDER_NAME,
+                settings.SENDER_EMAIL,
+                recipient,
+                enquiry.email or settings.ADMIN_EMAIL,
+                enquiry.full_name,
+                subject_team,
+                html_team,
+                plain_team,
             )
+            print(f"SUCCESS (Brevo Team): Sent to {recipient}")
+        except Exception as exc:
+            print(f"TEAM EMAIL ERROR ({recipient}): {exc}")
+            traceback.print_exc()
 
-        if enquiry.email:
+    # 2. Send Student Thank-You Auto-Reply
+    if enquiry.email:
+        try:
             _send_via_brevo(
-                api_key, settings.SENDER_NAME, settings.SENDER_EMAIL,
-                enquiry.email, settings.ADMIN_EMAIL, settings.SENDER_NAME,
-                subject_student, html_student, plain_student
+                api_key,
+                settings.SENDER_NAME,
+                settings.SENDER_EMAIL,
+                enquiry.email,
+                settings.ADMIN_EMAIL,
+                settings.SENDER_NAME,
+                subject_student,
+                html_student,
+                plain_student,
             )
-
-        print(f"SUCCESS (Brevo HTTPS): Sent to {team_recipients} & {enquiry.email}")
-    except Exception as exc:
-        print(f"EMAIL ERROR (Brevo): {exc}")
-        traceback.print_exc()
+            print(f"SUCCESS (Brevo Student): Sent to {enquiry.email}")
+        except Exception as exc:
+            print(f"STUDENT EMAIL ERROR ({enquiry.email}): {exc}")
+            traceback.print_exc()
 
 
 def send_enquiry_emails_async(enquiry):
