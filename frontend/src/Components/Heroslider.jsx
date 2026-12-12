@@ -11,21 +11,21 @@ import './Heroslider.css';
 const slidesData = [
   {
     id: 1,
-    image: '/Pictures/banner-1.jpeg',
+    image: '/Homepages/banner1.jpeg',
     alt: 'Cognisphere NEBOSH IGC Results Banner',
     buttonText: 'Book Your Seat',
     redirectTo: '#get-in-touch',
   },
   {
     id: 2,
-    image: '/Pictures/banner-2.webp',
+    image: '/Homepages/banner-2.webp',
     alt: 'Global HSE Certification Courses - NEBOSH, IOSH, OSHA',
     buttonText: 'Learnmore Nebosh-IGC',
     redirectTo: '/courses/nebosh-igc',
   },
   {
     id: 3,
-    image: '/Pictures/banner-3.webp',
+    image: '/Homepages/banner-3.png',
     alt: 'India & Dubai/GCC HSE Job Placement Support',
     buttonText: 'Book Your Seat',
     redirectTo: '#get-in-touch',

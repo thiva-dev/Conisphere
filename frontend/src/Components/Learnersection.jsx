@@ -131,14 +131,12 @@ function Learnersection() {
 
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#211859] leading-snug">
                 Excellence in Safety Education – Proud to Be a {' '}
-                <Link to="https://apps.nebosh.org.uk/where-to-study/SearchResult?tab=partner&keyword=1844">
                  <span className="text-[#a62675]">NEBOSH Gold Learning Partner</span>
-                </Link>
               </h2>
 
               <div className="mt-5 space-y-4 text-sm sm:text-[15px] text-black leading-relaxed">
                 <p>
-                  At Cognisphere Management and Consultancy, we are proud to be recognized as an official NEBOSH Gold Learning Partner (1844). This recognition reflects our commitment to delivering quality NEBOSH training, providing dedicated learner support and maintaining high standards in professional safety education.
+                  At Cognisphere Management and Consultancy, we are proud to be recognized as an official <strong><Link to="https://apps.nebosh.org.uk/where-to-study/SearchResult?tab=partner&keyword=1844">NEBOSH Gold Learning Partner (1844)</Link></strong>. This recognition reflects our commitment to delivering quality NEBOSH training, providing dedicated learner support and maintaining high standards in professional safety education.
                 </p>
                 <p>
                  Our goal is to make internationally recognized safety qualifications more accessible while helping learners develop the knowledge, confidence and competencies required to succeed in the health and safety profession.

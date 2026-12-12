@@ -11,27 +11,27 @@ const partners = [
   {
     name: 'NEBOSH Learning Partner',
     code: 'Gold 1844',
-    src: '/Pictures/Nebosh-logo-Horizontal.webp',
+    src: '/Homepages/partner-1.webp',
   },
   {
     name: 'IASP',
     code: 'Approved Training Partner',
-    src: '/Pictures/partner-2.png',
+    src: '/Homepages/partner-2.png',
   },
   {
     name: 'IOSH Approved Provider',
     code: 'Centre 5331',
-    src: '/Pictures/partner-1.webp',
+    src: '/Homepages/partner-3.webp',
   },
   {
     name: 'Highfield Approved Centre',
     code: 'No. 37570',
-    src: '/Pictures/partner-4.webp',
+    src: '/Homepages/partner-4.webp',
   },
   {
     name: 'BCSP Certified',
     code: 'CSP & ASP',
-    src: '/Pictures/partner-3.webp',
+    src: '/Homepages/partner-5.webp',
   },
 ];
 
