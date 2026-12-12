@@ -30,10 +30,10 @@ function Learnersection() {
         {/* Heading */}
         <div className="text-center mb-8 sm:mb-10">
           <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
-            WE&apos;RE PROUD TO SHOWCASE THE SUCCESSFUL
+            Learners who crossed the finish line and completed their courses successfully.
           </p>
           <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-[#211859]">
-            Course Completed Learners
+            Meet the Achievers Who Mastered the Course
           </h2>
         </div>
 
@@ -116,9 +116,7 @@ function Learnersection() {
                     <p className="text-xs text-slate-500 mt-1">
                       Learning Partner • Gold 1844
                     </p>
-                    <span className="mt-3 text-[11px] px-3 py-1 rounded-full bg-white border border-[#e4dcf2] text-[#a62675] font-medium">
-                      Certificate Image Slot
-                    </span>
+                  
                   </div>
                 )}
               </div>
@@ -128,36 +126,28 @@ function Learnersection() {
             <div className="lg:col-span-7 text-left">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f3effa] border border-[#e2daf3] text-xs font-semibold text-[#211859] mb-4">
                 <ShieldCheck className="w-4 h-4 text-[#E0B04A]" />
-                Accredited Gold Status
+                NEBOSH Gold Learning Partner | Official Recognition
               </span>
 
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#211859] leading-snug">
-                We&apos;re Proud to be a{' '}
-                <span className="text-[#a62675]">NEBOSH Gold Learning Partner</span>
+                Excellence in Safety Education – Proud to Be a {' '}
+                <Link to="https://apps.nebosh.org.uk/where-to-study/SearchResult?tab=partner&keyword=1844">
+                 <span className="text-[#a62675]">NEBOSH Gold Learning Partner</span>
+                </Link>
               </h2>
 
               <div className="mt-5 space-y-4 text-sm sm:text-[15px] text-black leading-relaxed">
                 <p>
-                  Cognisphere Management and Consultancy is proud to hold Gold Learning Partner status
-                  with NEBOSH — a mark of excellence awarded only to training providers that
-                  demonstrate outstanding quality, learner support, and proven results.
+                  At Cognisphere Management and Consultancy, we are proud to be recognized as an official NEBOSH Gold Learning Partner (1844). This recognition reflects our commitment to delivering quality NEBOSH training, providing dedicated learner support and maintaining high standards in professional safety education.
                 </p>
                 <p>
-                  This recognition highlights our dedication to delivering world-class NEBOSH
-                  qualifications designed to equip professionals with practical knowledge, global
-                  credibility, and career advancement opportunities. Our expert tutors, structured
-                  learning approach, and commitment to student success ensure a premium training
-                  experience from enrolment to certification.
+                 Our goal is to make internationally recognized safety qualifications more accessible while helping learners develop the knowledge, confidence and competencies required to succeed in the health and safety profession.
                 </p>
                 <p>
-                  By choosing Cognisphere Management and Consultancy, learners gain access to trusted,
-                  internationally recognized qualifications backed by Gold-standard training excellence.
+                 Through experienced trainers, structured learning programs, comprehensive study resources and personalized academic guidance, we strive to create a supportive learning experience at every stage – from initial enrolment to assessment preparation.
                 </p>
                 <p>
-                  At Cognisphere Management and Consultancy, we believe that education is the key to
-                  workplace accident prevention. Our mission is to raise global safety standards,
-                  reduce risks, and help professionals advance their careers through high-quality,
-                  career-focused training.
+                 Choosing Cognisphere means learning with a recognized NEBOSH Gold Learning Partner that places quality education, learner development and professional growth at the heart of its training approach
                 </p>
               </div>
             </div>

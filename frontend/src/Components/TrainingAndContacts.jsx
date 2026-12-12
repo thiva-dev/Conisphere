@@ -40,12 +40,17 @@ const UaeDirhamIcon = () => (
 );
 
 const WHATSAPP_NUMBER = '971523764712'; // <--  WhatsApp number (without + or spaces)
-
+// - 
+// (Image: NEBOSH IGC Banner Image)
+// 
+// (OSHA Banner Image)
+//
+// (IOSH MS Banner Image)
 // Part 2: Our Popular Courses (1st card: XXXX | Others: XXX)
 const popularCourses = [
   {
-    title: 'NEBOSH IGC',
-    passRate: 'Most Enrolled',
+    title: 'NEBOSH IGC ',
+    passRate: 'Most Registered',
     badgeStyle: 'bg-gradient-to-r from-[#211859]/90 to-[#a62675]/90 text-white',
     badgeIcon: Flame,
     accent: 'from-[#211859] to-[#a62675]',
@@ -55,8 +60,8 @@ const popularCourses = [
     to: '/courses/nebosh-igc',
   },
   {
-    title: 'OSHA 30hrs General Industry',
-    passRate: '95% Pass Rate',
+    title: 'OSHA ',
+    passRate: 'Most Wanted in USA',
     badgeStyle: 'bg-[#211859]/88 text-amber-300',
     badgeIcon: TrendingUp,
     accent: 'from-[#a62675] to-[#e14b9e]',
@@ -66,8 +71,8 @@ const popularCourses = [
     to: '/courses/osha-30-general',
   },
   {
-    title: 'IOSH Managing Safely',
-    passRate: '95% Pass Rate',
+    title: ' IOSH MS ',
+    passRate: 'Value Added',
     badgeStyle: 'bg-[#211859]/88 text-emerald-300',
     badgeIcon: TrendingUp,
     accent: 'from-[#372985] to-[#6d28d9]',
@@ -77,8 +82,8 @@ const popularCourses = [
     to: '/courses/iosh-managing-safely',
   },
   {
-    title: 'Train the Trainer – IADT',
-    passRate: 'Highfield L3',
+    title: 'Train the Trainer (IADT) ',
+    passRate: 'To Become a Trainer',
     badgeStyle: 'bg-gradient-to-r from-[#a62675]/90 to-[#211859]/90 text-amber-300',
     badgeIcon: Award,
     accent: 'from-[#211859] to-[#E0B04A]',
@@ -123,16 +128,16 @@ export default function TrainingAndContacts() {
     <>
 
 
-     {/* ================= PART 2: OUR POPULAR COURSES ================= */}
+     {/* ================= PART 1: OUR POPULAR COURSES ================= */}
       <section className="w-full bg-white py-12 sm:py-16 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto">
 
           <div className="text-center mb-9 sm:mb-11">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
-              INTERNATIONALLY ACCREDITED
+              Safety Courses
             </p>
             <h2 className="mt-1.5 text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#211859]">
-              Our Popular Courses
+              Most Popular Courses
             </h2>
           </div>
 
@@ -234,10 +239,10 @@ export default function TrainingAndContacts() {
 
           <div className="text-center mb-6 sm:mb-8">
             <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-[#211859]">
-              Regional Contact Numbers
+              Connecting With You, Wherever You Are
             </h2>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-500">
-              Get in touch with our offices across different locations
+              Find the right contact details and connect with our team across different regions for prompt assistance and support.
             </p>
           </div>
 

@@ -299,13 +299,11 @@ export default function RegisterSection() {
             </p>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#211859] tracking-tight leading-tight">
-              We&rsquo;re Here to Help
+              SUPPORT & GUIDANCE
             </h2>
-
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg">Your Learning Journey Starts with the Right Guidance</p>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg">
-              Need guidance? Reach out to our admissions &amp; academic desk for NEBOSH, IOSH,
-              OSHA course details, upcoming online batch schedules, exam registration, and career
-              guidance.
+              Get expert guidance on NEBOSH, IOSH and OSHA courses,  <strong> <Link to="/upcoming-batches">Upcoming online batch schedules</Link></strong>, course details, examination registration and career development opportunities. We’re here to help you make informed decisions and take the next step towards your professional goals.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3.5">

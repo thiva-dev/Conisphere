@@ -11,12 +11,18 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 
-// Part 1 Data: Why Choose Us
+// Part 1 Data: Why Choose Us (6 Slots — Update Slot 5 & 6 manually!)
 const features = [
-  { title: 'Certified Instructors', img: '/Pictures/train-1.webp', icon: GraduationCap },
-  { title: 'Flexible Learning', img: '/Pictures/train-2.webp', icon: Laptop },
-  { title: 'Customized Training', img: '/Pictures/train-3.webp', icon: SlidersHorizontal },
-  { title: 'Regulatory Compliance', img: '/Pictures/train-4.webp', icon: ShieldCheck },
+  { title: '100000+ Trusted Learners', img: '/Homepages/trainner-1.png' },
+  { title: '15+ Years of Expert Trainers', img: '/Homepages/trainner-2.png' },
+  { title: 'Free Recorded Videos', img: '/Homepages/trainner-3.png' },
+  { title: 'Approved Safety Training Center', img: '/Homepages/trainner-4.png' },
+
+  // <-- SLOT 5: EDIT TITLE & ADD IMAGE PATH HERE (e.g. '/Pictures/train-5.webp')
+  { title: '24/7 Learning Panel Access', img: '/Homepages/trainner-5.png' },
+
+  // <-- SLOT 6: EDIT TITLE & ADD IMAGE PATH HERE (e.g. '/Pictures/train-6.webp')
+  { title: '100+ Partnered Companies', img: '/Homepages/trainner-6.png' },
 ];
 
 // Part 2 Data: Placement Offer Letters (img path kudutha offer letter load aagum)
@@ -48,40 +54,74 @@ const companies = [
 function Placements() {
   // Click panna offer letter zoom panni kaata simple state
   const [preview, setPreview] = useState(null);
-
+  // Why choose
+  const [activeWhy, setActiveWhy] = useState(null);
   return (
     <>
-      {/* ================= PART 1: WHY CHOOSE US ================= */}
-      <section className="w-full bg-[#f8f7fc] py-7 sm:py-10 border-t border-[#ece7f6]">
+      {/* ================= PART 1: WHY CHOOSE US (6-PANEL HOVER ACCORDION) ================= */}
+      <section className="w-full bg-[#f8f7fc] py-10 sm:py-14 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto">
-          <div className="text-center mb-8 sm:mb-12">
-            <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-[#211859]">
-              Why Choose Us?
+
+          <div className="text-center mb-7 sm:mb-10">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-[#211859]">
+              Why Choose Us Cognisphere ?
             </h2>
             <div className="w-16 h-1 bg-gradient-to-r from-[#211859] to-[#a62675] mx-auto mt-3 rounded-full" />
           </div>
 
-         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {features.map((item) => {
-              const Icon = item.icon;
+          <div
+            onMouseLeave={() => {
+              if (window.matchMedia('(hover: hover)').matches) {
+                setActiveWhy(null);
+              }
+            }}
+            className="why-accordion-shell rounded-3xl overflow-hidden flex flex-col md:flex-row w-full md:h-[390px] lg:h-[430px] divide-y md:divide-y-0 md:divide-x divide-white/15"
+          >
+            {features.map((item, idx) => {
+              const isActive = activeWhy === idx;
+
               return (
-                <div key={item.title} className="why-card relative rounded-2xl overflow-hidden flex flex-col">
-                  <div className="why-top-bar w-full" />
-                  <div className="p-2.5 sm:p-3.5 pb-0">
-                    <div className="w-full aspect-[16/10] rounded-xl overflow-hidden bg-[#f3effa] flex items-center justify-center">
-                      {item.img ? (
-                        <img src={item.img} alt={item.title} className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="flex flex-col items-center text-[#211859]/55">
-                        </div>
-                      )}
+                <div
+                  key={idx}
+                  onMouseEnter={() => {
+                    if (window.matchMedia('(hover: hover)').matches) {
+                      setActiveWhy(idx);
+                    }
+                  }}
+                  onClick={() => {
+                    if (!window.matchMedia('(hover: hover)').matches) {
+                      setActiveWhy((prev) => (prev === idx ? null : idx));
+                    }
+                  }}
+                  className={`why-acc-panel ${isActive ? 'is-active' : ''}`}
+                >
+                  {/* Background Image (or Empty Slot Placeholder for Slot 5 & 6) */}
+                  {item.img ? (
+                    <img
+                      src={item.img}
+                      alt={item.title}
+                      className="why-acc-img"
+                    />
+                  ) : (
+                    <div className="why-acc-img bg-gradient-to-br from-[#1b134a] via-[#2b1b63] to-[#4b1b59] flex items-center justify-center">
+                      <span className="text-xs font-bold uppercase tracking-widest text-white/45 border border-dashed border-white/25 px-3 py-1.5 rounded-lg">
+                        Image Slot 0{idx + 1}
+                      </span>
                     </div>
-                  </div>
-                  <div className="p-3 sm:p-4 flex items-center justify-center gap-2 text-center mt-auto">
-                    <span className="why-check-badge w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center shrink-0">
-                      <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
-                    </span>
-                    <h3 className="text-xs sm:text-sm lg:text-[15px] font-semibold text-[#211859] leading-snug">
+                  )}
+
+                  {/* Subtle Gradient Overlay */}
+                  <div className="why-acc-scrim absolute inset-0 pointer-events-none" aria-hidden="true" />
+
+                  {/* Top-Right Index Number (01 .. 06) */}
+                  <span className="hidden md:block absolute top-4 right-4 z-10 text-[11px] font-bold tracking-widest text-white/65 pointer-events-none">
+                    0{idx + 1}
+                  </span>
+
+                  {/* Bottom H3 Title Only (No Center Button, No Description!) */}
+                  <div className="why-acc-title-wrap absolute inset-x-0 bottom-0 z-10 p-4 sm:p-6 pointer-events-none flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-[#E0B04A] shrink-0" />
+                    <h3 className="text-base sm:text-xl lg:text-2xl font-bold text-white tracking-tight leading-snug">
                       {item.title}
                     </h3>
                   </div>
@@ -89,8 +129,15 @@ function Placements() {
               );
             })}
           </div>
+
+          <p className="text-center text-[11px] text-slate-400 mt-3.5">
+            <span className="hidden md:inline">Hover over any panel to explore</span>
+            <span className="md:hidden">Tap any panel to explore</span>
+          </p>
+
         </div>
       </section>
+
 {/* ================= PART 2: ELEARNING TRAINING FOR INDIVIDUALS & CORPORATE ================= */}
       <section className="w-full bg-white py-12 sm:py-16 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto">
@@ -98,10 +145,10 @@ function Placements() {
           {/* Heading + Center Icon Divider (Screenshot 1 Format Upgraded) */}
           <div className="text-center max-w-3xl mx-auto mb-10">
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#a62675]">
-              FLEXIBLE GLOBAL HSE LEARNING
+              Learn HSE Your Way, Anywhere in the World
             </p>
             <h2 className="mt-1.5 text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#211859]">
-              eLearning Training Courses for Individuals and Corporate Clients
+              Live Online/Classroom Training for Professionals and Corporate Teams
             </h2>
 
             <div className="mt-4 flex items-center justify-center gap-3">
@@ -121,7 +168,7 @@ function Placements() {
               <div>
                 <div className="text-center mb-6">
                   <h3 className="text-xl sm:text-2xl font-bold text-[#a62675]">
-                    Courses for Individuals
+                    For Individuals: Launch or Accelerate Your Safety Career
                   </h3>
                   <div className="mt-2 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#f3effa] text-[#211859]">
                     <User className="w-4 h-4" />
@@ -129,10 +176,15 @@ function Placements() {
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Cognisphere offers a comprehensive range of internationally accredited{' '}
+                  Step into a rewarding, well-paid career in Health, Safety and Environment. Cognisphere brings you globally recognised qualifications, taught live online, for ambitious learners in {' '}
                   <strong className="text-[#211859]">
-                    NEBOSH (IGC &amp; HSW), IOSH Managing Safely, OSHA (10hr &amp; 30hr), Highfield
-                    International, National Diplomas, ISO &amp; BCSP
+                    NEBOSH (IGC &amp; HSW),
+                    IOSH Managing Safely, 
+                    OSHA (10hr &amp; 30hr), 
+                    Highfield
+                    International, 
+                    National Diplomas, 
+                    ISO &amp; BCSP
                   </strong>{' '}
                   live online courses designed for individuals looking to build high-paying HSE careers
                   across India, Dubai, UAE, and the GCC.
@@ -140,12 +192,13 @@ function Placements() {
 
                 <div className="mt-5 pt-4 border-t border-[#ece7f6]">
                   <h4 className="text-sm sm:text-base font-bold text-[#211859]">
-                    Training with Proven Results
+                    Results You Can Count On
                   </h4>
                   <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    As a proud <strong className="text-[#a62675]">NEBOSH Gold Learning Partner (1844)</strong>,
-                    our learners achieve an 89%+ first-time pass rate with dedicated tutor mentoring,
-                    recorded revision classes, and mock assessments.
+                    As a proud <Link to="https://apps.nebosh.org.uk/where-to-study/SearchResult?tab=partner&keyword=1844">
+                                     <strong className="text-[#a62675]">NEBOSH Gold Learning Partner (1844)</strong>
+                                    </Link>,
+                    we back every learner with personal tutor guidance, recorded revision sessions and realistic mock assessments. The outcome:<strong> over 89% of our learners pass on their first attempt.</strong>
                   </p>
                 </div>
               </div>
@@ -162,7 +215,7 @@ function Placements() {
               <div>
                 <div className="text-center mb-6">
                   <h3 className="text-xl sm:text-2xl font-bold text-[#a62675]">
-                    Courses for Corporate
+                    For Organisations: Training Built Around Your Business
                   </h3>
                   <div className="mt-2 inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#f3effa] text-[#211859]">
                     <Briefcase className="w-4 h-4" />
@@ -170,23 +223,23 @@ function Placements() {
                 </div>
 
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Our corporate training division delivers tailored live virtual HSE workshops —
-                  including{' '}
-                  <strong className="text-[#211859]">
-                    Working at Height, Fire Warden, COSHH, Confined Spaces, Workplace First Aid, and
-                    ISO 45001 OHSMS
-                  </strong>{' '}
-                  — structured to fit every organization&rsquo;s operational and compliance model.
+                  Give your workforce the skills to stay safe and compliant. Our corporate team runs customised live virtual workshops, shaped to fit how your organisation operates, including:{' '}
+                <strong className="text-[#211859]">
+                  Workplace First Aid,
+                  Working at Height,
+                  Fire Safety Awareness,
+                  General Safety Awareness,
+                  COSHH,
+                  Working in Confined Space.
+                    </strong>{' '}
                 </p>
 
                 <div className="mt-5 pt-4 border-t border-[#ece7f6]">
                   <h4 className="text-sm sm:text-base font-bold text-[#211859]">
-                    Best Practices for Business
+                    More Than Training: A Partner in Workplace Safety
                   </h4>
                   <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Our consultative HSE approach includes safety audits, risk assessments, workforce
-                    competency building, and regulatory compliance support across UAE, GCC, and Indian
-                    industries.
+                    Our advisory-led approach goes beyond the classroom. We support businesses across the UAE, GCC and India with safety audits, risk assessments, workforce competency development and regulatory compliance guidance
                   </p>
                 </div>
               </div>
@@ -247,7 +300,7 @@ function Placements() {
           {/* Heading */}
           <div className="text-center mb-6 sm:mb-8">
             <h2 className="mt-1 text-xl sm:text-2xl lg:text-[28px] font-semibold text-[#211859]">
-              We Collaborate with Leading Companies
+              Our Network of Esteemed Industry Partners
             </h2>
           </div>
 

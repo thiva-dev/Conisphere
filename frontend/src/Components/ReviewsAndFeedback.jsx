@@ -119,10 +119,10 @@ export default function ReviewsAndFeedback() {
         <div className="w-[90%] max-w-[1400px] mx-auto">
           <div className="text-center mb-5 sm:mb-6">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
-              VIDEO TESTIMONIALS
+              Hear It from Our Learners
             </p>
             <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-[#211859]">
-              Candidates Review About Cognisphere&apos;s Safety Training
+              Hear Directly from Candidates Who Have Experienced Our Safety Training
             </h2>
           </div>
 
@@ -178,10 +178,10 @@ export default function ReviewsAndFeedback() {
 
           <div className="text-center mb-5 sm:mb-6">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
-              VERIFIED STUDENT STORIES
+             GOOGLE-VERIFIED REVIEWS
             </p>
             <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-[#211859]">
-              Learners Feedback
+              What Our Learners Say About Us
             </h2>
           </div>
 
