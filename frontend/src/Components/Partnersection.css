@@ -84,13 +84,43 @@
 
 /* ================= MOBILE PARTNER SWIPER SLIDER ================= */
 .partners-mobile-swiper {
-  padding: 10px 0 38px !important;
+  padding: 10px 4px 38px !important;
   overflow: hidden !important;
 }
 
 .partners-mobile-swiper .partner-card {
+  position: relative !important;
+  overflow: hidden !important;
   opacity: 1 !important;
+  background-color: #ffffff !important;
+  border: 1.5px solid #e4dcf3 !important;
+  border-top: 4px solid #E0B04A !important;
   animation: partners-float 6s ease-in-out infinite;
+}
+
+/* Mobile-la Touch Hover Stuck Aagama Clean Gold Sweep + Disappear! */
+@keyframes partnerGoldSweep {
+  0% {
+    left: -75%;
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    left: 135%;
+    opacity: 0;
+  }
+}
+
+.partners-mobile-swiper .partner-card span[class*="skew"] {
+  left: -75% !important;
+  opacity: 0;
+  transition: none !important;
+}
+
+.partners-mobile-swiper .swiper-slide-active .partner-card span[class*="skew"] {
+  animation: partnerGoldSweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 forwards;
 }
 
 .partners-mobile-swiper .swiper-pagination-bullet {

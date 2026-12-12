@@ -64,7 +64,7 @@ function Placements() {
 
           <div className="text-center mb-7 sm:mb-10">
             <h2 className="text-2xl sm:text-3xl font-semibold text-[#211859]">
-              Why Choose Us Cognisphere ?
+              Why Choose Cognisphere ?
             </h2>
             <div className="w-16 h-1 bg-gradient-to-r from-[#211859] to-[#a62675] mx-auto mt-3 rounded-full" />
           </div>
@@ -129,11 +129,6 @@ function Placements() {
               );
             })}
           </div>
-
-          <p className="text-center text-[11px] text-slate-400 mt-3.5">
-            <span className="hidden md:inline">Hover over any panel to explore</span>
-            <span className="md:hidden">Tap any panel to explore</span>
-          </p>
 
         </div>
       </section>

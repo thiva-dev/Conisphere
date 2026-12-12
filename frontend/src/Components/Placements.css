@@ -46,18 +46,28 @@
   transition: filter 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/*  Active Image Brightness & Color Boost (1.08 -> Innum bright venum na 1.15 podalam) */
 .why-acc-panel.is-active .why-acc-img {
-  filter: grayscale(0%) brightness(1);
+  filter: grayscale(0%) brightness(1.08) contrast(1.04) saturate(1.08);
   transform: scale(1);
 }
 
-/* Bottom Gradient Scrim for Crisp H3 Heading Contrast */
+/* Collapsed-la Dark | Expanded-la Bottom H3 Text Pinadi Mattum Shade (Top 70% Full Bright!) */
 .why-acc-scrim {
   background: linear-gradient(
     to top,
-    rgba(18, 12, 52, 0.86) 0%,
-    rgba(18, 12, 52, 0.28) 45%,
-    rgba(18, 12, 52, 0.16) 100%
+    rgba(18, 12, 52, 0.82) 0%,
+    rgba(18, 12, 52, 0.35) 55%,
+    rgba(18, 12, 52, 0.25) 100%
+  );
+  transition: background 0.4s ease;
+}
+.why-acc-panel.is-active .why-acc-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(18, 12, 52, 0.72) 0%,
+    rgba(18, 12, 52, 0.15) 28%,
+    rgba(18, 12, 52, 0) 45%
   );
 }
 

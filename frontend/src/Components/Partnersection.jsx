@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Award } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
@@ -7,37 +6,32 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import './Partnersection.css';
 
-// 4 Accredited Partners (Equal Size & Symmetrical Alignment)
+// Accredited Partners
 const partners = [
   {
     name: 'NEBOSH Learning Partner',
     code: 'Gold 1844',
     src: '/Pictures/Nebosh-logo-Horizontal.webp',
-    redirectTo: '/courses/nebosh-igc',
   },
   {
     name: 'IASP',
-    code: 'Centre 5331',
+    code: 'Approved Training Partner',
     src: '/Pictures/partner-2.png',
-    redirectTo: '/courses/iosh',
   },
-   {
+  {
     name: 'IOSH Approved Provider',
     code: 'Centre 5331',
     src: '/Pictures/partner-1.webp',
-    redirectTo: '/courses/iosh',
   },
   {
     name: 'Highfield Approved Centre',
     code: 'No. 37570',
     src: '/Pictures/partner-4.webp',
-    redirectTo: '/courses/highfield',
   },
   {
     name: 'BCSP Certified',
     code: 'CSP & ASP',
     src: '/Pictures/partner-3.webp',
-    redirectTo: '/courses/bcsp',
   },
 ];
 
@@ -71,13 +65,11 @@ function Partnersection() {
           <span className="hidden h-0.5 w-12 sm:block md:w-20 bg-gradient-to-l from-transparent to-[#E0B04A]" />
         </div>
 
-        {/* ================= DESKTOP VIEW (>= 1024px): Auto-Fit Single Aligned Row ================= */}
+        {/* ================= DESKTOP VIEW (>= 1024px): Non-Clickable Cards ================= */}
         <div className="relative mt-9 hidden lg:flex lg:flex-nowrap lg:items-stretch gap-4 xl:gap-6">
           {partners.map((p, i) => (
-            <Link
+            <div
               key={p.name}
-              to={p.redirectTo}
-              aria-label={`${p.name} - ${p.code}`}
               style={{ animationDelay: `${0.08 + i * 0.1}s, ${0.35 + i * 0.22}s` }}
               className="partner-card group relative flex-1 min-w-0 flex flex-col items-center justify-center overflow-hidden rounded-2xl border-t-[4px] border-[#E0B04A] bg-white p-3.5 xl:p-4 h-[126px] xl:h-[142px] transition-[transform,box-shadow] duration-300 hover:-translate-y-2.5 hover:scale-[1.03]"
             >
@@ -101,11 +93,11 @@ function Partnersection() {
 
               {/* Gold Shine Sweep */}
               <span className="pointer-events-none absolute left-[-75%] top-0 h-full w-2/5 -skew-x-[20deg] bg-[#E0B04A]/25 transition-[left] duration-700 group-hover:left-[135%]" />
-            </Link>
+            </div>
           ))}
         </div>
 
-        {/* ================= MOBILE & TABLET VIEW (< 1024px): Clean Slider ================= */}
+        {/* ================= MOBILE & TABLET VIEW (< 1024px): Proper Card + Clean Gold Sweep ================= */}
         <div className="relative mt-7 block lg:hidden">
           <Swiper
             modules={[Autoplay, Pagination]}
@@ -123,7 +115,8 @@ function Partnersection() {
             className="partners-mobile-swiper"
           >
             {partners.map((p) => (
-              <SwiperSlide key={`mob-${p.name}`} className="px-2">            
+              <SwiperSlide key={`mob-${p.name}`} className="px-2">
+                <div className="partner-card group relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border-t-[4px] border-[#E0B04A] bg-white p-4 h-[132px] sm:h-[142px] w-full">
                   {p.src ? (
                     <img
                       src={p.src}
@@ -143,6 +136,7 @@ function Partnersection() {
                   )}
 
                   <span className="pointer-events-none absolute left-[-75%] top-0 h-full w-2/5 -skew-x-[20deg] bg-[#E0B04A]/25 transition-[left] duration-700 group-hover:left-[135%]" />
+                </div>
               </SwiperSlide>
             ))}
           </Swiper>
