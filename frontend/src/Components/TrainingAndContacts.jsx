@@ -57,7 +57,7 @@ const popularCourses = [
     img: '/Homepages/popular-2.jpg',
     desc: 'Internationally recognised qualification in Occupational Health & Safety — ideal for safety officers and HSE leaders globally.',
     price: 'XXXX',
-    to: '/courses/nebosh-igc',
+    to: '/nebosh-igc',
   },
   {
     title: 'OSHA ',
@@ -68,7 +68,7 @@ const popularCourses = [
     img: '/Homepages/popular-2.jpg',
     desc: 'Comprehensive US OSHA workplace safety program covering hazard recognition, avoidance, abatement, and prevention.',
     price: 'XXX',
-    to: '/courses/osha-30-general',
+    to: '/osha-30-general',
   },
   {
     title: ' IOSH MS ',
@@ -79,7 +79,7 @@ const popularCourses = [
     img: '/Homepages/popular-2.jpg',
     desc: 'Leading UK qualification equipping managers and supervisors with practical tools to assess and control workplace risks.',
     price: 'XXX',
-    to: '/courses/iosh-managing-safely',
+    to: '/iosh-managing-safely',
   },
   {
     title: 'Train the Trainer (IADT) ',
@@ -90,7 +90,7 @@ const popularCourses = [
     img: '/Homepages/popular-2.jpg',
     desc: 'Highfield International Level 3 Award designed for aspiring HSE trainers to plan, deliver, and assess safety sessions.',
     price: 'XXX',
-    to: '/courses/highfield-l3-iadt',
+    to: '/highfield-l3-iadt',
   },
 ];
 

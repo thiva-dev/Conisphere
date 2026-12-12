@@ -21,7 +21,7 @@ const slidesData = [
     image: '/Homepages/banner-2.webp',
     alt: 'Global HSE Certification Courses - NEBOSH, IOSH, OSHA',
     buttonText: 'Learnmore Nebosh-IGC',
-    redirectTo: '/courses/nebosh-igc',
+    redirectTo: '/nebosh-igc',
   },
   {
     id: 3,

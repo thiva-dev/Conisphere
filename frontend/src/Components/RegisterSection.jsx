@@ -321,7 +321,7 @@ export default function RegisterSection() {
               </button>
 
               <Link
-                to="/courses/nebosh-igc"
+                to="/nebosh-igc"
                 className="support-secondary-btn inline-flex items-center justify-center px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold"
               >
                 Upcoming Batches

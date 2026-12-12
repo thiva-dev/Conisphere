@@ -22,12 +22,12 @@ const coursesMegaData = [
           {
             label: 'NEBOSH IGC',
             fullForm: 'International General Certificate in Occupational Health and Safety',
-            path: '/courses/nebosh-igc',
+            path: '/nebosh-igc',
           },
           {
             label: 'NEBOSH HSW',
             fullForm: 'Health and Safety at Work Award',
-            path: '/courses/nebosh-hsw',
+            path: '/nebosh-hsw',
           },
         ],
       },
@@ -44,12 +44,12 @@ const coursesMegaData = [
           {
             label: 'OSHA 30hrs General Industry',
             fullForm: 'Occupational Safety & Health Administration – 30-Hr General Track',
-            path: '/courses/osha-30-general',
+            path: '/osha-30-general',
           },
           {
             label: 'OSHA 10hrs General Industry',
             fullForm: 'Occupational Safety & Health Administration – 10-Hr Foundation',
-            path: '/courses/osha-10-general',
+            path: '/osha-10-general',
           },
         ],
       },
@@ -59,12 +59,12 @@ const coursesMegaData = [
           {
             label: 'OSHA 30hrs Construction Industry',
             fullForm: 'Occupational Safety & Health Administration – 30-Hr Site Safety',
-            path: '/courses/osha-30-construction',
+            path: '/osha-30-construction',
           },
           {
             label: 'OSHA 10hrs Construction Industry',
             fullForm: 'Occupational Safety & Health Administration – 10-Hr Site Essentials',
-            path: '/courses/osha-10-construction',
+            path: '/osha-10-construction',
           },
         ],
       },
@@ -81,7 +81,7 @@ const coursesMegaData = [
           {
             label: 'IOSH Managing Safely',
             fullForm: 'Institution of Occupational Safety and Health – Practical Workplace Risk Management',
-            path: '/courses/iosh-managing-safely',
+            path: '/iosh-managing-safely',
           },
         ],
       },
@@ -95,27 +95,27 @@ const coursesMegaData = [
       {
         heading: 'Level 4 Award',
         items: [
-          { label: 'Health and Safety in the Workplace', path: '/courses/highfield-l4-health-safety' },
-          { label: 'Food Safety Management for Manufacturing', path: '/courses/highfield-l4-food-manufacturing' },
-          { label: 'HACCP Management for Catering', path: '/courses/highfield-l4-haccp-catering' },
-          { label: 'Managing Food Safety for Catering', path: '/courses/highfield-l4-food-catering' },
+          { label: 'Health and Safety in the Workplace', path: '/highfield-l4-health-safety' },
+          { label: 'Food Safety Management for Manufacturing', path: '/highfield-l4-food-manufacturing' },
+          { label: 'HACCP Management for Catering', path: '/highfield-l4-haccp-catering' },
+          { label: 'Managing Food Safety for Catering', path: '/highfield-l4-food-catering' },
         ],
       },
       {
         heading: 'Level 3 Award',
         items: [
-          { label: 'Delivering Training – IADT', path: '/courses/highfield-l3-iadt' },
-          { label: 'HACCP for Catering', path: '/courses/highfield-l3-haccp-catering' },
-          { label: 'HACCP for Food Manufacturing', path: '/courses/highfield-l3-haccp-manufacturing' },
-          { label: 'First Aid at Work and Use of an AED', path: '/courses/highfield-l3-first-aid' },
+          { label: 'Delivering Training – IADT', path: '/highfield-l3-iadt' },
+          { label: 'HACCP for Catering', path: '/highfield-l3-haccp-catering' },
+          { label: 'HACCP for Food Manufacturing', path: '/highfield-l3-haccp-manufacturing' },
+          { label: 'First Aid at Work and Use of an AED', path: '/highfield-l3-first-aid' },
         ],
       },
       {
         heading: 'Level 2 Award',
         items: [
-          { label: 'Risk Assessment', path: '/courses/highfield-l2-risk-assessment' },
-          { label: 'Fire Safety', path: '/courses/highfield-l2-fire-safety' },
-          { label: 'Control of Substances Hazardous to Health (COSHH)', path: '/courses/highfield-l2-coshh' },
+          { label: 'Risk Assessment', path: '/highfield-l2-risk-assessment' },
+          { label: 'Fire Safety', path: '/highfield-l2-fire-safety' },
+          { label: 'Control of Substances Hazardous to Health (COSHH)', path: '/highfield-l2-coshh' },
         ],
       },
     ],

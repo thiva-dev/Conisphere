@@ -11,13 +11,13 @@ import './Learnersection.css';
 
 // Compact Learners List
 const learners = [
-  { name: 'Ms. MARIYA KHATIP', course: 'Hightfeild International Level 3 IADT', img: '/Pictures/learner-1.webp', to: '/courses/iosh' },
-  { name: 'Mr. ALEX KANNAN', course: 'NEBOSH IGC', img: '/Pictures/learner-2.webp', to: '/courses/nebosh-igc' },
-  { name: 'Ms. EDWIN DEVADHAS SELVARAJ', course: 'Highfield International Level 3 IADT', img: '/Pictures/learner-3.webp', to: '/courses/highfield' },
-  { name: 'Mr. KIRAN KUMAR POLOJU', course: 'IOSH MS', img: '/Pictures/learner-4.webp', to: '/courses/nebosh-igc' },
-  { name: 'Mr. KAVIN K', course: 'NEBOSH IGC', img: '/Pictures/learner-5.webp', to: '/courses/osha' },
-  { name: 'Mr. PRANEET', course: 'IOSH MS', img: '/Pictures/learner-6.webp', to: '/courses/nebosh-idip' },
-  { name: 'Mr. KALIYAPERUMAL', course: 'NEBOSH IGC', img: '/Pictures/learner-7.webp', to: '/courses/bcsp' },
+  { name: 'Ms. MARIYA KHATIP', course: 'Hightfeild International Level 3 IADT', img: '/Pictures/learner-1.webp', to: '/iosh' },
+  { name: 'Mr. ALEX KANNAN', course: 'NEBOSH IGC', img: '/Pictures/learner-2.webp', to: '/nebosh-igc' },
+  { name: 'Ms. EDWIN DEVADHAS SELVARAJ', course: 'Highfield International Level 3 IADT', img: '/Pictures/learner-3.webp', to: '/highfield' },
+  { name: 'Mr. KIRAN KUMAR POLOJU', course: 'IOSH MS', img: '/Pictures/learner-4.webp', to: '/nebosh-igc' },
+  { name: 'Mr. KAVIN K', course: 'NEBOSH IGC', img: '/Pictures/learner-5.webp', to: '/osha' },
+  { name: 'Mr. PRANEET', course: 'IOSH MS', img: '/Pictures/learner-6.webp', to: '/nebosh-idip' },
+  { name: 'Mr. KALIYAPERUMAL', course: 'NEBOSH IGC', img: '/Pictures/learner-7.webp', to: '/bcsp' },
 ];
 
 const neboshCertImg = '/Pictures/Gold-Certificate.webp';

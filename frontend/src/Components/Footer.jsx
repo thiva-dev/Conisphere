@@ -10,15 +10,15 @@ import './Footer.css';
 const isoBadgeImg = '/Pictures/certified_training.avif';
 
 const quickLinks = [
-  { label: 'NEBOSH IGC', to: '/courses/nebosh-igc' },
-  { label: 'NEBOSH HSW', to: '/courses/nebosh-hsw' },
-  { label: 'IOSH', to: '/courses/iosh' },
-  { label: 'Highfield International', to: '/courses/highfield' },
-  { label: 'ISO', to: '/courses/iso-lead-auditor' },
-  { label: 'OSHA 30hrs General Industry', to: '/courses/osha-30-general' },
-  { label: 'OSHA 10hrs General Industry', to: '/courses/osha-10-general' },
-  { label: 'OSHA 30hrs Construction Industry', to: '/courses/osha-30-construction' },
-  { label: 'OSHA 10hrs Construction Industry', to: '/courses/osha-10-construction' },
+  { label: 'NEBOSH IGC', to: '/nebosh-igc' },
+  { label: 'NEBOSH HSW', to: '/nebosh-hsw' },
+  { label: 'IOSH', to: '/iosh' },
+  { label: 'Highfield International', to: '/highfield' },
+  { label: 'ISO', to: '/iso-lead-auditor' },
+  { label: 'OSHA 30hrs General Industry', to: '/osha-30-general' },
+  { label: 'OSHA 10hrs General Industry', to: '/osha-10-general' },
+  { label: 'OSHA 30hrs Construction Industry', to: '/osha-30-construction' },
+  { label: 'OSHA 10hrs Construction Industry', to: '/osha-10-construction' },
 ];
 
 const policyLinks = [

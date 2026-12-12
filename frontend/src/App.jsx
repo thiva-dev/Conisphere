@@ -1,5 +1,5 @@
 import React, { useEffect,Suspense, lazy } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation, Link} from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Link, Navigate, useParams} from 'react-router-dom';
 import './App.css';
 import { attachGlobalEmailValidation } from './api';
 import ErrorBoundary from './Components/ErrorBoundary';
@@ -37,6 +37,10 @@ function HomePage() {
       <RegisterSection />
     </>
   );
+}
+function LegacyCourseRedirect() {
+  const { slug } = useParams();
+  return <Navigate to={`/${slug}`} replace />;
 }
 
 // 2. Layout Wrapper (Admin Dashboard-la Website Header/Footer hide panna)
@@ -100,13 +104,15 @@ useEffect(() => {
             }
           />
           <Route path="/upcoming-batches" element={<UpcomingBatches />} />
-          <Route path="/courses/nebosh-igc" element={
+          <Route path="/nebosh-igc" element={
             <>
             <NeboshIgc />
             <NeboshIgc2 />
+           
             </>
             }
            />
+            <Route path="/courses/:slug" element={<LegacyCourseRedirect />} />
         </Routes>
         </Suspense>
       </main>
