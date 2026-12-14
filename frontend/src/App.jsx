@@ -21,6 +21,9 @@ const UpcomingBatches = lazy(() => import('./Pages/UpcomingBatches'));
 const NeboshIgc = lazy(() => import('./Pages/NeboshIgc'));
 const NeboshIgc2 = lazy(() => import('./Pages/NeboshIgc2'));
 const Jobs = lazy(() => import('./Pages/Jobs'));
+const ComingSoonScroll = lazy(() => import('./Pages/ComingSoonScroll'));
+import GlobalOfferPopup from './Components/GlobalOfferPopup';
+
 
 
 
@@ -79,30 +82,7 @@ useEffect(() => {
          <Route path="/adminlogin" element={<AdminLogin />} />
           <Route path="/admin-dashboard" element={<AdminDashboard />} />
           <Route path="/jobs" element={<Jobs />} />
-           <Route
-            path="*"
-            element={
-              <div className="max-w-xl mx-auto px-4 py-24 text-center flex flex-col items-center justify-center">
-                <span className="px-3.5 py-1 rounded-full bg-[#f3effa] border border-[#e2daf3] text-[11px] font-bold uppercase tracking-widest text-[#a62675]">
-                  404 • Under Construction
-                </span>
-                <h2 className="mt-4 text-2xl sm:text-3xl font-bold text-[#211859]">
-                  Page Coming Soon
-                </h2>
-                <p className="text-sm text-slate-500 mt-2 max-w-sm">
-                  This page is currently under construction. Please explore our home page or upcoming batches.
-                </p>
-                <div className="mt-7 flex justify-center">
-                  <Link
-                    to="/"
-                    className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-7 py-3 rounded-full text-xs sm:text-sm font-semibold"
-                  >
-                    Back to Home
-                  </Link>
-                </div>
-              </div>
-            }
-          />
+          <Route path="*" element={<ComingSoonScroll />} />
           <Route path="/upcoming-batches" element={<UpcomingBatches />} />
           <Route path="/nebosh-igc" element={
             <>
@@ -120,6 +100,7 @@ useEffect(() => {
       {/* Admin Dashboard illadha ella pages-layum Footer & FloatingWidgets varum */}
       {!isAdminDashboard && <Footer />}
       {!isAdminDashboard && <FloatingWidgets />}
+      {!isAdminDashboard && <GlobalOfferPopup />}
     
     </div>
   );

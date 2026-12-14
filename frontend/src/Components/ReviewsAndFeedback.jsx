@@ -11,7 +11,6 @@ const videoReviews = [
     id: 1,
     name: 'Mr. Pradeep',
     course: 'NEBOSH IGC',
-    location: 'India',
     quote: 'Well structured, informative & highly useful for my career.',
     thumb: '/Pictures/youtube-thumb-1.jpg',
     youtubeId: 'https://youtu.be/4ajJI5G5RyI?si=7YX2FGGKAuy_bQBD',
@@ -20,7 +19,6 @@ const videoReviews = [
     id: 2,
     name: 'Mr. Collinia',
     course: 'NEBOSH IGC',
-    location: 'Uganda',
     quote: 'Practical tutor guidance that gave me real exam confidence.',
     thumb: '/Pictures/youtube-thumb-2.jpg',
     youtubeId: 'https://youtu.be/BhzvMvsEmwk?si=nfCY29yT5se5iTD4',
@@ -29,7 +27,6 @@ const videoReviews = [
     id: 3,
     name: 'Global HSE Learner',
     course: 'NEBOSH IGC',
-    location: 'GCC / Overseas',
     quote: 'A fantastic learning experience from enrolment to pass.',
     thumb: '/Pictures/youtube-thumb-3.jpg',
     youtubeId: 'https://youtu.be/xQ3uB7gZsJI?si=LS7Hsjlt5HbR5uwx',
@@ -121,7 +118,7 @@ export default function ReviewsAndFeedback() {
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
               Hear It from Our Learners
             </p>
-            <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-[#211859]">
+            <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#211859]">
               Hear Directly from Candidates Who Have Experienced Our Safety Training
             </h2>
           </div>
@@ -145,9 +142,6 @@ export default function ReviewsAndFeedback() {
                 <div className="relative z-10 flex items-center justify-between gap-2">
                   <span className="text-[10.5px] font-semibold px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md text-amber-300 border border-white/20">
                     {vid.course}
-                  </span>
-                  <span className="text-[10.5px] font-medium px-2.5 py-1 rounded-full bg-black/30 text-white/90">
-                    {vid.location}
                   </span>
                 </div>
 
@@ -178,10 +172,10 @@ export default function ReviewsAndFeedback() {
 
           <div className="text-center mb-5 sm:mb-6">
             <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#a62675]">
-             GOOGLE-VERIFIED REVIEWS
+              What Our Learners Say About Us 
             </p>
-            <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-[#211859]">
-              What Our Learners Say About Us
+            <h2 className="mt-1.5 text-2xl sm:text-3xl font-bold text-[#211859]">
+              Google Verified Reviews
             </h2>
           </div>
 
@@ -326,7 +320,7 @@ export default function ReviewsAndFeedback() {
             <div className="flex items-center justify-between px-4 py-3 bg-[#f8f7fc] border-b border-[#ece7f6]">
               <div>
                 <h4 className="text-sm font-bold text-[#211859]">{activeVideo.name}</h4>
-                <p className="text-[11px] text-[#a62675] font-semibold">{activeVideo.course} • {activeVideo.location}</p>
+                <p className="text-[11px] text-[#a62675] font-semibold">{activeVideo.course}</p>
               </div>
               <button
                 type="button"

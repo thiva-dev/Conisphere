@@ -24,11 +24,18 @@ class BatchSerializer(serializers.ModelSerializer):
             'batch_type',
             'schedule_days',
             'date_range',
+            'timing',
+            'start_date',
+            'end_date',
+            'auto_roll',
             'total_seats',
+            'pre_booked_seats',
             'seats_left',
             'enquired_count',
             'enrolled_count',
             'is_flexible',
+            'is_active',
+            'display_order',
         ]
 
 BatchPublicSerializer = BatchSerializer

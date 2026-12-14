@@ -178,8 +178,8 @@ export default function TrainingAndContacts() {
 
                       {/* Upgraded Attractive Glass Hint Badge */}
                       <div
-                        className={`course-hint-pill absolute bottom-2.5 left-2.5 px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 ${course.badgeStyle}`}
-                      >
+                        className={`course-hint-pill absolute top-2.5 right-2.5 px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5 ${course.badgeStyle}`}
+                       >
                         <BadgeIcon className="w-3.5 h-3.5 shrink-0" />
                         <span className="text-[11px] font-bold tracking-wide">
                           {course.passRate}

@@ -1,0 +1,42 @@
+/* =========================================================
+   Scroll-Driven Frame Animation & Blinking Scroll Prompt
+   ========================================================= */
+
+.scroll-hint-blink {
+  background: linear-gradient(135deg, #211859 0%, #a62675 100%);
+  border: 2px solid #E0B04A;
+  box-shadow: 0 12px 32px rgba(33, 24, 89, 0.45), 0 0 18px rgba(224, 176, 74, 0.35);
+  animation: promptBlink 1.1s ease-in-out infinite;
+}
+
+@keyframes promptBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: translate(-50%, -6px) scale(0.97);
+  }
+}
+
+.scroll-end-panel {
+  background: linear-gradient(
+    to top,
+    rgba(16, 10, 46, 0.95) 0%,
+    rgba(22, 15, 61, 0.76) 60%,
+    rgba(22, 15, 61, 0) 100%
+  );
+  animation: endButtonsRise 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes endButtonsRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

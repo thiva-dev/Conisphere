@@ -1,23 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import 'swiper/css';
 import {
-  ArrowLeft, Clock, Laptop, Award, Star, Send, X,
-  CheckCircle2, AlertCircle, User, Mail, Phone, MapPin, Calendar,
+  Clock, Laptop, Award, Star, MapPin, Calendar,
   Image as ImageIcon, ShieldCheck, BookOpen, ClipboardCheck, Layers,
-  ZoomIn, Check, ChevronDown, ChevronUp, Users,
+  Check, ChevronDown, ChevronUp,
 } from 'lucide-react';
-import { fetchPublicBatches, submitEnquiry } from '../api';
-import GoogleRecaptcha from '../Components/GoogleRecaptcha';
 import './NeboshIgc.css';
 import Breadcrumbs from '../Components/Breadcrumbs';
-import PhoneInput from '../Components/PhoneInput';
 
 // Image Slots
 const neboshHeroImg = '/Course/Niboshigc-banner.webp';
 const neboshStripImg = '';
-const neboshSampleCertImg = '/Course/nebosh-certificate.webp';
 
 const WHATSAPP_NUMBER = '971523764712';
 const WHATSAPP_MSG = 'Hi Cognisphere MC, I would like to know more about the NEBOSH IGC Certificate Course.';
@@ -54,55 +48,27 @@ const syllabusUnits = [
 ];
 
 const onlineTrainingFeatures = [
-  'Live virtual classes with expert tutors',
-  'Recorded sessions for revision',
-  'Digital study materials and mock exams',
-  'One-to-one academic support',
-  'Learn from anywhere, anytime',
+  'Live Interactive Virtual Classes – Attend instructor-led sessions and interact directly with experienced NEBOSH tutors.',
+  'Recorded Class Access – Revisit previous lessons and strengthen your understanding whenever you need revision.',
+  'Digital Learning Resources – Access structured study materials, learning guides, and practice mock assessments.',
+  'Personalised Academic Support – Get individual guidance and dedicated doubt-clearing assistance from our academic team.',
+  'Learn From Anywhere – Enjoy the flexibility of online NEBOSH training without the need to travel or attend physical classrooms.',
 ];
 
-function extractApiError(error) {
-  const data = error?.response?.data;
-  if (!data) return 'Network error! Please check your connection.';
-  if (typeof data === 'string') return data;
-  if (Array.isArray(data.non_field_errors) && data.non_field_errors.length > 0) {
-    return data.non_field_errors[0];
-  }
-  if (data.detail) return data.detail;
-  const firstKey = Object.keys(data)[0];
-  const firstVal = data[firstKey];
-  return Array.isArray(firstVal) ? firstVal[0] : String(firstVal);
-}
+const offlineTrainingFeatures = [
+  'Face-to-face classroom sessions with experienced tutors.',
+  'Direct interaction and real-time doubt clarification.',
+  'Structured classroom learning and exam preparation.',
+  'Guided practice sessions and learning resources.',
+  'Supportive learning environment for focused preparation.',
+];
 
 export default function NeboshIgc() {
-  const navigate = useNavigate();
-
-  const [showEnquiry, setShowEnquiry] = useState(false);
-  const [igcBatches, setIgcBatches] = useState([]);
-  const [form, setForm] = useState({ full_name: '', email: '', whatsapp_number: '', batch: '', city: '' });
-  const [captchaToken, setCaptchaToken] = useState('');
-  const [captchaReset, setCaptchaReset] = useState(0);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState('');
-  const [submitSuccess, setSubmitSuccess] = useState('');
-
   const [syllabusSwiper, setSyllabusSwiper] = useState(null);
   const [activeUnit, setActiveUnit] = useState(0);
   const [expandedUnits, setExpandedUnits] = useState({});
+  const [trainingModeTab, setTrainingModeTab] = useState('online');
 
-  const [certPreview, setCertPreview] = useState(false);
-  const [certTab, setCertTab] = useState('recognition');
-
-  useEffect(() => {
-    fetchPublicBatches()
-      .then((res) => setIgcBatches((res.data || []).filter((b) => b.course_name === 'NEBOSH IGC')))
-      .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = showEnquiry || certPreview ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [showEnquiry, certPreview]);
 
   const scrollToBatches = () => {
     document.getElementById('upcoming-nebosh-batches')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -116,35 +82,6 @@ export default function NeboshIgc() {
   const toggleUnitExpand = (unitKey) => {
     setExpandedUnits((prev) => ({ ...prev, [unitKey]: !prev[unitKey] }));
     setTimeout(() => syllabusSwiper?.updateAutoHeight(300), 60);
-  };
-
-  const handleEnquirySubmit = async (e) => {
-    e.preventDefault();
-    setSubmitError('');
-    if (!captchaToken) {
-      setSubmitError('Please complete the "I\'m not a robot" verification.');
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const res = await submitEnquiry({
-        ...form,
-        preferred_course: 'NEBOSH IGC (International General Certificate)',
-        batch: form.batch ? Number(form.batch) : null,
-        source: 'nebosh_igc_page',
-        recaptcha_token: captchaToken,
-      });
-
-      setSubmitSuccess(res.data?.message || 'Enquiry submitted successfully!');
-      setForm({ full_name: '', email: '', whatsapp_number: '', batch: '', city: '' });
-      setCaptchaReset((prev) => prev + 1);
-    } catch (err) {
-      setSubmitError(extractApiError(err));
-      setCaptchaReset((prev) => prev + 1);
-    } finally {
-      setSubmitting(false);
-    }
   };
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MSG)}`;
@@ -165,14 +102,15 @@ export default function NeboshIgc() {
                 NEBOSH INTERNATIONAL GENERAL CERTIFICATE
               </span>
               <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.15] tracking-tight text-white">
-                Pass and Get NEBOSH IGC Certificate
+                Get Your NEBOSH IGC Certificate in the UAE with Cognisphere
               </h1>
               <p className="text-sm sm:text-base text-purple-100/90 leading-relaxed max-w-xl">
-                Join 50,000+ professionals who enhanced their careers through our expert-led NEBOSH
-                IGC Certificate Course via online and classroom training.
+                Take the next step in your HSE career with expert-led NEBOSH International General Certificate (IGC) training. Join a growing community of 50,000+ professionals who have strengthened their knowledge and career prospects through our training programmes.
+              </p>
+              <p className="text-sm sm:text-base text-purple-100/90 leading-relaxed max-w-xl">
+                Choose flexible online or classroom training, learn from experienced trainers, and build the confidence to work towards your NEBOSH IGC course.
               </p>
 
-              {/* 3 Buttons: 1) Upcoming Batches | 2) Enroll | 3) WhatsApp Icon Only */}
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
@@ -183,13 +121,15 @@ export default function NeboshIgc() {
                   <span>Upcoming Batches</span>
                 </button>
 
-                <button
+                 <button
                   type="button"
-                  onClick={() => {
-                    setSubmitError('');
-                    setSubmitSuccess('');
-                    setShowEnquiry(true);
-                  }}
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent('open-register-popup', {
+                        detail: { course: 'NEBOSH IGC', source: 'nebosh_igc_page' },
+                      })
+                    )
+                  }
                   className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-7 py-3.5 rounded-xl text-xs sm:text-sm font-bold tracking-wide cursor-pointer"
                 >
                   <span>Enroll</span>
@@ -253,8 +193,8 @@ export default function NeboshIgc() {
             </div>
             <div>
               <span className="inline-block px-2 py-0.5 rounded bg-[#211859] text-white text-[10px] font-bold uppercase tracking-wider mb-1">Training Mode</span>
-              <p className="text-lg font-extrabold text-[#211859] leading-tight">Virtual / Offline</p>
-              <p className="text-xs font-medium text-slate-500">Flexible Learning</p>
+              <p className="text-lg font-extrabold text-[#211859] leading-tight">Online/Offline</p>
+              <p className="text-xs font-medium text-slate-500">Free Recorded Classes</p>
             </div>
           </div>
 
@@ -263,8 +203,8 @@ export default function NeboshIgc() {
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xl font-extrabold text-[#211859] leading-tight">89%</p>
-              <p className="text-xs font-semibold text-slate-600">First-Time Pass Rate</p>
+              <p className="text-xl font-extrabold text-[#211859] leading-tight">91%</p>
+              <p className="text-xs font-semibold text-slate-600">Pass Rate on Recent Exams</p>
             </div>
           </div>
 
@@ -281,7 +221,7 @@ export default function NeboshIgc() {
                   ))}
                 </div>
               </div>
-              <p className="text-xs font-semibold text-slate-600">Average Student Rating</p>
+              <p className="text-xs font-semibold text-slate-600">Average Google Rating</p>
             </div>
           </div>
         </div>
@@ -323,7 +263,6 @@ export default function NeboshIgc() {
       <section className="w-full bg-[#f8f7fc] py-7 sm:py-10 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto space-y-6">
 
-          {/* 1st: NEBOSH IGC Certificate Syllabus */}
           <div className="text-center max-w-2xl mx-auto">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#e2daf3] text-[11px] font-bold uppercase tracking-[0.16em] text-[#a62675]">
               <BookOpen className="w-3.5 h-3.5" />
@@ -423,206 +362,109 @@ export default function NeboshIgc() {
             </Swiper>
           </div>
 
-          {/* 2nd: Mark & Result */}
+          <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-center text-[#211859]">
+            NEBOSH IGC Passing Marks – Unit-Wise Breakdown
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="mark-result-card rounded-3xl p-5 sm:p-6">
               <div className="flex items-center justify-between gap-3 mb-2.5">
-                <h3 className="text-lg font-bold text-[#211859]">Mark</h3>
-                <span className="px-3 py-1 rounded-full bg-[#211859] text-amber-300 text-[11px] font-bold">
+                <h3 className="text-lg font-bold text-[#211859]">GIC1 (Formerly IG1 – Scenario-Based Assessment)</h3>
+                <span className="px-3 py-1 rounded-full bg-[#211859] text-amber-300 text-[8px] font-bold">
+                  45% Pass Mark (GIC 1)
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Candidates need to achieve a provisional minimum score of 45 out of 100 marks in the 24-hour scenario-based assessment.
+              </p>
+            </div>
+
+            <div className="mark-result-card rounded-3xl p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-3 mb-2.5">
+                <h3 className="text-lg font-bold text-[#211859]">GIC2 (Formerly IG2 – Practical Risk Assessment)</h3>
+                <span className="px-3 py-1 rounded-full bg-[#f3effa] border border-[#e1d7f3] text-[#a62675] text-[8px] font-bold">
                   60% Pass Mark (GIC 2)
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                It will transition from &lsquo;met/not met&rsquo; to a points-based marking system,
-                with a mark breakdown document automatically issued to the learner. The pass mark
-                for GIC 2 will be 60%.
-              </p>
-            </div>
-
-            <div className="mark-result-card rounded-3xl p-5 sm:p-6">
-              <div className="flex items-center justify-between gap-3 mb-2.5">
-                <h3 className="text-lg font-bold text-[#211859]">Result</h3>
-                <span className="px-3 py-1 rounded-full bg-[#f3effa] border border-[#e1d7f3] text-[#a62675] text-[11px] font-bold">
-                  60 Working Days • Same Day
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Both units&rsquo; results will be issued on the same day, 60 working days from the
-                24-hour scenario-based assessment (GIC1). This means that learners will receive the
-                outcome of their whole qualification at the same time.
+                Candidates must secure at least 60% under the revised points-based marking system to meet the unit&apos;s passing requirement.
               </p>
             </div>
           </div>
 
+          <div className="syllabus-assess-box rounded-2xl p-4 space-y-2 text-xs sm:text-sm text-[#211859]">
+            <div className="flex items-start gap-2.5">
+              <ClipboardCheck className="w-4 h-4 text-[#a62675] shrink-0 mt-0.5" />
+              <p>
+                <strong>Know the assessment criteria, prepare strategically, and take your next step towards achieving your NEBOSH IGC qualification!</strong>
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* =====================================================================
-          3rd & 4th: CERTIFICATION & RECOGNITION + OUR NEBOSH TRAINING MODES
+          4th: EXPLORE OUR NEBOSH TRAINING MODES (Online / Offline Switcher)
          ===================================================================== */}
       <section className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
-        <div className="w-[90%] max-w-[1400px] mx-auto space-y-12">
+        <div className="w-[90%] max-w-[1400px] mx-auto">
+          <div className="text-center max-w-xl mx-auto mb-6">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62675]">
+              CHOOSE YOUR LEARNING STYLE
+            </p>
+            <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-[#211859]">
+              Explore Our NEBOSH Training Modes
+            </h2>
+          </div>
 
-          {/* 3rd: NEBOSH IGC Certification & Recognition (Compact Certificate Matching Right Height) */}
-          <div>
-            <div className="mb-7 space-y-3">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#211859]">
-                NEBOSH IGC <span className="text-[#a62675]">Certification &amp; Recognition</span>
-              </h2>
-              <div className="w-full rounded-xl bg-[#f3effa] border border-[#e6dff5] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs sm:text-sm font-semibold text-[#211859]">
-                  NEBOSH International General Certificate in Occupational Health and Safety
-                </p>
-                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-white text-[#a62675] border border-[#e2daf3]">
-                  Gold Learning Partner • 1844
-                </span>
-              </div>
-            </div>
+          <div className="flex justify-center mb-7">
+            <div className="inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-[#f3effa] border border-[#e2daf3] shadow-inner">
+              <button
+                type="button"
+                onClick={() => setTrainingModeTab('online')}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
+                  trainingModeTab === 'online'
+                    ? 'bg-gradient-to-r from-[#211859] to-[#a62675] text-white shadow-md shadow-[#211859]/20'
+                    : 'text-[#211859] hover:bg-white/70'
+                }`}
+              >
+                <span className={`w-2 h-2 rounded-full ${trainingModeTab === 'online' ? 'bg-emerald-400 animate-pulse' : 'bg-emerald-500'}`} />
+                <Laptop className="w-4 h-4 shrink-0" />
+                <span>Online Training</span>
+              </button>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Compact Certificate Preview Matching Qualification 3 Points Height */}
-              <div className="lg:col-span-4 lg:border-r lg:border-[#e6e0f3] lg:pr-8 flex flex-col items-center">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2.5">
-                  Sample Certificate Preview
-                </p>
-
-                <button
-                  type="button"
-                  onClick={() => neboshSampleCertImg && setCertPreview(true)}
-                  className={`sample-cert-card group relative w-full max-w-[235px] sm:max-w-[250px] aspect-[3/4] rounded-2xl overflow-hidden p-2 flex items-center justify-center ${
-                    neboshSampleCertImg ? 'cursor-zoom-in' : 'cursor-default'
-                  }`}
-                >
-                  {neboshSampleCertImg ? (
-                    <>
-                      <img
-                        src={neboshSampleCertImg}
-                        alt="NEBOSH IGC Sample Certificate"
-                        className="w-full h-full object-contain rounded-xl"
-                      />
-                      <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#211859]/90 text-white text-[10.5px] font-semibold inline-flex items-center gap-1 shadow-md group-hover:bg-[#a62675] transition-colors">
-                        <ZoomIn className="w-3 h-3" /> Zoom
-                      </span>
-                    </>
-                  ) : (
-                    <div className="w-full h-full border-2 border-dashed border-[#dcd3ef] rounded-xl bg-[#faf9fd] flex flex-col items-center justify-center text-center p-4">
-                      <Award className="w-10 h-10 text-[#E0B04A] mb-2" />
-                      <p className="text-xs font-bold text-[#211859]">Sample Certificate</p>
-                      <span className="mt-1.5 text-[10px] px-2.5 py-0.5 rounded-full bg-[#f3effa] text-[#a62675] font-semibold">
-                        Image Slot
-                      </span>
-                    </div>
-                  )}
-                </button>
-              </div>
-
-              {/* Right Tabs (Pinned cleanly to top with items-start -> Zero Up/Down Jump!) */}
-              <div className="lg:col-span-8 space-y-5 lg:pt-1">
-                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setCertTab('recognition')}
-                    className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                      certTab === 'recognition'
-                        ? 'bg-[#211859] text-white shadow-md shadow-[#211859]/20'
-                        : 'bg-[#f3effa] text-[#211859] hover:bg-[#e7def7]'
-                    }`}
-                  >
-                    Recognition
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setCertTab('qualification')}
-                    className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                      certTab === 'qualification'
-                        ? 'bg-[#211859] text-white shadow-md shadow-[#211859]/20'
-                        : 'bg-[#f3effa] text-[#211859] hover:bg-[#e7def7]'
-                    }`}
-                  >
-                    Qualification Entitlements
-                  </button>
-                </div>
-
-                {certTab === 'recognition' ? (
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-9 h-9 rounded-xl bg-[#f3effa] text-[#a62675] flex items-center justify-center shrink-0">
-                        <Award className="w-5 h-5" />
-                      </span>
-                      <h3 className="text-xl sm:text-2xl font-bold text-[#211859]">
-                        Global Accreditation &amp; Recognition
-                      </h3>
-                    </div>
-
-                    <p className="text-sm sm:text-[15px] text-black leading-relaxed">
-                      NEBOSH International General Certificate in Occupational Health and Safety will
-                      continue to be accredited and credit rated by the Scottish Qualifications
-                      Authority (SQA) Accreditation.
-                    </p>
-
-                    <div className="p-4 rounded-2xl bg-[#f8f7fc] border border-[#e6e0f3] space-y-2">
-                      <p className="text-xs sm:text-sm text-[#211859] leading-relaxed">
-                        This is listed in the <strong>Scottish Credit and Qualifications Framework (SCQF)</strong> at{' '}
-                        <strong className="text-[#a62675]">SCQF Level 6 with 11 SCQF credit points</strong>.
-                      </p>
-                      <p className="text-xs sm:text-sm text-black leading-relaxed">
-                        SCQF Level 6 is comparable to <strong>RQF/CQFW Level 3</strong> in England,
-                        Wales and Northern Ireland.
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-9 h-9 rounded-xl bg-[#f3effa] text-[#211859] flex items-center justify-center shrink-0">
-                        <Users className="w-5 h-5" />
-                      </span>
-                      <h3 className="text-xl sm:text-2xl font-bold text-[#211859]">
-                        Qualification holders are also entitled to
-                      </h3>
-                    </div>
-
-                    <div className="space-y-2.5">
-                      {[
-                        'Associate Membership (AIIRSM) of the International Institute of Risk and Safety Management (IIRSM).',
-                        'Affiliate Membership (AIOSH) of the Institution of Occupational Safety and Health (IOSH).',
-                        'The qualification also meets the academic requirements for Technical Membership (Tech IOSH) of IOSH with appropriate experience. (Assessments must be taken in the UK to be eligible for IOSH membership).',
-                      ].map((point) => (
-                        <div
-                          key={point}
-                          className="p-3 rounded-2xl bg-[#f8f7fc] border border-[#e6e0f3] flex items-start gap-3"
-                        >
-                          <span className="w-5 h-5 rounded-full bg-[#211859] text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
-                            <Check className="w-3 h-3 stroke-[3]" />
-                          </span>
-                          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{point}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
+              <button
+                type="button"
+                onClick={() => setTrainingModeTab('offline')}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
+                  trainingModeTab === 'offline'
+                    ? 'bg-gradient-to-r from-[#211859] to-[#a62675] text-white shadow-md shadow-[#211859]/20'
+                    : 'text-[#211859] hover:bg-white/70'
+                }`}
+              >
+                <MapPin className="w-4 h-4 shrink-0" />
+                <span>Offline (UAE Classroom)</span>
+              </button>
             </div>
           </div>
 
-          {/* 4th: Our NEBOSH Training Modes (Join Online Batch -> Scrolls to Upcoming Batches) */}
-          <div className="pt-4 border-t border-[#ece7f6]">
-            <div className="text-center max-w-xl mx-auto mb-6">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62675]">100% LIVE VIRTUAL LEARNING</p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-[#211859]">Our NEBOSH Training Modes</h2>
-            </div>
-
+          {trainingModeTab === 'online' ? (
             <div className="online-mode-showcase rounded-3xl p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
               <div className="lg:col-span-6 space-y-3.5">
                 <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  Online Mode Only
+                  Flexible Online Learning – Learn Without Location Barriers
                 </span>
                 <h3 className="text-2xl font-bold text-[#211859]">Online NEBOSH Course</h3>
                 <p className="text-sm text-black leading-relaxed">
-                  Flexible, interactive, and designed for working professionals across India, Dubai, GCC &amp; worldwide.
+                  Advance your health and safety knowledge through instructor-led virtual training
+                  designed for freshers and working professionals. Join interactive NEBOSH classes
+                  from anywhere in the UAE, the GCC, and across India, or around the world, with
+                  expert academic guidance throughout your learning journey.
                 </p>
+                <p className="text-sm font-semibold text-[#a62675] leading-relaxed">
+                  Start Learning Online
+                </p>
+
                 <div className="pt-1">
                   <button
                     type="button"
@@ -636,6 +478,9 @@ export default function NeboshIgc() {
               </div>
 
               <div className="lg:col-span-6 space-y-2.5">
+                <h3 className="text-xl font-bold text-[#211859]">
+                  What Makes Our Online NEBOSH Training Different?
+                </h3>
                 {onlineTrainingFeatures.map((feat) => (
                   <div key={feat} className="online-feature-pill rounded-xl px-4 py-2.5 flex items-center gap-3">
                     <span className="w-6 h-6 rounded-lg bg-[#211859] text-amber-300 flex items-center justify-center shrink-0">
@@ -646,169 +491,60 @@ export default function NeboshIgc() {
                 ))}
               </div>
             </div>
-          </div>
+          ) : (
+            <div className="online-mode-showcase rounded-3xl p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+              <div className="lg:col-span-6 space-y-3.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f3effa] border border-[#dcd3ef] text-[#a62675] text-xs font-bold">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" />
+                  UAE Face-to-Face Classroom Sessions
+                </span>
+                <h3 className="text-2xl font-bold text-[#211859]">
+                  Offline NEBOSH Training in the UAE
+                </h3>
+                <p className="text-sm font-bold text-[#211859] leading-relaxed">
+                  Classroom Learning. Direct Interaction. Focused Preparation.
+                </p>
+                <p className="text-sm text-black leading-relaxed">
+                  Prefer traditional classroom learning in the UAE? Attend face-to-face NEBOSH
+                  training sessions in a structured learning environment with direct interaction,
+                  expert guidance, and collaborative learning opportunities.
+                </p>
 
+                <div className="pt-1">
+                   <button
+                      type="button"
+                      onClick={() =>
+                        window.dispatchEvent(
+                          new CustomEvent('open-register-popup', {
+                            detail: { course: 'NEBOSH IGC', source: 'nebosh_igc_classroom' },
+                          })
+                        ) 
+                      }
+                      className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold gap-2 cursor-pointer"
+                    >
+                    <MapPin className="w-4 h-4" />
+                    <span>Enquire UAE Classroom</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 space-y-2.5">
+                <h3 className="text-xl font-bold text-[#211859]">
+                  What Makes Our UAE Classroom Training Different?
+                </h3>
+                {offlineTrainingFeatures.map((feat) => (
+                  <div key={feat} className="online-feature-pill rounded-xl px-4 py-2.5 flex items-center gap-3">
+                    <span className="w-6 h-6 rounded-lg bg-[#a62675] text-white flex items-center justify-center shrink-0">
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                    </span>
+                    <span className="text-xs sm:text-sm font-semibold text-[#211859]">{feat}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
-
-      {/* =====================================================================
-          "ENROLL" POPUP MODAL
-         ===================================================================== */}
-      {showEnquiry && (
-        <div
-          onClick={() => setShowEnquiry(false)}
-          className="fixed inset-0 z-50 bg-[#0d0826]/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-[#dfd6f2] relative max-h-[92vh] overflow-y-auto"
-          >
-            <button
-              type="button"
-              onClick={() => setShowEnquiry(false)}
-              aria-label="Close Enquiry Modal"
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#f8f7fc] hover:bg-[#a62675] text-[#211859] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            {submitSuccess ? (
-              <div className="text-center py-8">
-                <CheckCircle2 className="w-14 h-14 text-emerald-600 mx-auto mb-3" />
-                <h3 className="text-xl font-bold text-[#211859]">Enquiry Submitted!</h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-2">{submitSuccess}</p>
-                <button
-                  type="button"
-                  onClick={() => setShowEnquiry(false)}
-                  className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden mt-6 px-7 py-2.5 rounded-full text-xs font-semibold cursor-pointer"
-                >
-                  Done
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleEnquirySubmit} className="space-y-3.5">
-                <div className="pr-8">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#f3effa] text-[#a62675] text-[10.5px] font-bold uppercase tracking-wider">
-                    NEBOSH Gold Partner Admissions
-                  </span>
-                  <h3 className="text-xl font-bold text-[#211859] mt-1">
-                    Enquire for NEBOSH IGC
-                  </h3>
-                </div>
-
-                {submitError && (
-                  <div className="flex items-start gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-medium">
-                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                    <span>{submitError}</span>
-                  </div>
-                )}
-
-                <div className="relative">
-                  <User className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    required
-                    value={form.full_name}
-                    onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                    placeholder="Enter Your Full Name"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#faf9fd] border border-[#dcd3ef] text-sm focus:outline-none focus:border-[#a62675]"
-                  />
-                </div>
-
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="email"
-                    required
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="Email Address"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#faf9fd] border border-[#dcd3ef] text-sm focus:outline-none focus:border-[#a62675]"
-                  />
-                </div>
-
-                <div className="relative">
-                  <Phone className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <PhoneInput
-                      value={form.whatsapp_number}
-                      onChange={(val) => setForm({ ...form, whatsapp_number: val })}
-                  />
-                </div>
-
-                {igcBatches.length > 0 && (
-                  <div className="relative">
-                    <Calendar className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <select
-                      required
-                      value={form.batch}
-                      onChange={(e) => setForm({ ...form, batch: e.target.value })}
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#faf9fd] border border-[#dcd3ef] text-sm cursor-pointer focus:outline-none focus:border-[#a62675]"
-                    >
-                      <option value="">Select Upcoming NEBOSH IGC Batch *</option>
-                      {igcBatches.map((b) => (
-                        <option key={b.id} value={b.id} disabled={b.seats_left === 0}>
-                          {b.schedule_days} ({b.date_range}) — {b.seats_left}/{b.total_seats} Seats
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
-
-                <div className="relative">
-                  <MapPin className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    required
-                    value={form.city}
-                    onChange={(e) => setForm({ ...form, city: e.target.value })}
-                    placeholder="Enter Your City"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#faf9fd] border border-[#dcd3ef] text-sm focus:outline-none focus:border-[#a62675]"
-                  />
-                </div>
-
-                <GoogleRecaptcha onTokenChange={setCaptchaToken} resetTrigger={captchaReset} />
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden w-full py-3 rounded-xl text-sm font-semibold gap-2 cursor-pointer disabled:opacity-60"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>{submitting ? 'Submitting...' : 'Submit Enquiry'}</span>
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* =====================================================================
-          SAMPLE CERTIFICATE ZOOM MODAL
-         ===================================================================== */}
-      {certPreview && neboshSampleCertImg && (
-        <div
-          onClick={() => setCertPreview(false)}
-          className="fixed inset-0 z-50 bg-[#0d0826]/80 backdrop-blur-sm flex items-center justify-center p-4"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl max-w-lg w-full p-4 relative shadow-2xl border border-[#e3dbf3]"
-          >
-            <button
-              type="button"
-              onClick={() => setCertPreview(false)}
-              className="absolute top-3 right-3 p-2 rounded-full bg-[#f8f7fc] hover:bg-[#a62675] text-[#211859] hover:text-white cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-            <img
-              src={neboshSampleCertImg}
-              alt="NEBOSH IGC Sample Certificate Zoom"
-              className="w-full max-h-[82vh] object-contain rounded-2xl"
-            />
-          </div>
-        </div>
-      )}
 
     </div>
   );

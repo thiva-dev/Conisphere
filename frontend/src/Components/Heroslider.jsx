@@ -12,7 +12,7 @@ const slidesData = [
   {
     id: 1,
     image: '/Homepages/banner1.jpeg',
-    alt: 'Cognisphere NEBOSH IGC Results Banner',
+    alt: ' NEBOSH IGC Christmas and New Year Offer Banner Image',
     buttonText: 'Book Your Seat',
     redirectTo: '#get-in-touch',
   },

@@ -14,6 +14,8 @@ from .views import (
     PublicOfferBannerView,
     AdminOfferBannerView,
     HealthCheckView,
+    AdminBatchDetailView,
+    AdminBatchListCreateView,
 )
 
 urlpatterns = [
@@ -33,4 +35,7 @@ urlpatterns = [
     path('reviews/', GoogleReviewsPublicView.as_view(), name='google-reviews'),
     path('offer/', PublicOfferBannerView.as_view(), name='public-offer'),
     path('admin/offer/', AdminOfferBannerView.as_view(), name='admin-offer'),
+
+    path('admin/batches/', AdminBatchListCreateView.as_view(), name='admin-batch-list'),
+    path('admin/batches/<int:pk>/', AdminBatchDetailView.as_view(), name='admin-batch-detail'),
 ]

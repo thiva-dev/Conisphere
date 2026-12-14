@@ -125,9 +125,8 @@ const coursesMegaData = [
 // 3. INTERACTIVE LOCATIONS DATA (Dubai & GCC Hubs Only)
 const locationHubs = [
   {
-    key: 'Dubai',
-    label: 'Dubai',
-    tag: 'UAE Hub',
+    key: 'UAE',
+    label: 'UAE',
     rightHeading: 'UAE Training Centres (7 Cities)',
     cities: [
       { label: 'Abu Dhabi', path: '/locations/abu-dhabi' },
@@ -142,7 +141,6 @@ const locationHubs = [
   {
     key: 'GCC',
     label: 'GCC',
-    tag: 'GCC Hub',
     rightHeading: 'GCC Training Countries (5 Regions)',
     cities: [
       { label: 'Saudi', path: '/locations/saudi' },
@@ -372,14 +370,17 @@ function Navbar() {
 
           {/* RIGHT: Contact Us CTA + Mobile Hamburger */}
           <div className="flex items-center shrink-0">
-            <Link
-              to="/contact"
-              onMouseEnter={() => setOpenMenu(null)}
-              onClick={closeAll}
-              className="nav-contact-cta hidden lg:inline-flex px-5 py-2.5 rounded-full text-sm font-semibold"
-            >
-              Contact Us
-            </Link>
+            <button
+           type="button"
+           onMouseEnter={() => setOpenMenu(null)}
+           onClick={() => {
+             closeAll();
+             window.dispatchEvent(new CustomEvent('open-register-popup', { detail: { source: 'navbar_contact' } }));
+           }}
+           className="nav-contact-cta hidden lg:inline-flex px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
+         >
+           Contact Us
+         </button>
 
             <button
               type="button"
@@ -496,13 +497,13 @@ function Navbar() {
                 <div className="col-span-4 pr-2 space-y-3">
                   <div>
                     <div className="w-9 h-0.5 bg-[#E0B04A] mb-2" />
-                    <h3 className="text-lg font-bold text-white">Global &amp; UAE Hubs</h3>
+                    <h3 className="text-lg font-bold text-white">Global &amp; Middle East Hubs</h3>
                     <p className="text-[11.5px] text-purple-200/80 mt-0.5">
                       100% Live Interactive HSE Classes across Middle East &amp; India.
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5 pt-1">
+                  <div className="grid grid-cols gap-2.5 pt-1">
                     {locationHubs.map((hub) => {
                       const isHubActive = activeLocationHub === hub.key;
                       return (
@@ -515,9 +516,6 @@ function Navbar() {
                             isHubActive ? 'ring-2 ring-[#E0B04A] brightness-110' : 'opacity-85 hover:opacity-100'
                           }`}
                         >
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                            {hub.tag}
-                          </span>
                           <span className="mt-1 text-sm font-bold text-white flex items-center justify-between w-full">
                             {hub.label}
                             <ArrowRight className="w-3.5 h-3.5 text-amber-300 group-hover:translate-x-0.5 transition-transform" />
@@ -818,10 +816,18 @@ function Navbar() {
         </div>
 
         <div className="p-4 border-t border-[#ece8f5] bg-[#f8f7fc] space-y-2">
-          <Link to="/contact" onClick={closeAll} className="nav-contact-cta w-full flex items-center justify-center gap-2 py-3 rounded-full text-sm font-semibold">
+          <button
+            type="button"
+            onClick={() => {
+              closeAll();
+                window.dispatchEvent(new CustomEvent('open-register-popup', { detail: { source: 'navbar_contact' } }));
+            }}
+            className="nav-contact-cta w-full flex items-center justify-center gap-2 py-3 rounded-full text-sm font-semibold cursor-pointer"
+            >
             <span>Contact Us</span>
             <ArrowRight className="w-4 h-4" />
-          </Link>
+          </button>
+          
           <a href="tel:+971 52 376 4712" className="w-full flex items-center justify-center gap-2 py-2 rounded-full border border-[#d9d0ee] bg-white text-[#211859] text-xs font-semibold">
             <PhoneCall className="w-3.5 h-3.5 text-[#a62675]" />
             <span>+971 52 376 4712</span>

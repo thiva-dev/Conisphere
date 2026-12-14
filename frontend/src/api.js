@@ -183,3 +183,8 @@ export const fetchAdminOffer = () => apiClient.get('/admin/offer/');
 export const saveAdminOffer = (data) => apiClient.post('/admin/offer/', data);
 export const deleteAdminOffer = () => apiClient.delete('/admin/offer/');
 
+// Admin Batches APIs
+export const fetchAdminBatches = () => apiClient.get('/admin/batches/');
+export const createAdminBatch = (data) => apiClient.post('/admin/batches/', data);
+export const updateAdminBatch = (id, data) => apiClient.patch(`/admin/batches/${id}/`, data);
+export const deleteAdminBatch = (id) => apiClient.delete(`/admin/batches/${id}/`);

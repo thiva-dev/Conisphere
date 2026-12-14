@@ -5,14 +5,18 @@ import {
   Briefcase, Globe, Laptop, Clock, MapPin, Phone,
   Copy, Check, Image as ImageIcon, User, Mail, BookOpen, Send,
   CheckCircle2, AlertCircle, Flame, ArrowRight,
-  FileText, Download, Eye, UserCheck, Trophy, TrendingUp
+  FileText, Download, Eye, Headphones, ClipboardCheck, Trophy,
+  Users, ShieldCheck, RefreshCw, Video, TrendingUp, Award, ZoomIn, X
 } from 'lucide-react';
+
 import { fetchPublicBatches, submitEnquiry } from '../api';
 import GoogleRecaptcha from '../Components/GoogleRecaptcha';
 import './NeboshIgc.css';
 import PhoneInput from '../Components/PhoneInput';
 import ReviewsAndFeedback from '../Components/ReviewsAndFeedback';
+import { ALL_COURSE_OPTIONS } from '../Components/GlobalOfferPopup';
 
+const neboshSampleCertImg = '/Course/nebosh-certificate.webp';
 const learnersJourneyImg = '/Course/journey.webp';
 const posterLeftImg = '/Course/Reg-1.webp';
 
@@ -47,31 +51,100 @@ const questionPapers = [
 ];
 
 const whyChooseItems = [
-  { icon: UserCheck, title: 'Expert Tutors', highlight: '15+ Years Experience', desc: 'Learn from Chartered Health & Safety Professionals with 15+ years of industry experience.' },
-  { icon: Trophy, title: 'Proven Success', highlight: 'High Pass Rates', desc: 'Consistently high pass rates with comprehensive exam preparation support.' },
-  { icon: Laptop, title: 'Flexible Learning', highlight: '100% Live Online', desc: 'Study from anywhere with interactive live online classes and flexible batch schedules.' },
-  { icon: TrendingUp, title: 'Career Advancement', highlight: '90% Salary Growth', desc: '90% of our graduates report promotion or salary increase within 12 months.' },
-  { icon: Globe, title: 'Global Recognition', highlight: '180+ Countries', desc: 'NEBOSH qualifications are respected by employers in over 180 countries.' },
-  { icon: Wrench, title: 'Practical Skills', highlight: 'Real Case Studies', desc: 'Real-world case studies and practical workplace risk assessment practice.' },
+  { icon: BookOpen, title: 'Original NEBOSH IGC E-book', highlight: 'Official Study Material', desc: 'Access official NEBOSH learning materials to support your studies and exam preparation.' },
+  { icon: Video, title: 'Free Recorded Class Sessions', highlight: 'Anytime Revision', desc: 'Revisit recorded lessons anytime to revise important topics and strengthen your understanding.' },
+  { icon: ClipboardCheck, title: ' Exam-Focused Mock Assessments', highlight: 'OBE Practice Tests', desc: 'Practise with structured mock tests to evaluate your knowledge and improve exam readiness.' },
+  { icon: GraduationCap, title: 'Easy-to-Understand Teaching', highlight: 'Clear Explanations ', desc: 'Learn complex safety concepts through clear explanations, practical examples, and trainer-led sessions.' },
+  { icon: Headphones, title: 'Complete Learning Support', highlight: 'Dedicated Guidance', desc: 'Receive continuous academic assistance and guidance throughout your NEBOSH learning journey.' },
+  { icon: Trophy, title: 'Strong Recent Examination Performance', highlight: 'Proven Pass Record', desc: 'Learn with a training team that has demonstrated a strong pass record in recent NEBOSH IGC examinations.' },
 ];
 
+const HardHatIcon = ({ className }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 15a8 8 0 0 1 16 0" />
+    <path d="M10 7.2V15M14 7.2V15" />
+    <path d="M2 15h20v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2Z" />
+  </svg>
+);
+
+
+const qualificationEntitlements = [
+  {
+    heading: '1. International Institute of Risk and Safety Management (IIRSM)',
+    paragraphs: [
+      'Eligible qualification holders can apply for Associate Membership (AIIRSM), providing an opportunity to connect with a professional network dedicated to risk and safety management.',
+    ],
+  },
+  {
+    heading: '2. Institution of Occupational Safety and Health (IOSH)',
+    paragraphs: [
+      'NEBOSH IGC holders may be eligible to apply for Affiliate Membership (AIOSH) of IOSH.',
+    ],
+  },
+  {
+    heading: '3. Technical Membership of IOSH (TechIOSH)',
+    paragraphs: [
+      "The NEBOSH IGC also meets the academic qualification requirement for Technical Membership (TechIOSH), subject to meeting IOSH's additional eligibility criteria, including the required professional experience and membership assessment requirements.",
+      'Important: IOSH membership eligibility may depend on where the NEBOSH assessments are completed. Candidates should verify the applicable assessment-location and membership requirements directly with IOSH before applying.',
+    ],
+  },
+];
+
+// 2. Who Can Enroll? (7 Exact Categories)
 const whoCanEnroll = [
-  { label: 'Fresh Graduates', icon: GraduationCap },
-  { label: 'Hands-on Learners', icon: Wrench },
-  { label: 'Corporate Teams', icon: Building2 },
-  { label: 'Working Professionals', icon: Briefcase },
-  { label: 'International Learners', icon: Globe },
-  { label: 'Remote Students', icon: Laptop },
+  {
+    label: 'Fresh Graduates & Job Seekers',
+    desc: 'Individuals looking to enter the Health, Safety and Environment (HSE) profession.',
+    icon: GraduationCap,
+    iconBg: 'bg-[#f3effa] text-[#211859]',
+  },
+  {
+    label: 'Aspiring Safety Professionals',
+    desc: 'Those planning to pursue careers as Safety Officers, HSE Supervisors, or Safety Engineers.',
+    icon: ShieldCheck,
+    iconBg: 'bg-pink-50 text-[#a62675]',
+  },
+  {
+    label: 'Working Professionals',
+    desc: 'Employees interested in developing their workplace safety knowledge and responsibilities.',
+    icon: Briefcase,
+    iconBg: 'bg-[#f3effa] text-[#211859]',
+  },
+  {
+    label: 'Engineers & Technical Graduates',
+    desc: 'Professionals from Mechanical, Civil, Electrical, Chemical, and other engineering backgrounds.',
+    icon: Wrench,
+    iconBg: 'bg-pink-50 text-[#a62675]',
+  },
+  {
+    label: 'Construction & Industrial Workers',
+    desc: 'Individuals seeking to understand workplace hazards and risk control measures.',
+    icon: HardHatIcon,
+    iconBg: 'bg-amber-50 text-amber-600',
+  },
+  {
+    label: 'Supervisors & Managers',
+    desc: 'Team leaders and management professionals responsible for maintaining safe working environments.',
+    icon: Users,
+    iconBg: 'bg-[#f3effa] text-[#211859]',
+  },
+  {
+    label: 'Career Changers',
+    desc: 'Individuals from different educational or professional backgrounds interested in transitioning into the HSE field.',
+    icon: RefreshCw,
+    iconBg: 'bg-pink-50 text-[#a62675]',
+    isWide: true,
+  },
 ];
 
 const courseLocations = [
-  { name: 'Dubai', slug: 'dubai' },
-  { name: 'Abu Dhabi', slug: 'abu-dhabi' },
-  { name: 'Ajman', slug: 'Ajman' },
-  { name: 'Fujairah', slug: 'Fujairah' },
-  { name: 'Ras AI Khaimah', slug: 'Ras AI Khaimah' },
-  { name: 'Sharjah', slug: 'Sharjah' },
-  { name: 'Umm AI Quwain', slug: 'Umm AI Quwain' },
+  { name: 'NEBOSH Course in Dubai', slug: 'dubai' },
+  { name: 'NEBOSH Course in Abu Dhabi', slug: 'abu-dhabi' },
+  { name: 'NEBOSH Course in Ajman', slug: 'Ajman' },
+  { name: 'NEBOSH Course in Fujairah', slug: 'Fujairah' },
+  { name: 'NEBOSH Course in Ras AI Khaimah', slug: 'Ras AI Khaimah' },
+  { name: 'NEBOSH Course in Sharjah', slug: 'Sharjah' },
+  { name: 'NEBOSH Course in Umm AI Quwain', slug: 'Umm AI Quwain' },
 ];
 
 const regionTabs = ['All', 'UAE'];
@@ -83,14 +156,6 @@ const regionalContacts = [
   { city: 'Ras AI Khaimah', region: 'UAE', phone: '+971 52 376 4712' },
   { city: 'Sharjah', region: 'UAE', phone: '+971 52 376 4712' },
   { city: 'Umm AI Quwain', region: 'UAE', phone: '+971 52 376 4712' },
-];
-
-const courseOptions = [
-  'NEBOSH IGC (International General Certificate)',
-  'NEBOSH HSW (Health & Safety at Work)',
-  'IOSH Managing Safely',
-  'OSHA 30-Hour Construction / General',
-  'Highfield International Level 3',
 ];
 
 function extractApiError(error) {
@@ -114,12 +179,18 @@ export default function NeboshIgc2() {
   const [showAllReasons, setShowAllReasons] = useState(false);
   const [regionTab, setRegionTab] = useState('All');
   const [copiedCity, setCopiedCity] = useState(null);
+  const [showAllEnroll, setShowAllEnroll] = useState(false);
+  const visibleEnrollItems = showAllEnroll ? whoCanEnroll : whoCanEnroll.slice(0, 3);
+ 
+  const [certPreview, setCertPreview] = useState(false);
+  const [certTab, setCertTab] = useState('recognition');
+  const [showAllEntitlements, setShowAllEntitlements] = useState(false);
 
   const [form, setForm] = useState({
     full_name: '',
     email: '',
     whatsapp_number: '',
-    preferred_course: 'NEBOSH IGC (International General Certificate)',
+    preferred_course: 'NEBOSH IGC',
     batch: '',
     city: '',
   });
@@ -155,7 +226,7 @@ export default function NeboshIgc2() {
   const handleSelectBatchAndScroll = (batchId) => {
     setForm((prev) => ({
       ...prev,
-      preferred_course: 'NEBOSH IGC (International General Certificate)',
+      preferred_course: 'NEBOSH IGC',
       batch: String(batchId),
     }));
     registerSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -183,7 +254,7 @@ export default function NeboshIgc2() {
         full_name: '',
         email: '',
         whatsapp_number: '',
-        preferred_course: 'NEBOSH IGC (International General Certificate)',
+        preferred_course: 'NEBOSH IGC',
         batch: '',
         city: '',
       });
@@ -397,7 +468,209 @@ export default function NeboshIgc2() {
 
         </div>
       </section>
+{/*      =====================================================================
+          CERTIFICATION & RECOGNITION + SAMPLE CERTIFICATE ZOOM MODAL
+         ===================================================================== */}
+      <section className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
+        <div className="w-[90%] max-w-[1400px] mx-auto">
+          <div className="mb-7 space-y-3">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#211859]">
+              NEBOSH IGC <span className="text-[#a62675]">Certification &amp; International Recognition and Qualification Value</span>
+            </h2>
+            <div className="w-full rounded-xl bg-[#f3effa] border border-[#e6dff5] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs sm:text-sm font-semibold text-[#211859]">
+                Globally Recognised Occupational Health and Safety Qualification
+              </p>
+              <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-white text-[#a62675] border border-[#e2daf3]">
+                Gold Learning Partner • 1844
+              </span>
+            </div>
+          </div>
 
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Compact Certificate Preview */}
+            <div className="lg:col-span-4 lg:border-r lg:border-[#e6e0f3] lg:pr-8 flex flex-col items-center">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2.5">
+                Sample Certificate Preview
+              </p>
+
+              <button
+                type="button"
+                onClick={() => neboshSampleCertImg && setCertPreview(true)}
+                className={`sample-cert-card group relative w-full max-w-[235px] sm:max-w-[250px] aspect-[3/4] rounded-2xl overflow-hidden p-2 flex items-center justify-center ${
+                  neboshSampleCertImg ? 'cursor-zoom-in' : 'cursor-default'
+                }`}
+              >
+                {neboshSampleCertImg ? (
+                  <>
+                    <img
+                      src={neboshSampleCertImg}
+                      alt="NEBOSH IGC Sample Certificate"
+                      className="w-full h-full object-contain rounded-xl"
+                    />
+                    <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#211859]/90 text-white text-[10.5px] font-semibold inline-flex items-center gap-1 shadow-md group-hover:bg-[#a62675] transition-colors">
+                      <ZoomIn className="w-3 h-3" /> Zoom
+                    </span>
+                  </>
+                ) : (
+                  <div className="w-full h-full border-2 border-dashed border-[#dcd3ef] rounded-xl bg-[#faf9fd] flex flex-col items-center justify-center text-center p-4">
+                    <Award className="w-10 h-10 text-[#E0B04A] mb-2" />
+                    <p className="text-xs font-bold text-[#211859]">Sample Certificate</p>
+                    <span className="mt-1.5 text-[10px] px-2.5 py-0.5 rounded-full bg-[#f3effa] text-[#a62675] font-semibold">
+                      Image Slot
+                    </span>
+                  </div>
+                )}
+              </button>
+            </div>
+
+            {/* Right Tabs */}
+            <div className="lg:col-span-8 space-y-5 lg:pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <button
+                  type="button"
+                  onClick={() => setCertTab('recognition')}
+                  className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    certTab === 'recognition'
+                      ? 'bg-[#211859] text-white shadow-md shadow-[#211859]/20'
+                      : 'bg-[#f3effa] text-[#211859] hover:bg-[#e7def7]'
+                  }`}
+                >
+                  Recognition
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setCertTab('qualification')}
+                  className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                    certTab === 'qualification'
+                      ? 'bg-[#211859] text-white shadow-md shadow-[#211859]/20'
+                      : 'bg-[#f3effa] text-[#211859] hover:bg-[#e7def7]'
+                  }`}
+                >
+                  Qualification Entitlements
+                </button>
+              </div>
+
+              {certTab === 'recognition' ? (
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#f3effa] text-[#a62675] flex items-center justify-center shrink-0">
+                      <Award className="w-5 h-5" />
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#211859]">
+                      Globally Recognised Occupational Health and Safety Qualification
+                    </h3>
+                  </div>
+
+                  <p className="text-sm sm:text-[15px] text-black leading-relaxed">
+                    The NEBOSH International General Certificate (IGC) in Occupational Health and Safety is an internationally recognised qualification designed to develop essential knowledge and practical understanding of workplace health and safety.
+                  </p>
+                  <p>
+                    The qualification is accredited and credit-rated by SQA Accreditation (Scottish Qualifications Authority Accreditation) and is included in the Scottish Credit and Qualifications Framework (SCQF) at Level 6, carrying 11 SCQF credit points
+                  </p>
+                  <div className="p-4 rounded-2xl bg-[#f8f7fc] border border-[#e6e0f3] space-y-2">
+                    <p className="text-xs sm:text-sm text-[#211859] leading-relaxed">
+                      Its  <strong className="text-[#a62675]">SCQF Level 6 classification is comparable to Level 3</strong> of the{' '} <strong>Regulated Qualifications Framework (RQF)</strong>
+                    </p>
+                    <p className="text-xs sm:text-sm text-black leading-relaxed">
+                     in England and the  <strong>Credit and Qualifications Framework for Wales</strong> (CQFW).
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 rounded-xl bg-[#f3effa] text-[#211859] flex items-center justify-center shrink-0">
+                      <Users className="w-5 h-5" />
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#211859]">
+                      Professional Membership Opportunities After NEBOSH IGC
+                    </h3>
+                  </div>
+                  <p className="text-sm sm:text-[15px] text-black leading-relaxed">
+                    Achieving the NEBOSH International General Certificate can also support your professional development and provide access to membership opportunities with recognised health and safety organisations, subject to their individual eligibility requirements.
+                  </p>
+                  <div className="space-y-2.5">
+                    {(showAllEntitlements
+                      ? qualificationEntitlements
+                      : qualificationEntitlements.slice(0, 2)
+                    ).map((item) => (
+                      <div
+                        key={item.heading}
+                        className="p-3.5 rounded-2xl bg-[#f8f7fc] border border-[#e6e0f3] flex items-start gap-3"
+                      >
+                        <span className="w-5 h-5 rounded-full bg-[#211859] text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+                          <Check className="w-3 h-3 stroke-[3]" />
+                        </span>
+
+                        <div className="space-y-1.5">
+                          <h4 className="text-xs sm:text-sm font-bold text-[#211859] leading-snug">
+                            {item.heading}
+                          </h4>
+                          {item.paragraphs.map((para, pIdx) => (
+                            <p key={pIdx} className="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                              {para.startsWith('Important:') ? (
+                                <>
+                                  <strong className="text-[#a62675]">Important:</strong>
+                                  {para.replace('Important:', '')}
+                                </>
+                              ) : (
+                                para
+                              )}
+                            </p>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setShowAllEntitlements((prev) => !prev)}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#f3effa] hover:bg-[#e7def7] text-[#211859] text-xs font-bold transition-colors cursor-pointer"
+                      >
+                        <span>{showAllEntitlements ? 'Show Less' : 'View More'}</span>
+                        {showAllEntitlements ? (
+                          <ChevronUp className="w-3.5 h-3.5 text-[#a62675]" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5 text-[#a62675]" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sample Certificate Zoom Modal */}
+      {certPreview && neboshSampleCertImg && (
+        <div
+          onClick={() => setCertPreview(false)}
+          className="fixed inset-0 z-50 bg-[#0d0826]/80 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-3xl max-w-lg w-full p-4 relative shadow-2xl border border-[#e3dbf3]"
+          >
+            <button
+              type="button"
+              onClick={() => setCertPreview(false)}
+              className="absolute top-3 right-3 p-2 rounded-full bg-[#f8f7fc] hover:bg-[#a62675] text-[#211859] hover:text-white cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <img
+              src={neboshSampleCertImg}
+              alt="NEBOSH IGC Sample Certificate Zoom"
+              className="w-full max-h-[82vh] object-contain rounded-2xl"
+            />
+          </div>
+        </div>
+      )}
       {/* =====================================================================
           8th: DOWNLOAD NEBOSH IGC EXAM QUESTION PAPERS 2026 (View + Download)
          ===================================================================== */}
@@ -477,8 +750,9 @@ export default function NeboshIgc2() {
           {/* 9th: Why Choose Our NEBOSH Training */}
           <div>
             <div className="text-center max-w-2xl mx-auto mb-6">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62675]">COGNISPHERE ADVANTAGE</p>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-[#211859]">Why Choose Our NEBOSH Training</h2>
+              <h2 className="mt-1 mb-3 text-2xl sm:text-3xl font-bold text-[#211859]">Why Choose Our NEBOSH IGC Training?</h2>
+
+              <p className="text-[11px] font-bold tracking-[0.10em] text-slate-600">Get the right learning resources, expert guidance, and academic support to prepare confidently for your NEBOSH IGC examination.</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -505,30 +779,128 @@ export default function NeboshIgc2() {
                 onClick={() => setShowAllReasons((prev) => !prev)}
                 className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-7 py-2.5 rounded-full text-xs sm:text-sm font-semibold gap-2 cursor-pointer"
               >
-                <span>{showAllReasons ? 'Show Less' : 'View More Benefits (6)'}</span>
+                <span>{showAllReasons ? 'Show Less' : 'View More Benefits (3)'}</span>
                 {showAllReasons ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
             </div>
           </div>
 
-          {/* 10th: Who Can Enroll? */}
-          <div className="pt-4 border-t border-[#ece7f6]">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] text-center mb-6">
-              Who Can Enroll?
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              {whoCanEnroll.map((item) => {
+{/* 10th Who Can Enroll in the NEBOSH IGC Course? (Reference UI Upgraded!) */}
+
+          <div className="pt-4 border-t border-[#ece7f6] space-y-8">
+
+            {/* Top Split: Heading Left + 3D Helmet & Safety Shield Visual Right */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-7 space-y-3.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f3effa] border border-[#e2daf3] text-xs font-bold text-[#211859]">
+                  <Users className="w-3.5 h-3.5 text-[#a62675]" />
+                  <span>Explore Your Eligibility</span>
+                </span>
+
+                <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#211859] leading-tight">
+                  Who Can Enroll in the{' '}
+                  <span className="text-[#a62675]">NEBOSH IGC</span> Course?
+                </h2>
+
+                <div className="w-14 h-[3px] rounded-full bg-gradient-to-r from-[#211859] to-[#a62675]" />
+
+                <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
+                  The NEBOSH International General Certificate (IGC) is suitable for individuals
+                  looking to build, advance, or strengthen their careers in occupational health and safety.
+                </p>
+              </div>
+
+              {/* Crisp Inline 3D-Style Yellow Helmet + Royal Indigo Safety Shield Graphic */}
+              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                <div className="relative w-64 sm:w-72 h-44 sm:h-48 rounded-3xl bg-gradient-to-br from-[#f3effa] via-white to-[#fce7f3]/60 border border-[#e6dff5] flex items-center justify-center overflow-hidden shadow-sm">
+                  {/* Subtle Industrial Skyline Silhouette */}
+                  <svg viewBox="0 0 280 160" className="w-full h-full" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="cgShieldGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#211859" />
+                        <stop offset="100%" stopColor="#a62675" />
+                      </linearGradient>
+                      <linearGradient id="cgHelmetGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#fde047" />
+                        <stop offset="100%" stopColor="#eab308" />
+                      </linearGradient>
+                    </defs>
+
+                    {/* Faint Background Circle & Plant Silhouette */}
+                    <circle cx="155" cy="90" r="72" fill="#ede8f8" opacity="0.7" />
+                    <path d="M20 135V95h16v40M42 135V80h18v55M210 135V85h14v50M232 135V70h16v65" stroke="#d4cae8" strokeWidth="3" fill="none" />
+
+                    {/* Royal Indigo-Magenta Safety Shield */}
+                    <path
+                      d="M180 28 L228 45 V82 C228 112 206 132 180 140 C154 132 132 112 132 82 V45 Z"
+                      fill="url(#cgShieldGrad)"
+                      stroke="#ffffff"
+                      strokeWidth="4"
+                    />
+                    <path
+                      d="M164 85 L176 97 L200 71"
+                      fill="none"
+                      stroke="#fcd34d"
+                      strokeWidth="6.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+
+                    {/* Glossy Yellow Safety Helmet */}
+                    <path
+                      d="M66 112 C66 76 90 54 120 54 C150 54 172 76 172 112 Z"
+                      fill="url(#cgHelmetGrad)"
+                      stroke="#ca8a04"
+                      strokeWidth="2.5"
+                    />
+                    <path d="M110 55 H130 V98 H110 Z" fill="#fef08a" opacity="0.75" />
+                    <rect x="56" y="109" width="126" height="13" rx="6.5" fill="#facc15" stroke="#a16207" strokeWidth="2.5" />
+                    <ellipse cx="120" cy="133" rx="62" ry="6" fill="#211859" opacity="0.1" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+           {/* First 3 Cards Shown Initially -> View More Expands All 7 (Static Non-Clickable Cards) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {visibleEnrollItems.map((item) => {
                 const IconComp = item.icon;
                 return (
-                  <div key={item.label} className="igc-enroll-pill rounded-2xl px-5 py-3.5 flex items-center gap-3.5">
-                    <span className="w-9 h-9 rounded-xl bg-[#f3effa] text-[#a62675] flex items-center justify-center shrink-0">
-                      <IconComp className="w-4 h-4" />
+                  <div
+                    key={item.label}
+                    className={`enroll-pro-card rounded-2xl p-5 flex items-start gap-4 ${
+                      item.isWide ? 'md:col-span-2 lg:col-span-3 enroll-wide-wave items-center' : ''
+                    }`}
+                  >
+                    <span className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${item.iconBg}`}>
+                      <IconComp className="w-6 h-6" />
                     </span>
-                    <span className="text-sm font-bold text-[#211859]">{item.label}</span>
+
+                    <div className="min-w-0">
+                      <h3 className="text-sm sm:text-[15px] font-bold text-[#211859] leading-snug">
+                        {item.label}
+                      </h3>
+                      <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                        {item.desc}
+                      </p>
+                    </div>
                   </div>
                 );
               })}
             </div>
+
+            {/* Clean View More / Show Less Toggle */}
+            <div className="text-center pt-1">
+              <button
+                type="button"
+                onClick={() => setShowAllEnroll((prev) => !prev)}
+                className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-7 py-2.5 rounded-full text-xs sm:text-sm font-semibold gap-1.5 cursor-pointer"
+              >
+                <span>{showAllEnroll ? 'Show Less' : `View More (${whoCanEnroll.length - 3} More)`}</span>
+                {showAllEnroll ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
+            </div>
+
           </div>
 
         </div>
@@ -541,8 +913,8 @@ export default function NeboshIgc2() {
         <div className="w-[90%] max-w-[1400px] mx-auto space-y-10">
 
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#211859] text-center mb-6">
-              We&rsquo;re also offering the NEBOSH Certificate Course in these Locations:
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] text-center mb-6">
+              Find NEBOSH Courses in Your Preferred Location
             </h2>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               {courseLocations.map((loc) => (
@@ -556,8 +928,8 @@ export default function NeboshIgc2() {
 
           <div>
             <div className="text-center mb-5">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#211859]">Regional Contact Numbers</h2>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500">Get in touch with our offices across different locations</p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#211859]">Get NEBOSH Course Information for Your Preferred Location</h2>
+              <p className="mt-1 text-xs sm:text-sm text-slate-500">Connect with our team in the UAE to receive location-specific information about course availability,training schedules, fees, learning options, and registration.</p>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
@@ -618,26 +990,24 @@ export default function NeboshIgc2() {
      {/* =====================================================================
           REMAINING: LEARNER'S JOURNEY + REGISTER COURSE & EXAM (30% IMG + 70% FORM)
          ===================================================================== */}
-      <section className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
+      <section className="w-full bg-white border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto space-y-12">
 
-          {/* Balanced Learner's Journey Size & Tight Middle Spacing */}
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] text-center mb-8">
-              NEBOSH IGC Course Registration and Process Overview
-            </h2>
-
+            <h2 className="text-2xl sm:text-3xl py-4 sm:py-7 font-bold text-[#211859] leading-snug text-center">
+                  NEBOSH IGC Registration &amp; Certification Journey
+                </h2> 
             <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-              <div className="lg:col-span-6 space-y-3">
-                <span className="inline-block px-3 py-1 rounded-full bg-[#f3effa] text-[#a62675] text-[11px] font-bold uppercase tracking-wider">
-                  Step-by-Step Support
-                </span>
-                <h4 className=" font-bold text-[#211859] leading-snug">
-                  NEBOSH IGC Training &ndash; Learner&rsquo;s Journey at Cognisphere
-                </h4>
+              <div className="lg:col-span-6 space-y-3">               
+                <h3 className="text-xl sm:text-2xl font-bold text-[#211859] leading-snug">
+                  Your NEBOSH Learning Journey, Simplified &ndash; Step by Step
+                </h3>
+                <p className="text-sm text-black leading-relaxed"> From Course Enquiry to Certification &ndash; We&apos;re With You at Every Step!</p>
                 <p className="text-sm text-black leading-relaxed">
-                  At Cognisphere Management and Consultancy, learners are supported at every stage of
-                  their NEBOSH IGC journey&mdash;from initial inquiry to certification and beyond.
+                  Starting your NEBOSH International General Certificate (IGC) journey is easier with the right guidance. At <strong>Cognisphere Management and Consultancy</strong>, we provide dedicated learner support throughout every stage of your training journey, from your initial course enquiry and registration to expert-led training, mock tests for examination preparation, and certification guidance.
+                </p>
+                <p className="text-sm text-black leading-relaxed">
+                  Our structured approach ensures you understand each step, stay on track with your learning, and receive the academic assistance you need to work towards your NEBOSH IGC qualification.
                 </p>
               </div>
 
@@ -742,7 +1112,7 @@ export default function NeboshIgc2() {
                       <BookOpen className="w-4 h-4 text-[#a62675] absolute left-3.5 top-1/2 -translate-y-1/2" />
                       <select required value={form.preferred_course} onChange={(e) => setForm({ ...form, preferred_course: e.target.value, batch: '' })} className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#faf9fd] border border-[#dcd3ef] text-sm cursor-pointer focus:outline-none focus:border-[#a62675]">
                         <option value="">Select Your Preferred Course</option>
-                        {courseOptions.map((c) => (
+                        {ALL_COURSE_OPTIONS.map((c) => (
                           <option key={c} value={c}>{c}</option>
                         ))}
                       </select>

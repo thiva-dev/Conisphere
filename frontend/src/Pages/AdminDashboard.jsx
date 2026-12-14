@@ -14,6 +14,7 @@ import './AdminDashboard.css';
 import AdminJobsManager from './AdminJobManager';
 import CognisphereLoader from './CognisphereLoader';
 import AdminOfferManager from './AdminOfferManager';
+import AdminBatchManager from './AdminBatchManager';
 
 const statusOptions = [
   { value: 'new', label: 'New', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
@@ -226,6 +227,19 @@ export default function AdminDashboard() {
           >
             Manage Offer
           </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('batches')}
+            className={`px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+               activeTab === 'batches'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'text-[#211859] hover:bg-[#f3effa]'
+              }`}
+       >
+         Manage Batches
+       </button>
+
         </div>
 
         {/* ================= 2. ACTIVE TAB CONTENT ================= */}
@@ -233,6 +247,8 @@ export default function AdminDashboard() {
           <AdminJobsManager />
         ) : activeTab === 'offer' ? (
           <AdminOfferManager />
+        ) : activeTab === 'batches' ? (
+          <AdminBatchManager/>
         ) : (
           <>
             {/* 4 KPI SUMMARY CARDS */}

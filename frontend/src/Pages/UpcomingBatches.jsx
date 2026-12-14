@@ -169,6 +169,7 @@ export default function UpcomingBatches() {
               <option value="">All Batch Types</option>
               <option value="Weekdays">Weekdays (Mon–Fri)</option>
               <option value="Weekend">Weekend (Sunday)</option>
+              <option value="E-Learning">E-Learning</option>
             </select>
 
             <button
@@ -222,6 +223,7 @@ export default function UpcomingBatches() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleBatches.map((batch) => {
               const isWeekend = batch.batch_type === 'Weekend';
+              const isELearning = batch.batch_type === 'E-Learning';
               const isLowSeats = !batch.is_flexible && batch.seats_left > 0 && batch.seats_left < 5;
               const isFull = !batch.is_flexible && batch.seats_left === 0;
 
@@ -244,11 +246,13 @@ export default function UpcomingBatches() {
                         className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${
                           isWeekend
                             ? 'bg-[#f3effa] text-[#a62675] border border-[#e1cce8]'
+                            : isELearning
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                             : 'bg-[#211859] text-white'
-                        }`}
+                          }`}
                       >
-                        {batch.batch_type}
-                      </span>
+                     {batch.batch_type}
+                   </span>
 
                       <span className="inline-flex items-center gap-2 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />

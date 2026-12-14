@@ -1,30 +1,38 @@
 from django.db import models
-from django.utils import timezone  
+from django.utils import timezone
+
 
 class Batch(models.Model):
     BATCH_TYPE_CHOICES = [
         ('Weekdays', 'Weekdays'),
         ('Weekend', 'Weekend'),
+        ('E-Learning', 'E-Learning'),
     ]
 
     course_name = models.CharField(max_length=150)          # e.g., NEBOSH IGC, NEBOSH HSW
     mode = models.CharField(max_length=50, default='Online')
     batch_type = models.CharField(max_length=20, choices=BATCH_TYPE_CHOICES, default='Weekdays')
-    schedule_days = models.CharField(max_length=100)        # e.g., Weekdays (Mon–Fri)
-    date_range = models.CharField(max_length=120)           # e.g., 09th Nov – 11th Dec 2026
+    schedule_days = models.CharField(max_length=100)        # e.g., Weekdays (Mon–Fri) / Weekend (Sunday) / E-Learning
+    date_range = models.CharField(max_length=120)           # e.g., 21st Dec 2026 – 22nd Jan 2027 / Every Month
     timing = models.CharField(max_length=100, default='Live Online (IST / GST)')
 
+    # Auto-Rolling & Manual Schedule Dates
+    start_date = models.DateField(null=True, blank=True)
+    end_date = models.DateField(null=True, blank=True)
+    auto_roll = models.BooleanField(default=False)          # True = Auto-closes when start_date passes & spawns next Monday batch!
+
     total_seats = models.PositiveIntegerField(default=20)
-    pre_booked_seats = models.PositiveIntegerField(default=0)  # Initial seats already filled
-    is_flexible = models.BooleanField(default=False)           # True for "Easy to Book" batches
+    pre_booked_seats = models.PositiveIntegerField(default=0)
+    is_flexible = models.BooleanField(default=False)        # True for "Easy to Book" (NEBOSH HSW E-Learning)
     is_active = models.BooleanField(default=True)
     display_order = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ['display_order', 'id']
+        ordering = ['display_order', 'start_date', 'id']
         verbose_name = 'Upcoming Batch'
         verbose_name_plural = 'Upcoming Batches'
+
     @property
     def enquired_count(self):
         return self.enquiries.count()
@@ -51,16 +59,12 @@ class Enquiry(models.Model):
         ('closed', 'Closed'),
     ]
 
-    # Core Student / Lead Details
-    full_name = models.CharField(max_length=150)
-    email = models.EmailField(db_index=True)
+    full_name = models.CharField(max_length=150, blank=True, default='Mobile Visitor')
+    email = models.EmailField(db_index=True, blank=True, default='')
     whatsapp_number = models.CharField(max_length=20, db_index=True)
     preferred_course = models.CharField(max_length=150, blank=True, default='')
     city = models.CharField(max_length=100, blank=True, default='')
-    full_name = models.CharField(max_length=150, blank=True, default='Mobile Visitor')
-    email = models.EmailField(db_index=True, blank=True, default='')
 
-    # Link to Upcoming Batch (Seat decrease & Enquired count sync-ku!)
     batch = models.ForeignKey(
         Batch,
         null=True,
@@ -69,11 +73,9 @@ class Enquiry(models.Model):
         related_name='enquiries',
     )
 
-    # Future-Proof Fields
     source = models.CharField(max_length=60, default='home_page')
     notes = models.TextField(blank=True, default='')
 
-    # Office Team Follow-up Tracking
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='new')
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -86,26 +88,24 @@ class Enquiry(models.Model):
     def __str__(self):
         return f"{self.full_name} ({self.preferred_course or self.source})"
 
-# JOB LISTING PART
+
 class JobListing(models.Model):
-    title = models.CharField(max_length=150)                      # e.g. Safety Officer, Junior Safety Officer
-    company_name = models.CharField(max_length=150)               # e.g. DigitalX, JUMBO, PME
-    company_logo = models.CharField(max_length=300, blank=True, default='')  # Optional logo path/URL
-    category = models.CharField(max_length=100, default='Safety Officer')    # Filter category
+    title = models.CharField(max_length=150)
+    company_name = models.CharField(max_length=150)
+    company_logo = models.TextField(blank=True, default='')
+    category = models.CharField(max_length=100, default='Safety Officer')
     salary = models.CharField(max_length=120, default='Based on Experience')
     experience = models.CharField(max_length=80, default='0 – 2 Years')
     nationality = models.CharField(max_length=180, default='Any Nationality')
     job_type = models.CharField(max_length=60, default='Full-time')
     vacancy = models.CharField(max_length=60, default='1 Vacancy')
-    location = models.CharField(max_length=200)                   # e.g. Dubai – United Arab Emirates (UAE)
-    posted_label = models.CharField(max_length=60, blank=True, default='')  # e.g. Posted on 26 Oct
-    apply_url = models.URLField(max_length=500, blank=True, default='')     # Third-party Apply Website URL
-    nebosh_required = models.BooleanField(default=True)           # Shows "*NEBOSH IGC certificate is a must*"
+    location = models.CharField(max_length=200)
+    posted_label = models.CharField(max_length=60, blank=True, default='')
+    apply_url = models.URLField(max_length=500, blank=True, default='')
+    nebosh_required = models.BooleanField(default=True)
     is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    company_logo = models.TextField(blank=True, default='')
     created_at = models.DateTimeField(default=timezone.now)
-    
+
     class Meta:
         ordering = ['-created_at', '-id']
         verbose_name = 'HSE Job Listing'
@@ -114,7 +114,7 @@ class JobListing(models.Model):
     def __str__(self):
         return f"{self.title} - {self.company_name} ({self.location})"
 
-# Serapi
+
 class GoogleReviewSummary(models.Model):
     average_rating = models.FloatField(default=4.9)
     total_reviews = models.PositiveIntegerField(default=500)
@@ -147,9 +147,10 @@ class GoogleReview(models.Model):
     def __str__(self):
         return f"{self.reviewer_name} ({self.rating}★)"
 
+
 class OfferBanner(models.Model):
     title = models.CharField(max_length=150, blank=True, default='Limited-Time Offer')
-    banner_image = models.TextField(blank=True, default='')  # Uploaded compressed image or URL
+    banner_image = models.TextField(blank=True, default='')
     start_at = models.DateTimeField()
     end_at = models.DateTimeField()
     is_active = models.BooleanField(default=True)
