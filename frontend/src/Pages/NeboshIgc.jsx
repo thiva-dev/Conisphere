@@ -214,7 +214,7 @@ export default function NeboshIgc() {
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <p className="text-xl font-extrabold text-[#211859] leading-tight">4.6/5</p>
+                <p className="text-xl font-extrabold text-[#211859] leading-tight">4.8/5</p>
                 <div className="flex items-center">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-3 h-3 fill-[#E0B04A] text-[#E0B04A]" />

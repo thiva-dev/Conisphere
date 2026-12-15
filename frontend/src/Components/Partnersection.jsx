@@ -58,7 +58,7 @@ function Partnersection() {
         <div className="relative flex items-center justify-center gap-3 sm:gap-4">
           <span className="hidden h-0.5 w-12 sm:block md:w-20 bg-gradient-to-r from-transparent to-[#E0B04A]" />
           <Diamond />
-          <h2 className="text-center text-xl sm:text-2xl lg:text-[30px] font-semibold tracking-wide text-[#211859]">
+          <h2 className="text-center text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-wide text-[#211859]">
             Accredited Partners
           </h2>
           <Diamond />

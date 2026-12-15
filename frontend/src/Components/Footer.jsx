@@ -29,13 +29,13 @@ const policyLinks = [
 
 const presenceData = {
   UAE: [
-    { name: 'Abu Dhabi', href: '/locations/abu-dhabi' },
-    { name: 'Ajman', href: '/locations/ajman' },
-    { name: 'Dubai', href: '/locations/dubai' },
-    { name: 'Fujairah', href: '/locations/fujairah' },
-    { name: 'Ras Al Khaimah', href: '/locations/ras-al-khaimah' },
-    { name: 'Sharjah', href: '/locations/sharjah' },
-    { name: 'Umm Al Quwain', href: '/locations/umm-al-quwain' },
+    { name: 'Abu Dhabi', href: '/nebosh-course-abu-dhabi' },
+    { name: 'Ajman', href: '/nebosh-course-ajman' },
+    { name: 'Dubai', href: '/nebosh-course-dubai' },
+    { name: 'Fujairah', href: '/nebosh-course-fujairah' },
+    { name: 'Ras Al Khaimah', href: '/nebosh-course-ras-al-khaimah' },
+    { name: 'Sharjah', href: '/nebosh-course-sharjah' },
+    { name: 'Umm Al Quwain', href: '/nebosh-course-umm-al-quwain' },
   ],
   India: [
     { name: 'Delhi', href: '/locations/delhi' },

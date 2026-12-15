@@ -214,6 +214,18 @@
   border-color: transparent;
 }
 
+.igc-enroll-pill {
+  background: #ffffff;
+  border: 1.5px solid #e4dcf3;
+  box-shadow: 0 18px 30px rgba(33, 24, 89, 0.05);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.igc-enroll-pill:hover {
+  transform: translateY(-3px);
+  border-color: #a62675;
+  box-shadow: 0 14px 28px rgba(166, 38, 117, 0.14);
+}
 
 /* ================= PART 6 (NeboshIgc2): TABLES, CARDS & PROCESS ================= */
 .igc-exec-card {
@@ -328,4 +340,88 @@
 @keyframes igcTabFade {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+/* =========================================================
+   NEBOSH FAQ Section (Matches Target Mockup + Cognisphere Theme)
+   ========================================================= */
+
+.faq-stage-bg {
+  position: relative;
+  background:
+    radial-gradient(circle at 8% 15%, rgba(166, 38, 117, 0.08) 0%, transparent 38%),
+    radial-gradient(circle at 92% 20%, rgba(33, 24, 89, 0.09) 0%, transparent 40%),
+    linear-gradient(180deg, #f7f5fc 0%, #ffffff 100%);
+  overflow: hidden;
+}
+
+/* Subtle Dotted Matrix Corners (Like Mockup Top-Left & Top-Right!) */
+.faq-dots-pattern {
+  background-image: radial-gradient(#b9addb 1.6px, transparent 1.6px);
+  background-size: 13px 13px;
+  opacity: 0.55;
+}
+
+/* Tilted Photo Frame + Hover Straighten */
+.faq-photo-tilt {
+  transform: rotate(-2.5deg);
+  border: 3px solid #ffffff;
+  box-shadow: 0 22px 48px rgba(33, 24, 89, 0.2);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-photo-wrap:hover .faq-photo-tilt {
+  transform: rotate(-0.8deg) scale(1.015);
+}
+
+.faq-back-tilt {
+  background: linear-gradient(135deg, #211859 0%, #5a1f73 55%, #a62675 100%);
+  transform: rotate(3.2deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-photo-wrap:hover .faq-back-tilt {
+  transform: rotate(1.5deg);
+}
+
+/* Floating White Pill Cards (Top & Bottom on Left Visual) */
+.faq-float-pill {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  border: 1px solid #ebe5f7;
+  box-shadow: 0 14px 32px rgba(33, 24, 89, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-float-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(166, 38, 117, 0.18);
+}
+
+/* Right Accordion Pill Cards (Compact & Crisp!) */
+.faq-item-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e6dff5;
+  box-shadow: 0 6px 18px rgba(33, 24, 89, 0.05);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.faq-item-card:hover {
+  border-color: rgba(166, 38, 117, 0.4);
+  box-shadow: 0 10px 24px rgba(33, 24, 89, 0.09);
+}
+
+.faq-item-card.is-open {
+  border-color: #d6c8f0;
+  box-shadow: 0 14px 32px rgba(33, 24, 89, 0.1);
+}
+
+/* Active Left Vertical Indigo-to-Magenta Accent Bar */
+.faq-active-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4.5px;
+  background: linear-gradient(180deg, #211859 0%, #a62675 100%);
 }

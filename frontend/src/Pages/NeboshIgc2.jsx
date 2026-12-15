@@ -144,7 +144,7 @@ const courseLocations = [
   { name: 'NEBOSH Course in Fujairah', slug: 'Fujairah' },
   { name: 'NEBOSH Course in Ras AI Khaimah', slug: 'Ras AI Khaimah' },
   { name: 'NEBOSH Course in Sharjah', slug: 'Sharjah' },
-  { name: 'NEBOSH Course in Umm AI Quwain', slug: 'Umm AI Quwain' },
+  { name: 'NEBOSH Course in Umm Al Quwain', slug: 'Umm Al Quwain' },
 ];
 
 const regionTabs = ['All', 'UAE'];
@@ -155,7 +155,7 @@ const regionalContacts = [
   { city: 'Fujairah', region: 'UAE', phone: '+971 52 376 4712' },
   { city: 'Ras AI Khaimah', region: 'UAE', phone: '+971 52 376 4712' },
   { city: 'Sharjah', region: 'UAE', phone: '+971 52 376 4712' },
-  { city: 'Umm AI Quwain', region: 'UAE', phone: '+971 52 376 4712' },
+  { city: 'Umm Al Quwain', region: 'UAE', phone: '+971 52 376 4712' },
 ];
 
 function extractApiError(error) {

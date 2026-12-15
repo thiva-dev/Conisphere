@@ -103,7 +103,7 @@ const regionalContacts = [
   { city: 'Fujairah', region: 'UAE', phone:  '+971 52 376 4712' },
   { city: 'Ras AI Khaimah', region: 'UAE', phone:  '+971 52 376 4712' },
   { city: 'Sharjah', region: 'UAE', phone:  '+971 52 376 4712' },
-  { city: 'Umm AI Quwain', region: 'UAE', phone:  '+971 52 376 4712' },
+  { city: 'Umm Al Quwain', region: 'UAE', phone:  '+971 52 376 4712' },
 ];
 
 export default function TrainingAndContacts() {

@@ -83,13 +83,13 @@ function Learnersection() {
                 </h3>
 
                 {/* Redirect Course Button (Cleanly visible on Mobile & Desktop) */}
-                <Link
+                {/* <Link
                   to={item.to}
                   className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden mt-2.5 gap-1.5 px-5 py-2 rounded-lg text-xs font-semibold text-white max-w-[235px] lg:max-w-[275px]"
-                >
+                > */}
                   <Award className="w-3.5 h-3.5 text-amber-300 shrink-0" />
                   <span>{item.course}</span>
-                </Link>
+                {/* </Link> */}
 
               </div>
             </SwiperSlide>

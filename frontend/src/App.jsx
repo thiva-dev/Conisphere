@@ -23,6 +23,13 @@ const NeboshIgc2 = lazy(() => import('./Pages/NeboshIgc2'));
 const Jobs = lazy(() => import('./Pages/Jobs'));
 const ComingSoonScroll = lazy(() => import('./Pages/ComingSoonScroll'));
 import GlobalOfferPopup from './Components/GlobalOfferPopup';
+import Dubai from './Nebosh-IGC-Countries/Dubai';
+import Abudhabi from './Nebosh-IGC-Countries/Abudhabi';
+import Sharjah from './Nebosh-IGC-Countries/Sharjah';
+import Ajman from './Nebosh-IGC-Countries/Ajman';
+import Fujairah from './Nebosh-IGC-Countries/Fujairah';
+import Rak from './Nebosh-IGC-Countries/Rak';
+import UmmAlQuwain from './Nebosh-IGC-Countries/UmmAlQuwain';
 
 
 
@@ -88,11 +95,17 @@ useEffect(() => {
             <>
             <NeboshIgc />
             <NeboshIgc2 />
-           
             </>
             }
            />
-            <Route path="/courses/:slug" element={<LegacyCourseRedirect />} />
+          <Route path="/nebosh-course-dubai" element={<Dubai/>}/>
+          <Route path="/nebosh-course-abu-dhabi" element={<Abudhabi/>}/>
+          <Route path="/nebosh-course-sharjah" element={<Sharjah/>}/>
+          <Route path="/nebosh-course-ajman" element={<Ajman/>}/>
+          <Route path="/nebosh-course-fujairah" element={<Fujairah/>}/>
+          <Route path="/nebosh-course-umm-al-quwain" element={<UmmAlQuwain/>}/>
+          <Route path="/nebosh-course-rak" element={<Rak/>}/>
+          <Route path="/courses/:slug" element={<LegacyCourseRedirect />} />
         </Routes>
         </Suspense>
       </main>
