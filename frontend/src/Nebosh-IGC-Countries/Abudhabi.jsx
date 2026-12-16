@@ -19,7 +19,7 @@ import GoogleRecaptcha from '../Components/GoogleRecaptcha';
 import PhoneInput from '../Components/PhoneInput';
 import ReviewsAndFeedback from '../Components/ReviewsAndFeedback';
 import { ALL_COURSE_OPTIONS } from '../Components/GlobalOfferPopup';
-import "../pages/NeboshIgc.css";
+import "../Pages/NeboshIgc.css";
 import Breadcrumbs from '../Components/Breadcrumbs';
 
 // Image Slots

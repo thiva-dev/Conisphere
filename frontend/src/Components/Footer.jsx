@@ -10,7 +10,7 @@ import './Footer.css';
 const isoBadgeImg = '/Pictures/certified_training.avif';
 
 const quickLinks = [
-  { label: 'NEBOSH IGC', to: '/nebosh-igc' },
+  { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate' },
   { label: 'NEBOSH HSW', to: '/nebosh-hsw' },
   { label: 'IOSH', to: '/iosh' },
   { label: 'Highfield International', to: '/highfield' },

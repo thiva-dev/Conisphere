@@ -22,7 +22,7 @@ const coursesMegaData = [
           {
             label: 'NEBOSH IGC',
             fullForm: 'International General Certificate in Occupational Health and Safety',
-            path: '/nebosh-igc',
+            path: '/nebosh-igc-certificate',
           },
           {
             label: 'NEBOSH HSW',

@@ -91,7 +91,7 @@ useEffect(() => {
           <Route path="/jobs" element={<Jobs />} />
           <Route path="*" element={<ComingSoonScroll />} />
           <Route path="/upcoming-batches" element={<UpcomingBatches />} />
-          <Route path="/nebosh-igc" element={
+          <Route path="/nebosh-igc-certificate" element={
             <>
             <NeboshIgc />
             <NeboshIgc2 />
