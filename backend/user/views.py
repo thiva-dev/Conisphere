@@ -96,6 +96,36 @@ def _ensure_default_batches():
             display_order=6,
         )
     )
+
+    # 7th & 8th: IOSH Managing Safely (Online & E-Learning)
+    default_batches.extend([
+        Batch(
+            course_name='IOSH Managing Safely',
+            mode='Online',
+            batch_type='Online',
+            schedule_days='Flexible Learning, Expert Guidance',
+            date_range='Every Month',
+            timing='Live Online',
+            total_seats=20,
+            pre_booked_seats=0,
+            is_flexible=True,
+            auto_roll=False,
+            display_order=7,
+        ),
+        Batch(
+            course_name='IOSH Managing Safely',
+            mode='Online',
+            batch_type='E-Learning',
+            schedule_days='24/7 Access • Certificate Provided',
+            date_range='24/7 Access',
+            timing='Self-Paced E-Learning',
+            total_seats=20,
+            pre_booked_seats=0,
+            is_flexible=True,
+            auto_roll=False,
+            display_order=8,
+        ),
+    ])
     Batch.objects.bulk_create(default_batches)
 
 

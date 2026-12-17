@@ -6,6 +6,7 @@ class Batch(models.Model):
     BATCH_TYPE_CHOICES = [
         ('Weekdays', 'Weekdays'),
         ('Weekend', 'Weekend'),
+        ('Online', 'Online'),
         ('E-Learning', 'E-Learning'),
     ]
 

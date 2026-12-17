@@ -199,12 +199,12 @@ const whoCanEnroll = [
 ];
 
 const courseLocations = [
-  { name: 'NEBOSH Course in Abu Dhabi', slug: 'abu-dhabi' },
-  { name: 'NEBOSH Course in Ajman', slug: 'Ajman' },
-  { name: 'NEBOSH Course in Fujairah', slug: 'Fujairah' },
-  { name: 'NEBOSH Course in Ras AI Khaimah', slug: 'Ras AI Khaimah' },
-  { name: 'NEBOSH Course in Sharjah', slug: 'Sharjah' },
-  { name: 'NEBOSH Course in Dubai', slug: 'Umm Al Quwain' },
+  { name: 'NEBOSH Course in Dubai', slug: 'Dubai', path:'/nebosh-course-dubai' },
+  { name: 'NEBOSH Course in Abu Dhabi', slug: 'abu-dhabi', path:'/nebosh-course-abu-dhabi' },
+  { name: 'NEBOSH Course in Fujairah', slug: 'Fujairah', path:'/nebosh-course-fujairah' },
+  { name: 'NEBOSH Course in Ras AI Khaimah', slug: 'Ras AI Khaimah', path:'/nebosh-course-rak' },
+  { name: 'NEBOSH Course in Sharjah', slug: 'Sharjah', path:'/nebosh-course-sharjah' },
+  { name: 'NEBOSH Course in Ajman', slug: 'Ajman', path:'/nebosh-course-ajman' },
 ];
 
 const regionTabs = ['All', 'UAE'];
@@ -421,9 +421,9 @@ const [yearFilter, setYearFilter] = useState('All');
               <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.15] tracking-tight text-white">
                 NEBOSH Course in Umm Al Quwain
               </h1>
-              <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold leading-[1.15] tracking-tight text-white">
+              <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.15] tracking-tight text-white">
                 Exam-Ready Training
-              </h2>
+              </h1>
               <p className="text-sm sm:text-base text-purple-100/90 leading-relaxed max-w-xl">
                 Rated among the best NEBOSH courses in Umm Al Quwain, Cognisphere delivers results-driven training for safety professionals across the Umm Al Quwain and UAE. Explore the full syllabus, batch options, fees, exam format, and certificate process—all explained clearly so you can choose with confidence.
               </p>
@@ -1700,9 +1700,9 @@ const [yearFilter, setYearFilter] = useState('All');
                       >
                         {item.num}
                       </span>
-                      <span className="text-xs sm:text-[14.5px] font-bold text-[#211859] leading-snug">
+                      <h3 className="text-xl sm:text-2xl font-bold text-[#211859] leading-snug">
                         {item.question}
-                      </span>
+                      </h3>
                     </div>
 
                     <span

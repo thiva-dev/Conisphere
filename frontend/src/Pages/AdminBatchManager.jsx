@@ -368,6 +368,7 @@ export default function AdminBatchManager() {
                       >
                         <option value="Weekdays">Weekdays</option>
                         <option value="Weekend">Weekend</option>
+                        <option value="Online">Online</option>
                         <option value="E-Learning">E-Learning</option>
                       </select>
                     </div>

@@ -9,6 +9,16 @@ import './Navbar.css';
 const companyLogoImg = '/Pictures/Logo-0.png';
 const neboshBadgeImg = '/Pictures/Nebosh-logo-Horizontal.webp';
 
+
+const courseUaeCities = [
+  { label: 'Dubai', slug: 'dubai' },
+  { label: 'Abu Dhabi', slug: 'abu-dhabi' },
+  { label: 'Sharjah', slug: 'sharjah' },
+  { label: 'Ajman', slug: 'ajman' },
+  { label: 'Fujairah', slug: 'fujairah' },
+  { label: 'Ras Al Khaimah', slug: 'rak' },
+  { label: 'Umm Al Quwain', slug: 'umm-al-quwain' },
+];
 // 2. ONLY 4 COURSES (NEBOSH, OSHA, IOSH, Highfield International — Compact & With Full Forms!)
 const coursesMegaData = [
   {
@@ -23,6 +33,8 @@ const coursesMegaData = [
             label: 'NEBOSH IGC',
             fullForm: 'International General Certificate in Occupational Health and Safety',
             path: '/nebosh-igc-certificate',
+            showUaeLocations: true,
+            cityPathPrefix: '/nebosh-course-',
           },
           {
             label: 'NEBOSH HSW',
@@ -82,6 +94,8 @@ const coursesMegaData = [
             label: 'IOSH Managing Safely',
             fullForm: 'Institution of Occupational Safety and Health – Practical Workplace Risk Management',
             path: '/iosh-managing-safely',
+            showUaeLocations: true,
+            cityPathPrefix: '/iosh-course-',
           },
         ],
       },
@@ -133,7 +147,7 @@ const locationHubs = [
       { label: 'Abu Dhabi', path: '/nebosh-course-abu-dhabi' },
       { label: 'Ajman', path: '/nebosh-course-ajman' },
       { label: 'Fujairah', path: '/nebosh-course-fujairah' },
-      { label: 'Ras Al Khaimah', path: '/nebosh-course-ras-al-khaimah' },
+      { label: 'Ras Al Khaimah', path: '/nebosh-course-rak' },
       { label: 'Sharjah', path: '/nebosh-course-sharjah' },
       { label: 'Umm Al Quwain', path: '/nebosh-course-umm-al-quwain' },
     ],
@@ -230,6 +244,8 @@ function Navbar() {
   const [mobileCourseL1, setMobileCourseL1] = useState(null);
   const [mobileCourseL2, setMobileCourseL2] = useState(null);
 
+  const [hoveredCourseItem, setHoveredCourseItem] = useState(null);
+
   const closeTimerRef = useRef(null);
 
   useEffect(() => {
@@ -242,11 +258,13 @@ function Navbar() {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     setLastMenu(name);
     setOpenMenu(name);
+    setHoveredCourseItem(null);
   };
 
   const handleHeaderMouseLeave = () => {
     closeTimerRef.current = setTimeout(() => {
       setOpenMenu(null);
+      setHoveredCourseItem(null);
     }, 130);
   };
 
@@ -261,9 +279,14 @@ function Navbar() {
     setMobileCourseL1(null);
     setMobileCourseL2(null);
   };
-
+  
   const activeCourseObj =
     coursesMegaData.find((c) => c.key === activeCourseKey) || coursesMegaData[0];
+    
+  const activeHoveredCourse = activeCourseObj.columns
+    .flatMap((c) => c.items)
+    .find((item) => item.label === hoveredCourseItem && item.showUaeLocations);
+
   const displayMenu = openMenu || lastMenu;
 
   const activeLocationObj =
@@ -417,8 +440,8 @@ function Navbar() {
                     <button
                       key={cat.key}
                       type="button"
-                      onMouseEnter={() => setActiveCourseKey(cat.key)}
-                      onClick={() => setActiveCourseKey(cat.key)}
+                     onMouseEnter={() => { setActiveCourseKey(cat.key); setHoveredCourseItem(null); }}
+                      onClick={() => { setActiveCourseKey(cat.key); setHoveredCourseItem(null); }}
                       className={`mega-cat-btn w-full flex items-center justify-between px-3 py-2 rounded-r-xl text-left text-[13.5px] font-semibold cursor-pointer ${
                         activeCourseKey === cat.key ? 'is-active' : ''
                       }`}
@@ -429,61 +452,128 @@ function Navbar() {
                   ))}
                 </div>
 
+               
                 {/* Right Compact Details Panel */}
-                <div className="col-span-9 mega-col-divider pl-6">
-                  <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-white/10">
-                    <div>
-                      <h3 className="text-base font-bold text-white flex items-center gap-2">
-                        <BookOpen className="w-4 h-4 text-[#E0B04A]" />
-                        <span>{activeCourseObj.title}</span>
-                      </h3>
-                      <p className="text-[11.5px] text-purple-200/80">{activeCourseObj.subtitle}</p>
-                    </div>
-
-                    <Link
-                      to="/upcoming-batches"
-                      onClick={closeAll}
-                      className="text-[11px] font-bold px-3.5 py-1.5 rounded-full bg-[#a62675] hover:bg-[#be2d86] text-white transition-colors shrink-0"
-                    >
-                      Live Online Batches &rarr;
-                    </Link>
-                  </div>
-
-                  <div
-                    className={`grid gap-4 ${
-                      activeCourseObj.columns.length === 3 ? 'grid-cols-3' : 'grid-cols-2'
-                    }`}
-                  >
-                    {activeCourseObj.columns.map((col, cIdx) => (
-                      <div key={col.heading} className={cIdx > 0 ? 'mega-col-divider pl-4' : ''}>
-                        <p className="text-[10.5px] font-bold uppercase tracking-widest text-[#E0B04A] mb-2">
-                          {col.heading}
+                <div className="col-span-9 w-full mega-col-divider pl-6">
+                  {activeCourseObj.columns.length === 1 ? (
+                    <div className="grid grid-cols-12 gap-6 w-full items-start">
+                      {/* Course List (Wide col-span-5 so text NEVER squishes vertically!) */}
+                      <div className="col-span-5 min-w-0">
+                        <p className="text-[10.5px] font-bold uppercase tracking-widest text-[#E0B04A] mb-2.5">
+                          {activeCourseObj.columns[0].heading}
                         </p>
-                        <div className="space-y-1.5">
-                          {col.items.map((item) => (
-                            <Link
-                              key={item.path}
-                              to={item.path}
-                              onClick={closeAll}
-                              className="mega-course-link block rounded-lg px-3 py-2 group"
-                            >
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="text-[13px] font-bold text-white group-hover:text-amber-300 transition-colors leading-tight">
-                                  {item.label}
-                                </span>
-                                <ArrowRight className="w-3 h-3 text-purple-300 opacity-60 group-hover:opacity-100 shrink-0" />
-                              </div>
-                              {item.fullForm && (
-                                <p className="text-[11px] text-purple-200/75 mt-0.5 leading-snug">
-                                  {item.fullForm}
-                                </p>
-                              )}
-                            </Link>
-                          ))}
+                        <div className="space-y-2">
+                          {activeCourseObj.columns[0].items.map((item) => {
+                            const isSubActive = activeHoveredCourse?.label === item.label;
+                            return (
+                              <Link
+                                key={item.path}
+                                to={item.path}
+                                onClick={closeAll}
+                                onMouseEnter={() =>
+                                  setHoveredCourseItem(item.showUaeLocations ? item.label : null)
+                                }
+                                className={`mega-course-link block w-full rounded-xl px-3.5 py-2.5 group ${
+                                  isSubActive ? 'bg-white/10 ring-1 ring-[#E0B04A]/70' : ''
+                                }`}
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span
+                                    className={`text-[13.5px] font-bold transition-colors leading-snug ${
+                                      isSubActive ? 'text-amber-300' : 'text-white group-hover:text-amber-300'
+                                    }`}
+                                  >
+                                    {item.label}
+                                  </span>
+                                  {item.showUaeLocations ? (
+                                    <ChevronRight
+                                      className={`w-4 h-4 shrink-0 transition-colors ${
+                                        isSubActive ? 'text-[#E0B04A]' : 'text-purple-300 opacity-75'
+                                      }`}
+                                    />
+                                  ) : (
+                                    <ArrowRight className="w-3.5 h-3.5 text-purple-300 opacity-60 group-hover:opacity-100 shrink-0" />
+                                  )}
+                                </div>
+                                {item.fullForm && (
+                                  <p className="text-[11px] text-purple-200/80 mt-1 leading-relaxed">
+                                    {item.fullForm}
+                                  </p>
+                                )}
+                              </Link>
+                            );
+                          })}
                         </div>
                       </div>
-                    ))}
-                  </div>
+
+                      {/* Right Side: Exact "Locations" Mega Menu Style (Shows on Hovering NEBOSH IGC or IOSH Managing Safely!) */}
+                      <div className="col-span-7 mega-col-divider pl-6 min-w-0">
+                        {activeHoveredCourse ? (
+                          <div className="mega-animate-body">
+                            <p className="text-[10.5px] font-bold uppercase tracking-widest text-[#E0B04A] mb-3">
+                              {activeHoveredCourse.label} &bull; UAE Training Locations (7 Cities)
+                            </p>
+                            <div className="grid grid-cols-2 gap-2.5">
+                              {courseUaeCities.map((city) => (
+                                <Link
+                                  key={`${activeHoveredCourse.label}-${city.slug}`}
+                                  to={`${activeHoveredCourse.cityPathPrefix}${city.slug}`}
+                                  onClick={closeAll}
+                                  className="mega-course-link rounded-lg px-3 py-2 flex items-center justify-between text-[13px] font-semibold text-purple-100 hover:text-amber-300 group"
+                                >
+                                  <span className="inline-flex items-center gap-2 min-w-0">
+                                    <MapPin className="w-3.5 h-3.5 text-[#a62675] shrink-0" />
+                                    <span className="truncate">{city.label}</span>
+                                  </span>
+                                  <ArrowRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="h-full min-h-[140px] flex flex-col justify-center text-purple-200/60 text-xs">
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    /* OSHA (2 cols) & Highfield International (3 cols) stay 100% intact! */
+                    <div
+                      className={`grid gap-4 w-full ${
+                        activeCourseObj.columns.length === 3 ? 'grid-cols-3' : 'grid-cols-2'
+                      }`}
+                    >
+                      {activeCourseObj.columns.map((col, cIdx) => (
+                        <div key={col.heading} className={cIdx > 0 ? 'mega-col-divider pl-4' : ''}>
+                          <p className="text-[10.5px] font-bold uppercase tracking-widest text-[#E0B04A] mb-2">
+                            {col.heading}
+                          </p>
+                          <div className="space-y-1.5">
+                            {col.items.map((item) => (
+                              <Link
+                                key={item.path}
+                                to={item.path}
+                                onClick={closeAll}
+                                className="mega-course-link block rounded-lg px-3 py-2 group"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-[13px] font-bold text-white group-hover:text-amber-300 transition-colors leading-tight">
+                                    {item.label}
+                                  </span>
+                                  <ArrowRight className="w-3 h-3 text-purple-300 opacity-60 group-hover:opacity-100 shrink-0" />
+                                </div>
+                                {item.fullForm && (
+                                  <p className="text-[11px] text-purple-200/75 mt-0.5 leading-snug">
+                                    {item.fullForm}
+                                  </p>
+                                )}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
               </div>

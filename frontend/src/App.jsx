@@ -22,6 +22,7 @@ const NeboshIgc = lazy(() => import('./Pages/NeboshIgc'));
 const NeboshIgc2 = lazy(() => import('./Pages/NeboshIgc2'));
 const Jobs = lazy(() => import('./Pages/Jobs'));
 const ComingSoonScroll = lazy(() => import('./Pages/ComingSoonScroll'));
+const Iosh = lazy(() => import('./IOSH-Countries/Iosh'));
 import GlobalOfferPopup from './Components/GlobalOfferPopup';
 import Dubai from './Nebosh-IGC-Countries/Dubai';
 import Abudhabi from './Nebosh-IGC-Countries/Abudhabi';
@@ -105,6 +106,10 @@ useEffect(() => {
           <Route path="/nebosh-course-fujairah" element={<Fujairah/>}/>
           <Route path="/nebosh-course-umm-al-quwain" element={<UmmAlQuwain/>}/>
           <Route path="/nebosh-course-rak" element={<Rak/>}/>
+
+          <Route path="/iosh-managing-safely" element={<Iosh />} />
+          
+
           <Route path="/courses/:slug" element={<LegacyCourseRedirect />} />
         </Routes>
         </Suspense>

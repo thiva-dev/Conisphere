@@ -169,6 +169,7 @@ export default function UpcomingBatches() {
               <option value="">All Batch Types</option>
               <option value="Weekdays">Weekdays (Mon–Fri)</option>
               <option value="Weekend">Weekend (Sunday)</option>
+              <option value="Online">Online</option>
               <option value="E-Learning">E-Learning</option>
             </select>
 
@@ -224,6 +225,7 @@ export default function UpcomingBatches() {
             {visibleBatches.map((batch) => {
               const isWeekend = batch.batch_type === 'Weekend';
               const isELearning = batch.batch_type === 'E-Learning';
+              const isOnlineType = batch.batch_type === 'Online';
               const isLowSeats = !batch.is_flexible && batch.seats_left > 0 && batch.seats_left < 5;
               const isFull = !batch.is_flexible && batch.seats_left === 0;
 
@@ -243,14 +245,16 @@ export default function UpcomingBatches() {
                     {/* Top Badges */}
                     <div className="flex items-center justify-between gap-2 mb-3.5">
                       <span
-                        className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${
-                          isWeekend
-                            ? 'bg-[#f3effa] text-[#a62675] border border-[#e1cce8]'
-                            : isELearning
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : 'bg-[#211859] text-white'
-                          }`}
-                      >
+                     className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+                       isWeekend
+                         ? 'bg-[#f3effa] text-[#a62675] border border-[#e1cce8]'
+                         : isELearning
+                         ? 'bg-purple-50 text-[#a62675] border border-purple-200'
+                         : isOnlineType
+                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                         : 'bg-[#211859] text-white'
+                     }`}
+                   >
                      {batch.batch_type}
                    </span>
 

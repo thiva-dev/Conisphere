@@ -10,15 +10,25 @@ import './Footer.css';
 const isoBadgeImg = '/Pictures/certified_training.avif';
 
 const quickLinks = [
-  { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate' },
+  { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate', showUaeLocations: true, cityPathPrefix: '/nebosh-course-' },
   { label: 'NEBOSH HSW', to: '/nebosh-hsw' },
-  { label: 'IOSH', to: '/iosh' },
+  { label: 'IOSH', to: '/iosh-managing-safely', showUaeLocations: true, cityPathPrefix: '/iosh-course-' },
   { label: 'Highfield International', to: '/highfield' },
   { label: 'ISO', to: '/iso-lead-auditor' },
   { label: 'OSHA 30hrs General Industry', to: '/osha-30-general' },
   { label: 'OSHA 10hrs General Industry', to: '/osha-10-general' },
   { label: 'OSHA 30hrs Construction Industry', to: '/osha-30-construction' },
   { label: 'OSHA 10hrs Construction Industry', to: '/osha-10-construction' },
+];
+
+const quickLinkUaeCities = [
+  { name: 'Dubai', slug: 'dubai' },
+  { name: 'Abu Dhabi', slug: 'abu-dhabi' },
+  { name: 'Sharjah', slug: 'sharjah' },
+  { name: 'Ajman', slug: 'ajman' },
+  { name: 'Fujairah', slug: 'fujairah' },
+  { name: 'Ras Al Khaimah', slug: 'rak' },
+  { name: 'Umm Al Quwain', slug: 'umm-al-quwain' },
 ];
 
 const policyLinks = [
@@ -33,7 +43,7 @@ const presenceData = {
     { name: 'Ajman', href: '/nebosh-course-ajman' },
     { name: 'Dubai', href: '/nebosh-course-dubai' },
     { name: 'Fujairah', href: '/nebosh-course-fujairah' },
-    { name: 'Ras Al Khaimah', href: '/nebosh-course-ras-al-khaimah' },
+    { name: 'Ras Al Khaimah', href: '/nebosh-course-rak' },
     { name: 'Sharjah', href: '/nebosh-course-sharjah' },
     { name: 'Umm Al Quwain', href: '/nebosh-course-umm-al-quwain' },
   ],
@@ -102,6 +112,16 @@ const socialLinks = [
 export default function Footer() {
   const [regionTab, setRegionTab] = useState('UAE');
   const [activeBranchIndex, setActiveBranchIndex] = useState(0);
+
+  const [hoveredQuickCourse, setHoveredQuickCourse] = useState(null);
+
+  const hoveredCourseIndex = quickLinks.findIndex(
+    (q) => q.label === hoveredQuickCourse && q.showUaeLocations
+  );
+  const visibleQuickLinks =
+    hoveredCourseIndex !== -1 ? quickLinks.slice(0, hoveredCourseIndex + 1) : quickLinks;
+  const activeQuickCourseObj =
+    hoveredCourseIndex !== -1 ? quickLinks[hoveredCourseIndex] : null;
 
   const activeBranch = branchOffices[activeBranchIndex];
   const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(activeBranch.mapQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
@@ -186,23 +206,55 @@ export default function Footer() {
 
           {/* ================= COLUMN 2: QUICK LINKS, POLICIES & PORTAL BUTTONS ================= */}
           <div className="lg:col-span-3 space-y-6">
-            <div>
+           <div onMouseLeave={() => setHoveredQuickCourse(null)}>
               <h4 className="text-sm font-bold uppercase tracking-wider text-[#a62675] mb-3">
                 Quick Links
               </h4>
               <ul className="space-y-1.5">
-                {quickLinks.map((item) => (
-                  <li key={item.label}>
-                    <Link
-                      to={item.to}
-                      className="footer-link-item inline-flex items-center gap-1.5 text-[13px] font-medium text-[#211859]/85"
+                {visibleQuickLinks.map((item) => {
+                  const isActiveCourse = activeQuickCourseObj?.label === item.label;
+                  return (
+                    <li
+                      key={item.label}
+                      onMouseEnter={() =>
+                        setHoveredQuickCourse(item.showUaeLocations ? item.label : null)
+                      }
                     >
-                      <ChevronRight className="w-3.5 h-3.5 text-[#a62675] shrink-0" />
-                      <span>{item.label}</span>
-                    </Link>
-                  </li>
-                ))}
+                      <Link
+                        to={item.to}
+                        className={`footer-link-item inline-flex items-center gap-1.5 text-[13px] font-medium text-[#211859]/85 ${
+                          isActiveCourse ? '!text-[#fcd34d] font-bold' : ''
+                        }`}
+                      >
+                        <ChevronRight className="w-3.5 h-3.5 text-[#a62675] shrink-0" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
+
+              {/* Hovered Course (NEBOSH IGC or IOSH) -> Courses below disappear & 7 UAE Locations appear! */}
+              {activeQuickCourseObj && (
+                <div className="mt-2.5 pl-3 border-l-2 border-[#E0B04A] space-y-1.5">
+                  <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#E0B04A]">
+                    {activeQuickCourseObj.label} &bull; UAE Locations
+                  </p>
+                  <ul className="space-y-1">
+                    {quickLinkUaeCities.map((city) => (
+                      <li key={`${activeQuickCourseObj.label}-${city.slug}`}>
+                        <Link
+                          to={`${activeQuickCourseObj.cityPathPrefix}${city.slug}`}
+                          className="footer-link-item inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#211859]/85"
+                        >
+                          <MapPin className="w-3 h-3 text-[#a62675] shrink-0" />
+                          <span>{city.name}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             <div>

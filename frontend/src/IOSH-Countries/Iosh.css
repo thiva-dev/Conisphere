@@ -1,0 +1,391 @@
+/* =========================================================
+   IOSH Managing Safely Page (Hero + Floating Stats + Modules)
+   ========================================================= */
+
+/* Hero Background: Deep Indigo-Magenta + Screenshot 2 Dotted Pattern */
+.iosh-hero-bg {
+  background-color: #1b134a;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    radial-gradient(circle at 80% 25%, rgba(166, 38, 117, 0.34) 0%, transparent 48%),
+    radial-gradient(circle at 12% 80%, rgba(79, 70, 229, 0.28) 0%, transparent 45%),
+    linear-gradient(135deg, #160f3d 0%, #211859 55%, #371654 100%);
+  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Screenshot 2 Style Right-Side Color Fade Text (Tuned to Cognisphere Lavender-Magenta-Gold!) */
+.iosh-hero-fade-text {
+  background: linear-gradient(115deg, #ffffff 30%, #f5d0fe 62%, #fcd34d 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Right Banner Image Outer Border Frame */
+.iosh-banner-frame {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 0 0 4px rgba(166, 38, 117, 0.22),
+    0 22px 48px rgba(10, 6, 34, 0.48);
+  backdrop-filter: blur(10px);
+}
+
+/* WhatsApp Icon CTA */
+.iosh-wa-cta {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.34);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.iosh-wa-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px rgba(37, 211, 102, 0.48);
+}
+
+/* Floating 4-Stat Glass Bar */
+.iosh-floating-stats {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 24px 54px -12px rgba(33, 24, 89, 0.2),
+    0 8px 20px -4px rgba(166, 38, 117, 0.09),
+    inset 0 2px 4px #ffffff;
+}
+
+.iosh-stat-tile {
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.iosh-stat-tile:hover {
+  background-color: rgba(243, 239, 250, 0.55);
+  transform: translateY(-2px);
+}
+
+/* Section 1: 4 Feature Cards */
+.iosh-feature-card {
+  background: #ffffff;
+  border: 1.5px solid #e6e0f3;
+  box-shadow: 0 10px 28px rgba(33, 24, 89, 0.05);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
+}
+
+.iosh-feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #a62675;
+  box-shadow: 0 20px 42px rgba(166, 38, 117, 0.13);
+}
+
+/* Section 2: Dark Royal Indigo Audience & Assessment Blueprint Card */
+.iosh-dark-card {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(166, 38, 117, 0.35) 0%, transparent 48%),
+    radial-gradient(circle at 12% 85%, rgba(224, 176, 74, 0.14) 0%, transparent 45%),
+    linear-gradient(135deg, #160f3d 0%, #211859 58%, #2e154f 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 55px rgba(20, 14, 61, 0.28);
+}
+
+.iosh-blueprint-box {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Section 3: Interactive 7-Module Selector Buttons */
+.iosh-mod-btn {
+  background: #ffffff;
+  border: 1.5px solid #e6e0f3;
+  color: #211859;
+  box-shadow: 0 4px 14px rgba(33, 24, 89, 0.04);
+  transition: all 0.24s ease;
+}
+
+.iosh-mod-btn:hover {
+  border-color: #a62675;
+  transform: translateX(4px);
+}
+
+.iosh-mod-btn.is-active {
+  background: linear-gradient(135deg, #211859 0%, #a62675 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(166, 38, 117, 0.3);
+  transform: translateX(4px);
+}
+
+.iosh-mod-detail-card {
+  background: #ffffff;
+  border: 1.5px solid #e4dcf3;
+  box-shadow: 0 18px 44px rgba(33, 24, 89, 0.08);
+}
+
+.iosh-workshop-box {
+  background: linear-gradient(135deg, #f8f7fc 0%, #f3effa 100%);
+  border: 1px solid #e2daf3;
+}
+/* ================= SECTION 4: SAFETY ROI CALCULATOR & 60s RISK QUIZ ================= */
+.iosh-tool-switcher {
+  background: #f3effa;
+  border: 1px solid #e2daf3;
+}
+
+.iosh-tool-tab {
+  color: #64748b;
+  transition: all 0.25s ease;
+}
+
+.iosh-tool-tab:hover {
+  color: #211859;
+}
+
+.iosh-tool-tab.is-active {
+  background: #ffffff;
+  color: #211859;
+  box-shadow: 0 4px 14px rgba(33, 24, 89, 0.1);
+}
+
+.iosh-roi-shell {
+  background: #ffffff;
+  border: 1.5px solid #e4dcf3;
+  box-shadow: 0 18px 46px rgba(33, 24, 89, 0.07);
+}
+
+.iosh-roi-result-panel {
+  background: linear-gradient(155deg, #ffffff 0%, #f8f6fc 100%);
+  border: 1.5px solid #e6e0f3;
+  box-shadow: 0 14px 36px rgba(33, 24, 89, 0.06);
+}
+
+.iosh-range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.iosh-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #211859, #a62675);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(166, 38, 117, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.iosh-range-input::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.iosh-range-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #211859, #a62675);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(166, 38, 117, 0.4);
+  cursor: pointer;
+}
+
+.iosh-quiz-option {
+  background: #ffffff;
+  border: 1.5px solid #e6e0f3;
+  transition: all 0.22s ease;
+}
+
+.iosh-quiz-option:hover:not(:disabled) {
+  border-color: #a62675;
+  background: #faf8fe;
+  transform: translateX(4px);
+}
+
+/* ================= SECTION 5: STUDY FORMATS (CENTER ALWAYS HIGHLIGHTED) ================= */
+.iosh-format-card {
+  background: #ffffff;
+  border: 1.5px solid #e4dcf3;
+  box-shadow: 0 12px 30px rgba(33, 24, 89, 0.05);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.iosh-format-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(33, 24, 89, 0.09);
+}
+
+/* Center Card Always Highlighted (No Hover Needed!) */
+.iosh-format-card-featured {
+  background: linear-gradient(180deg, #ffffff 0%, #faf8fe 100%);
+  border: 2px solid #a62675;
+  box-shadow:
+    0 22px 50px -10px rgba(33, 24, 89, 0.16),
+    0 10px 24px -6px rgba(166, 38, 117, 0.16);
+}
+
+.iosh-format-badge {
+  background: linear-gradient(90deg, #211859 0%, #a62675 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(166, 38, 117, 0.32);
+}
+
+.iosh-format-outline-btn {
+  background: #ffffff;
+  color: #211859;
+  border: 1.5px solid #dcd3ef;
+  transition: all 0.25s ease;
+}
+
+.iosh-format-outline-btn:hover {
+  background: #211859;
+  color: #ffffff;
+  border-color: #211859;
+  box-shadow: 0 8px 20px rgba(33, 24, 89, 0.22);
+}
+
+/* ================= SECTION 6: UPCOMING 2026-2027 IOSH BATCHES ================= */
+.iosh-batches-outer {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(166, 38, 117, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 10% 85%, rgba(33, 24, 89, 0.08) 0%, transparent 45%),
+    #f6f4fb;
+}
+
+.iosh-batch-filter-bar {
+  background: #ffffff;
+  border: 1px solid #e4dcf3;
+  box-shadow: 0 8px 24px rgba(33, 24, 89, 0.06);
+}
+
+.iosh-batch-filter-btn {
+  color: #211859;
+  background: transparent;
+  transition: all 0.24s ease;
+}
+
+.iosh-batch-filter-btn:hover {
+  background: #f3effa;
+}
+
+.iosh-batch-filter-btn.is-active {
+  background: linear-gradient(135deg, #211859 0%, #a62675 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(166, 38, 117, 0.28);
+}
+
+.iosh-batch-stage {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid #e6e0f3;
+  box-shadow: 0 20px 48px rgba(33, 24, 89, 0.07);
+}
+
+.iosh-batch-card {
+  background: #ffffff;
+  border: 1.5px solid #e6e0f3;
+  box-shadow: 0 12px 30px rgba(33, 24, 89, 0.06);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.iosh-batch-card:hover {
+  transform: translateY(-4px);
+  border-color: #a62675;
+  box-shadow: 0 20px 42px rgba(166, 38, 117, 0.14);
+}
+
+/* =========================================================
+   NEBOSH FAQ Section (Matches Target Mockup + Cognisphere Theme)
+   ========================================================= */
+
+.faq-stage-bg {
+  position: relative;
+  background:
+    radial-gradient(circle at 8% 15%, rgba(166, 38, 117, 0.08) 0%, transparent 38%),
+    radial-gradient(circle at 92% 20%, rgba(33, 24, 89, 0.09) 0%, transparent 40%),
+    linear-gradient(180deg, #f7f5fc 0%, #ffffff 100%);
+  overflow: hidden;
+}
+
+/* Subtle Dotted Matrix Corners (Like Mockup Top-Left & Top-Right!) */
+.faq-dots-pattern {
+  background-image: radial-gradient(#b9addb 1.6px, transparent 1.6px);
+  background-size: 13px 13px;
+  opacity: 0.55;
+}
+
+/* Tilted Photo Frame + Hover Straighten */
+.faq-photo-tilt {
+  transform: rotate(-2.5deg);
+  border: 3px solid #ffffff;
+  box-shadow: 0 22px 48px rgba(33, 24, 89, 0.2);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-photo-wrap:hover .faq-photo-tilt {
+  transform: rotate(-0.8deg) scale(1.015);
+}
+
+.faq-back-tilt {
+  background: linear-gradient(135deg, #211859 0%, #5a1f73 55%, #a62675 100%);
+  transform: rotate(3.2deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-photo-wrap:hover .faq-back-tilt {
+  transform: rotate(1.5deg);
+}
+
+/* Floating White Pill Cards (Top & Bottom on Left Visual) */
+.faq-float-pill {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  border: 1px solid #ebe5f7;
+  box-shadow: 0 14px 32px rgba(33, 24, 89, 0.14);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-float-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(166, 38, 117, 0.18);
+}
+
+/* Right Accordion Pill Cards (Compact & Crisp!) */
+.faq-item-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e6dff5;
+  box-shadow: 0 6px 18px rgba(33, 24, 89, 0.05);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.faq-item-card:hover {
+  border-color: rgba(166, 38, 117, 0.4);
+  box-shadow: 0 10px 24px rgba(33, 24, 89, 0.09);
+}
+
+.faq-item-card.is-open {
+  border-color: #d6c8f0;
+  box-shadow: 0 14px 32px rgba(33, 24, 89, 0.1);
+}
+
+/* Active Left Vertical Indigo-to-Magenta Accent Bar */
+.faq-active-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4.5px;
+  background: linear-gradient(180deg, #211859 0%, #a62675 100%);
+}
