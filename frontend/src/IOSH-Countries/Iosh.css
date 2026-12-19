@@ -100,6 +100,104 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
+/* ================= COURSE DURATION SECTION (CURVED ARCH + BOTTOM BLUR) ================= */
+.iosh-duration-outer {
+  background:
+    radial-gradient(circle at 18% 25%, rgba(166, 38, 117, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 88% 75%, rgba(33, 24, 89, 0.08) 0%, transparent 48%),
+    #f6f4fb;
+}
+
+.iosh-duration-curve-halo {
+  background: linear-gradient(135deg, rgba(166, 38, 117, 0.14) 0%, rgba(33, 24, 89, 0.1) 100%);
+  border-radius: 28px 180px 260px 24px;
+}
+
+.iosh-duration-img-frame {
+  border-radius: 24px 48px 250px 20px;
+  background: linear-gradient(145deg, #eae4f7 0%, #f5f2fc 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 20px 50px rgba(33, 24, 89, 0.08);
+}
+
+.iosh-duration-bottom-blur {
+  background: linear-gradient(
+    to top,
+    #f6f4fb 0%,
+    rgba(246, 244, 251, 0.92) 32%,
+    rgba(246, 244, 251, 0.45) 68%,
+    transparent 100%
+  );
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  mask-image: linear-gradient(to top, black 48%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, black 48%, transparent 100%);
+}
+
+.iosh-duration-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid #e6dff5;
+  box-shadow: 0 14px 36px rgba(33, 24, 89, 0.06);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.iosh-duration-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(166, 38, 117, 0.45);
+  box-shadow: 0 20px 44px rgba(166, 38, 117, 0.11);
+}
+
+.iosh-duration-cta {
+  background: linear-gradient(90deg, #a62675 0%, #5b1d69 48%, #211859 100%);
+  box-shadow: 0 14px 32px rgba(33, 24, 89, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.iosh-duration-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 38px rgba(166, 38, 117, 0.28);
+}
+
+/* ================= ASSESSMENT & CERTIFICATE SECTION ================= */
+.iosh-assess-card {
+  background: #ffffff;
+  border: 1.5px solid #e6dff5;
+  box-shadow: 0 16px 44px rgba(33, 24, 89, 0.06);
+}
+
+.iosh-cert-frame {
+  background: #ffffff;
+  border: 1.5px solid #e3daf4;
+  box-shadow: 0 12px 30px rgba(33, 24, 89, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.iosh-cert-frame:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(166, 38, 117, 0.14);
+}
+
+.iosh-assess-tab {
+  background: #f6f4fb;
+  color: #211859;
+  border: 1px solid #e3dbf4;
+  transition: all 0.24s ease;
+}
+
+.iosh-assess-tab:hover {
+  border-color: rgba(166, 38, 117, 0.45);
+  background: #f2ecf9;
+}
+
+.iosh-assess-tab.is-active {
+  background: linear-gradient(135deg, #211859 0%, #a62675 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(166, 38, 117, 0.26);
+}
+
 /* Section 3: Interactive 7-Module Selector Buttons */
 .iosh-mod-btn {
   background: #ffffff;
@@ -132,86 +230,38 @@
   background: linear-gradient(135deg, #f8f7fc 0%, #f3effa 100%);
   border: 1px solid #e2daf3;
 }
-/* ================= SECTION 4: SAFETY ROI CALCULATOR & 60s RISK QUIZ ================= */
-.iosh-tool-switcher {
-  background: #f3effa;
-  border: 1px solid #e2daf3;
+
+/* ================= SECTION 4 : 60-SECOND SAFETY READINESS QUIZ ================= */
+.iosh-ready-quiz-stage {
+  background:
+    radial-gradient(circle at 92% 10%, rgba(166, 38, 117, 0.1) 0%, transparent 38%),
+    radial-gradient(circle at 8% 92%, rgba(33, 24, 89, 0.09) 0%, transparent 40%),
+    linear-gradient(145deg, #f6f3fc 0%, #faf8fe 55%, #fdf4f9 100%);
+  border: 1.5px solid #e6dff5;
+  box-shadow: 0 22px 54px rgba(33, 24, 89, 0.07);
 }
 
-.iosh-tool-tab {
-  color: #64748b;
-  transition: all 0.25s ease;
-}
-
-.iosh-tool-tab:hover {
-  color: #211859;
-}
-
-.iosh-tool-tab.is-active {
+.iosh-ready-quiz-card {
   background: #ffffff;
-  color: #211859;
-  box-shadow: 0 4px 14px rgba(33, 24, 89, 0.1);
+  border: 1px solid #e8e1f6;
+  box-shadow: 0 18px 44px rgba(33, 24, 89, 0.08);
 }
 
-.iosh-roi-shell {
+.iosh-ready-option {
+  border: 1.5px solid #e5ddf4;
   background: #ffffff;
-  border: 1.5px solid #e4dcf3;
-  box-shadow: 0 18px 46px rgba(33, 24, 89, 0.07);
+  transition: all 0.2s ease;
 }
 
-.iosh-roi-result-panel {
-  background: linear-gradient(155deg, #ffffff 0%, #f8f6fc 100%);
-  border: 1.5px solid #e6e0f3;
-  box-shadow: 0 14px 36px rgba(33, 24, 89, 0.06);
+.iosh-ready-option:hover {
+  border-color: rgba(166, 38, 117, 0.45);
+  background: #faf7fe;
 }
 
-.iosh-range-input {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 7px;
-  border-radius: 9999px;
-  outline: none;
-  cursor: pointer;
-}
-
-.iosh-range-input::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #211859, #a62675);
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 3px 10px rgba(166, 38, 117, 0.4);
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.iosh-range-input::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
-}
-
-.iosh-range-input::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #211859, #a62675);
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 3px 10px rgba(166, 38, 117, 0.4);
-  cursor: pointer;
-}
-
-.iosh-quiz-option {
-  background: #ffffff;
-  border: 1.5px solid #e6e0f3;
-  transition: all 0.22s ease;
-}
-
-.iosh-quiz-option:hover:not(:disabled) {
+.iosh-ready-option.is-selected {
   border-color: #a62675;
-  background: #faf8fe;
-  transform: translateX(4px);
+  background: linear-gradient(90deg, #f7f3fc 0%, #fdf3f8 100%);
+  box-shadow: 0 6px 18px rgba(166, 38, 117, 0.1);
 }
 
 /* ================= SECTION 5: STUDY FORMATS (CENTER ALWAYS HIGHLIGHTED) ================= */
@@ -388,4 +438,64 @@
   left: 0;
   width: 4.5px;
   background: linear-gradient(180deg, #211859 0%, #a62675 100%);
+}
+
+/* ================= 60-SECOND SAFETY READINESS QUIZ ================= */
+.iosh-ready-quiz-stage {
+  background:
+    radial-gradient(circle at 92% 10%, rgba(166, 38, 117, 0.1) 0%, transparent 38%),
+    radial-gradient(circle at 8% 92%, rgba(33, 24, 89, 0.09) 0%, transparent 40%),
+    linear-gradient(145deg, #f6f3fc 0%, #faf8fe 55%, #fdf4f9 100%);
+  border: 1.5px solid #e6dff5;
+  box-shadow: 0 22px 54px rgba(33, 24, 89, 0.07);
+}
+
+.iosh-ready-quiz-card {
+  background: #ffffff;
+  border: 1px solid #e8e1f6;
+  box-shadow: 0 18px 44px rgba(33, 24, 89, 0.08);
+}
+
+.iosh-ready-option {
+  border: 1.5px solid #e5ddf4;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.iosh-ready-option:hover {
+  border-color: rgba(166, 38, 117, 0.45);
+  background: #faf7fe;
+}
+
+.iosh-ready-option.is-selected {
+  border-color: #a62675;
+  background: linear-gradient(90deg, #f7f3fc 0%, #fdf3f8 100%);
+  box-shadow: 0 6px 18px rgba(166, 38, 117, 0.1);
+}
+
+/* ================= CAREER SUPPORT SECTION ================= */
+.iosh-career-outer {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(166, 38, 117, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 90% 85%, rgba(33, 24, 89, 0.08) 0%, transparent 44%),
+    #f6f4fb;
+}
+
+.iosh-career-panel {
+  background: #ffffff;
+  border: 1.5px solid #e6dff5;
+  box-shadow: 0 20px 50px rgba(33, 24, 89, 0.06);
+}
+
+.iosh-career-role-card {
+  background: #faf8fe;
+  border: 1.5px solid #e8e1f6;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.iosh-career-role-card:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: rgba(166, 38, 117, 0.5);
+  box-shadow: 0 10px 24px rgba(166, 38, 117, 0.1);
 }

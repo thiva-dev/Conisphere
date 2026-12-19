@@ -93,7 +93,7 @@ const coursesMegaData = [
           {
             label: 'IOSH Managing Safely',
             fullForm: 'Institution of Occupational Safety and Health – Practical Workplace Risk Management',
-            path: '/iosh-managing-safely',
+            path: '/iosh-managing-safely-course',
             showUaeLocations: true,
             cityPathPrefix: '/iosh-course-',
           },

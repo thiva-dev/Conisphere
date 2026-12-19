@@ -12,7 +12,7 @@ const isoBadgeImg = '/Pictures/certified_training.avif';
 const quickLinks = [
   { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate', showUaeLocations: true, cityPathPrefix: '/nebosh-course-' },
   { label: 'NEBOSH HSW', to: '/nebosh-hsw' },
-  { label: 'IOSH', to: '/iosh-managing-safely', showUaeLocations: true, cityPathPrefix: '/iosh-course-' },
+  { label: 'IOSH', to: 'iosh-managing-safely-course', showUaeLocations: true, cityPathPrefix: '/iosh-course-' },
   { label: 'Highfield International', to: '/highfield' },
   { label: 'ISO', to: '/iso-lead-auditor' },
   { label: 'OSHA 30hrs General Industry', to: '/osha-30-general' },

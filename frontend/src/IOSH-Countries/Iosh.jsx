@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect,useRef  } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Search, Scale, ClipboardCheck, Globe, CheckCircle2, GraduationCap,
   Clock, Compass, ArrowLeft, ArrowRight, ChevronRight, Image as ImageIcon,
-  Award, Laptop, Calendar,ShieldCheck,HelpCircle, Star,Calculator, AlertTriangle, TrendingUp, RotateCcw, Sparkles, XCircle,
-  Video, Users, Check,Infinity as InfinityIcon, PlayCircle,ChevronUp,ChevronDown
+  Award, Laptop, Calendar,ShieldCheck,HelpCircle, Star, AlertTriangle, TrendingUp, RotateCcw, Sparkles, XCircle,
+  Check,Infinity as InfinityIcon, ChevronUp ,Video, Users, PlayCircle, 
+  ChevronDown, BookOpen, Plus, X,EmiratiDirham
 } from 'lucide-react';
 import { fetchPublicBatches } from '../api';
 import Breadcrumbs from '../Components/Breadcrumbs';
@@ -14,38 +15,63 @@ import ReviewsAndFeedback from '../Components/ReviewsAndFeedback';
 const ioshHeroImg = '';   // <-- Top-Right Hero Banner Image Slot (e.g. '/Course/iosh-banner.webp')
 // const ioshBadgeImg = '';  // <-- Bottom IOSH Approved Provider 5331 Badge Slot
 // const ioshCertImg = '';   // <-- Bottom IOSH Sample Certificate Slot
-const ioshOnlineBatchImg = '';    // <-- Card 1 Right Visual Image Slot (e.g. '/Course/iosh-online-laptop.webp')
-const ioshELearningBatchImg = ''; // <-- Card 2 Right Visual Image Slot (e.g. '/Course/iosh-elearning-laptop.webp')
+const ioshOnlineBatchImg = '/IOSH/Online.png';  
+const ioshELearningBatchImg = '/IOSH/E-Learning.png'; 
 const faqBannerImg = '/Course/Dubai-Nebosh.png'; 
+const ioshDurationImg = '/IOSH/Cource-Duration.png';
+const ioshCertImg = ''; // <-- Sample IOSH Certificate Image Slot (e.g. '/Course/iosh-certificate.webp')
+
 
 const WHATSAPP_NUMBER = '971523764712';
 const WHATSAPP_MSG = 'Hi Cognisphere MC, I would like to know more about the IOSH Managing Safely Course.';
 
 // 1. Section 1 Cards
+// 1. Section 1 Cards (Top 4 + Extra 3 View More)
 const whyIoshCards = [
   {
-    icon: Search,
+    icon: ShieldCheck,
     iconBg: 'bg-[#f3effa] text-[#211859]',
-    title: 'Proactive Risk Control',
-    desc: 'Master structured 5×5 risk matrices to spot operational hazards early and implement proportionate controls before incidents occur.',
+    title: 'Approved IOSH Training Provider (5331)',
+    desc: 'Training delivered through the appropriate IOSH-approved arrangements.',
   },
   {
-    icon: Scale,
+    icon: Laptop,
     iconBg: 'bg-emerald-50 text-emerald-600',
-    title: 'Clear Accountability',
-    desc: 'Understand moral, legal, and financial responsibilities in plain English—empowering leaders to make confident decisions every day.',
+    title: 'Flexible Learning',
+    desc: 'Choose online training or e-learning based on your requirements.',
   },
+  {
+    icon: Award,
+    iconBg: 'bg-amber-50 text-amber-600',
+    title: 'Expert Trainer Guidance',
+    desc: 'Learn with guidance from experienced safety trainers.',
+  },
+  {
+    icon: PlayCircle,
+    iconBg: 'bg-pink-50 text-[#a62675]',
+    title: 'Digital Learning Resources',
+    desc: 'Access structured course materials to support your studies.',
+  },
+];
+
+const whyIoshExtraCards = [
   {
     icon: ClipboardCheck,
-    iconBg: 'bg-amber-50 text-amber-600',
-    title: 'Practical Assessment',
-    desc: 'Complete an end-of-course multiple-choice exam plus a real-world workplace risk assessment project you can apply immediately at work.',
+    iconBg: 'bg-[#f3effa] text-[#211859]',
+    title: 'Assessment Support',
+    desc: 'Receive guidance to prepare for the required assessments.',
   },
   {
-    icon: Globe,
+    icon: TrendingUp,
+    iconBg: 'bg-emerald-50 text-emerald-600',
+    title: 'Professional Development',
+    desc: 'Strengthen your understanding of workplace safety management.',
+  },
+  {
+    icon: HelpCircle,
     iconBg: 'bg-pink-50 text-[#a62675]',
-    title: 'Global Recognition',
-    desc: 'Recognized across construction, manufacturing, logistics, healthcare, corporate offices, and energy sectors in over 130 countries.',
+    title: 'Learner Assistance',
+    desc: 'Get support throughout your learning journey.',
   },
 ];
 
@@ -57,19 +83,14 @@ const targetAudience = [
   'HR, Compliance & Office Heads',
 ];
 
-// 3. Section 3 Interactive 7 Core Modules
+// 3. Section -1 Interactive 7 Core Modules
 const ioshModules = [
   {
     code: 'M01',
     num: '01',
     title: 'Introducing Managing Safely',
     hours: '1.5 Hours',
-    desc: 'Establishes why safety and health leadership is an indispensable pillar of operational success, focusing on the moral, legal, and financial imperatives for managers.',
-    outcomes: [
-      'Articulate the business case for proactive safety management beyond mere compliance.',
-      'Clarify where ultimate accountability sits versus day-to-day operational delegation.',
-      'Recognize how strong safety performance boosts staff retention and productivity.',
-    ],
+    desc: 'Some managers may see safety and health as an add-on to their role – even an intrusion. This first module makes it clear that managers are accountable for their teams and makes a persuasive case for managing safely.',
     workshop: 'Case-study workshop analyzing the true hidden costs of workplace incidents.',
   },
   {
@@ -77,12 +98,7 @@ const ioshModules = [
     num: '02',
     title: 'Assessing Risks',
     hours: '3.5 Hours',
-    desc: 'Equips managers with practical skills to identify workplace hazards, evaluate likelihood and severity using a 5×5 risk matrix, and prioritize action plans.',
-    outcomes: [
-      'Define the difference between hazards, hazardous events, and workplace risks clearly.',
-      'Calculate accurate risk ratings using the structured 5×5 likelihood × consequence matrix.',
-      'Conduct repeatable, site-ready risk assessments across diverse operational environments.',
-    ],
+    desc: 'Defining and demystifying ‘risk’ and ‘risk assessment’. Introducing risk assessments and a simple scoring system. A series of assessments for delegates to carry out.',
     workshop: 'Hands-on 5×5 risk matrix scoring exercise based on real UAE/GCC worksite scenarios.',
   },
   {
@@ -90,12 +106,7 @@ const ioshModules = [
     num: '03',
     title: 'Controlling Risks',
     hours: '3.0 Hours',
-    desc: 'Focuses on selecting proportionate, cost-effective risk controls using the Hierarchy of Risk Control—from elimination down to PPE.',
-    outcomes: [
-      'Apply the 5-step Hierarchy of Risk Control systematically to reduce residual risk.',
-      'Balance risk reduction benefits against time, effort, and cost ("reasonably practicable").',
-      'Design preventive and protective measures that teams consistently follow on site.',
-    ],
+    desc: 'Reducing risks, concentrating on the best techniques to control key risks and how to choose the right method.',
     workshop: 'Group exercise re-engineering high-risk tasks using engineering & administrative controls.',
   },
   {
@@ -103,12 +114,7 @@ const ioshModules = [
     num: '04',
     title: 'Understanding Responsibilities',
     hours: '2.5 Hours',
-    desc: 'Clarifies legal duties of employers and managers, introducing key principles of Plan-Do-Check-Act health and safety management systems.',
-    outcomes: [
-      'Understand civil and criminal responsibilities regarding workplace health and safety.',
-      'Implement the Plan-Do-Check-Act (PDCA) framework within everyday department workflows.',
-      'Manage contractor, visitor, and temporary worker safety duties effectively.',
-    ],
+    desc: 'The demands of the law and how the legal system works. The course is adaptable for those working in countries with differing guidelines and/or laws: delegates receive guidance on the relevant information they need to gather in a safety and health management system',
     workshop: 'Interactive legal & leadership accountability review across real supervisory scenarios.',
   },
   {
@@ -116,12 +122,7 @@ const ioshModules = [
     num: '05',
     title: 'Understanding Hazards',
     hours: '4.5 Hours',
-    desc: 'Covers the most common workplace hazards—including mechanical, electrical, fire, chemical, ergonomic, noise, vibration, and psychosocial risks.',
-    outcomes: [
-      'Recognize early warning signs of physical, chemical, biological, and ergonomic hazards.',
-      'Implement practical fire prevention, manual handling, and DSE workstation safeguards.',
-      'Address workplace stress and human factors before they trigger operational errors.',
-    ],
+    desc: 'A topic-by-topic treatment of all the main issues any operation has to deal with – aggression and violence, asbestos, bullying, chemicals, computer workstations, confined spaces, drugs and alcohol, electricity, fire, getting in and out, heights, housekeeping, lighting, manual handling, noise, plant and machinery, radiation, slips and trips, stress, temperature, vehicles and transport, and vibration.',
     workshop: 'Multi-hazard spot-the-risk simulation covering construction, warehouse, and office zones.',
   },
   {
@@ -129,12 +130,7 @@ const ioshModules = [
     num: '06',
     title: 'Investigating Incidents',
     hours: '2.5 Hours',
-    desc: 'Demonstrates a structured, blame-free approach to investigating accidents and near-misses to uncover immediate, underlying, and root causes.',
-    outcomes: [
-      'Understand why investigating near-misses is critical to preventing major injuries.',
-      'Follow a 6-step structured investigation process: preserve, interview, analyze, and act.',
-      'Distinguish between immediate triggers, underlying failures, and root management causes.',
-    ],
+    desc: 'Why incidents should be investigated. Why things go wrong and how to carry out an investigation when they do.',
     workshop: 'Root-cause tree investigation workshop analyzing a realistic workplace near-miss.',
   },
   {
@@ -142,61 +138,57 @@ const ioshModules = [
     num: '07',
     title: 'Measuring Performance',
     hours: '2.0 Hours',
-    desc: 'Explains how proactive leading indicators and reactive lagging metrics work together with internal audits to drive continuous safety improvement.',
-    outcomes: [
-      'Combine proactive (inspections, training) and reactive (incident rate) performance KPIs.',
-      'Understand the purpose and scope of internal and external health & safety audits.',
-      'Use performance data to brief senior leadership and sustain safety culture momentum.',
-    ],
+    desc: 'How checking performance can help to improve safety and health. How to develop basic performance indicators and get to grips with auditing and proactive and reactive measures.',
     workshop: 'Safety KPI scorecard design & workplace audit checklist review exercise.',
   },
 ];
 
-// 4. Section 4: ROI Sectors
-const roiSectors = [
-  { label: 'Corporate, Retail & Hospitality', multiplier: 1.0 },
-  { label: 'Manufacturing, Logistics & Warehousing', multiplier: 1.5385 },
-  { label: 'Construction, Engineering & Utilities', multiplier: 1.8462 },
-  { label: 'Healthcare, Laboratories & Education', multiplier: 1.2693 },
-];
-
-// 5. Section 4: 60-Second Risk Quiz
-const riskQuizQuestions = [
+// 60-Second Safety Readiness Quiz (5 Questions)
+const readinessQuizQuestions = [
   {
-    question:
-      'According to the IOSH Hierarchy of Control, which action is the MOST effective way to manage a newly identified workplace hazard?',
+    question: 'What is the first step in conducting a workplace risk assessment?',
     options: [
-      'Issue high-grade Personal Protective Equipment (PPE) to all staff',
-      'Eliminate the hazard completely by redesigning the process',
-      'Install warning signage and run a toolbox safety talk',
+      'Identify hazards',
+      'Purchase PPE',
+      'Report employee attendance',
     ],
-    correctIndex: 1,
-    explanation:
-      'Elimination sits at the very top of the Hierarchy of Control—removing the hazard completely is always more effective than signage or PPE.',
+    correctIndex: 0,
   },
   {
-    question:
-      'In a standard 5×5 IOSH Risk Matrix, if a hazard has a Likelihood score of 4 and a Consequence score of 4, what is the Risk Rating and priority?',
+    question: 'What is the main purpose of risk control measures?',
     options: [
-      '8 (Low Priority) – Monitor during annual audit',
-      '16 (High Risk) – Requires urgent action and senior control measures',
-      '20 (Medium Risk) – Acceptable with basic warning labels',
+      'Increase production speed',
+      'Eliminate or reduce workplace risks',
+      'Reduce employee training time',
     ],
     correctIndex: 1,
-    explanation:
-      'Risk Rating = Likelihood (4) × Consequence (4) = 16, which falls in the High/Red action zone requiring immediate risk-reduction controls.',
   },
   {
-    question:
-      'Why does IOSH Managing Safely® emphasize investigating workplace "near-misses" alongside actual injuries?',
+    question: 'What should a manager do after a workplace incident?',
     options: [
-      'To discipline supervisors before regulatory inspections occur',
-      'To uncover root system failures early before a serious injury happens',
-      'Because near-miss forms replace formal risk assessments',
+      'Ignore minor incidents',
+      'Investigate the incident and identify its causes',
+      'Resume work without reviewing the incident',
     ],
     correctIndex: 1,
-    explanation:
-      'Near-misses expose the exact same underlying management and process weaknesses as major accidents—fixing them early prevents real harm.',
+  },
+  {
+    question: 'Why is monitoring workplace safety performance important?',
+    options: [
+      'To identify areas requiring improvement',
+      'To increase paperwork',
+      'To avoid workplace inspections',
+    ],
+    correctIndex: 0,
+  },
+  {
+    question: 'Who is responsible for maintaining workplace safety?',
+    options: [
+      'Only the Safety Officer',
+      'Only senior management',
+      'Everyone has a role, with defined management responsibilities',
+    ],
+    correctIndex: 2,
   },
 ];
 
@@ -204,68 +196,44 @@ const riskQuizQuestions = [
 const studyFormats = [
   {
     key: 'elearning',
-    pill: 'On-Demand Online',
+    pill: '100% flexible—study anytime, anywhere',
     pillStyle: 'bg-[#f3effa] text-[#211859] border border-[#e2daf3]',
     icon: Laptop,
     iconColor: 'text-slate-400',
     title: 'Interactive E-Learning',
     desc: 'Study anytime, anywhere at your own pace with interactive animations and dedicated tutor feedback.',
-    price: '$295',
+    price: '295',
     priceUnit: '/ delegate (all-inclusive)',
     subNote: 'Instant access upon enrollment',
     subNoteColor: 'text-emerald-600',
     features: [
-      '6 months 24/7 cloud portal access',
-      'Avg. 16–22 hours self-paced study',
-      'Direct email & phone tutor support',
-      'Online assessment & IOSH certificate',
+      'Interactive digital modules & multimedia lessons',
+      'Independent learning with trainer support access',
+      'Working professionals with shifting or busy schedules',
     ],
     btnText: 'Enroll in E-Learning',
     source: 'iosh_elearning',
-    featured: false,
+    featured: true,
   },
   {
     key: 'virtual',
-    pill: 'Zoom / MS Teams Live',
+    pill: 'Fixed live virtual sessions',
     pillStyle: 'bg-[#f3effa] text-[#a62675] border border-[#e2daf3]',
     icon: Video,
     iconColor: 'text-[#a62675]',
-    title: 'Live Virtual Classroom',
+    title: 'Live Online Course',
     desc: 'Real-time instructor-led workshops, breakout group exercises, and live Q&A without travel costs.',
-    price: '$495',
+    price: 'XXXX',
     priceUnit: '/ delegate (all-inclusive)',
     subNote: '3 Consecutive Days (09:00 – 16:30)',
     subNoteColor: 'text-[#a62675]',
     features: [
-      'Live Chartered IOSH-accredited trainer',
-      'Interactive peer syndicate workshops',
-      'Digital workbook & risk toolkit included',
-      'Free exam resit guarantee included',
+      'Real-time guidance from experienced trainers',
+      'Live Q&A and group discussions',
+      'Learners who prefer classroom-style structure',
     ],
     btnText: 'Reserve Virtual Seat',
     source: 'iosh_virtual',
-    featured: true,
-  },
-  {
-    key: 'classroom',
-    pill: 'Face-to-Face / On-Site',
-    pillStyle: 'bg-amber-50 text-amber-700 border border-amber-200',
-    icon: Users,
-    iconColor: 'text-amber-500',
-    title: 'Classroom & In-House',
-    desc: 'Attend at our regional training hubs or bring our lead trainer directly to your company facility.',
-    price: '$645',
-    priceUnit: '/ delegate (or group flat rate)',
-    subNote: 'Save up to 35% for 6+ staff on-site',
-    subNoteColor: 'text-amber-600',
-    features: [
-      'Printed IOSH Managing Safely® manual',
-      "Tailored to your site's actual hazards",
-      'Lunch & refreshments at public venues',
-      'Dedicated corporate account manager',
-    ],
-    btnText: 'Book Classroom / Group',
-    source: 'iosh_classroom',
     featured: false,
   },
 ];
@@ -273,121 +241,138 @@ const studyFormats = [
   const faqItems = [
   {
     num: '01',
-    question: 'Is NEBOSH suitable for engineers and non-engineering graduates?',
-    answer:
-      'Yes. NEBOSH IGC is suitable for learners from different academic backgrounds. Engineering, science, arts, commerce, diploma, and other graduates can consider this qualification if they are interested in workplace health and safety.',
+    question: 'Can I complete the IOSH Managing Safely Course online? ?',
+    answer:'Yes. You can choose suitable online training or e-learning arrangements through Cognisphere, subject to the available approved delivery options',
   },
   {
     num: '02',
-    question: 'Is NEBOSH IGC recognised in Dubai and the UAE?',
-    answer:
-      'Yes. NEBOSH is an internationally recognised awarding organisation, and its qualifications are valued by many employers in the UAE and other countries. However, individual employers may have different qualification, experience, and industry-specific requirements.',
+    question: 'What is the duration of IOSH Managing Safely training?',
+    answer:'The traditional course is typically delivered over three days of structured learning. Actual online or e-learning schedules may vary depending on the delivery arrangement.',
   },
   {
     num: '03',
-    question: 'How much does the NEBOSH IGC course cost in Dubai?',
+    question: 'Does IOSH Managing Safely include an examination?',
     answer:
-      'NEBOSH IGC course fees in Dubai start from 2,200 AED and may vary depending on the training provider, learning mode, tutor support, study materials, and assessment registration charges. Before enrolling, request a complete fee breakdown to understand what is included in the course package.',
+      'The programme includes a knowledge assessment and a practical risk assessment exercise. Learners must meet the required assessment standards to achieve the certificate.',
   },
   {
     num: '04',
-    question: 'How long does it take to complete the NEBOSH IGC course in Dubai?',
-    answer:
-      'The duration depends on the training schedule and learning method. Instructor-led classroom and live online programmes are commonly delivered over approximately 10–28 training days, followed by assessment preparation and submission. Part-time options may take longer.',
+    question: 'What certificate will I receive after completing IOSH Managing Safely?',
+    answer:'Successful learners receive the IOSH Managing Safely certificate after fulfilling the applicable assessment and certification requirements.',
   },
   {
     num: '05',
-    question: 'Can I study NEBOSH IGC online while living in Dubai?',
-    answer:
-      'Yes. You can choose live virtual NEBOSH training and attend instructor-led classes from your home or anywhere in Dubai. Online learning is a convenient option for working professionals who want to balance their studies with existing responsibilities.',
+    question: 'What is the difference between IOSH Managing Safely and NEBOSH IGC?',
+    answer:'IOSH Managing Safely focuses primarily on providing managers and supervisors with practical knowledge of workplace safety management. NEBOSH International General Certificate offers more extensive occupational health and safety education and is designed for individuals developing their careers in health and safety.',
   },
   {
     num: '06',
-    question: 'Are offline classroom NEBOSH classes available in Dubai?',
+    question: 'Can IOSH Managing Safely help me become a Safety Officer?',
     answer:
-      'Classroom-based NEBOSH training is offered by selected training providers in Dubai. Availability depends on the provider\'s location and batch schedule. Contact the Cognisphere team to confirm current classroom options before registration.',
+      'The course can improve your understanding of workplace safety, but it does not independently establish professional competence or guarantee employment as a Safety Officer. Additional qualifications, experience and relevant skills may be required.',
   },
+];
+const careerSupportRoles = [
+  'Safety Supervisors.',
+  'HSE Officers.',
+  'Construction Supervisors.',
+  'Production Supervisors.',
+  'Operations Managers.',
+  'Warehouse Managers.',
+  'Engineering Supervisors.',
+  'Department Managers.',
 ];
 
 export default function Iosh() {
     const [activeIdx, setActiveIdx] = useState(0);
-    const activeMod = ioshModules[activeIdx];
-    // Section 4: ROI Tool & 60-Second Risk Quiz States
-    const [toolTab, setToolTab] = useState('roi');
-    const [leadersCount, setLeadersCount] = useState(1);
-    const [workforceCount, setWorkforceCount] = useState(10);
-    const [selectedSector, setSelectedSector] = useState(roiSectors[0].label);
 
-    // Quiz States
-    const [quizIdx, setQuizIdx] = useState(0);
-    const [quizScore, setQuizScore] = useState(0);
-    const [selectedOption, setSelectedOption] = useState(null);
-    const [quizFinished, setQuizFinished] = useState(false);
-    const [quizSeconds, setQuizSeconds] = useState(60);
-    
-    // FAQ
-    const [openIndex, setOpenIndex] = useState(0);
-  // 60-Second Timer (Runs smoothly only while Risk Quiz tab is active)
+    const [showMoreWhy, setShowMoreWhy] = useState(false);
+
+    const [assessmentTab, setAssessmentTab] = useState('knowledge');
+    const [showCertModal, setShowCertModal] = useState(false);
+
+    const activeMod = ioshModules[activeIdx];
+
+    const moduleDetailRef = useRef(null);
+
+  const handleSelectModule = (idx) => {
+    setActiveIdx(idx);
+    // Mobile / Tablet stacked view-auto scroll in syllabus
+    if (window.innerWidth < 1024 && moduleDetailRef.current) {
+      setTimeout(() => {
+        const yOffset = -90; // Sticky Navbar mela marakkama irukka gap
+        const y =
+          moduleDetailRef.current.getBoundingClientRect().top + window.scrollY + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }, 60);
+    }
+  };
+
+    // Standalone 60-Second Safety Readiness Quiz (5 Questions)
+  const [readyQuizIdx, setReadyQuizIdx] = useState(0);
+  const [readyAnswers, setReadyAnswers] = useState(
+    () => Array(readinessQuizQuestions.length).fill(null)
+  );
+  const [readySeconds, setReadySeconds] = useState(60);
+  const [readyTimerActive, setReadyTimerActive] = useState(false);
+  const [readyFinished, setReadyFinished] = useState(false);
+
   useEffect(() => {
-    if (toolTab !== 'quiz' || quizFinished) return;
+    if (!readyTimerActive || readyFinished) return;
     const timer = setInterval(() => {
-      setQuizSeconds((prev) => {
+      setReadySeconds((prev) => {
         if (prev <= 1) {
-          setQuizFinished(true);
+          setReadyFinished(true);
+          setReadyTimerActive(false);
           return 0;
         }
         return prev - 1;
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [toolTab, quizFinished]);
+  }, [readyTimerActive, readyFinished]);
 
-  // Accurate Business ROI Math (Calibrated: 1 Leader + 10 Staff + Corporate = $2,600 | 3 Days | 5.3x)
-  const sectorFactor =
-    roiSectors.find((s) => s.label === selectedSector)?.multiplier || 1.0;
-
-  const annualRiskReductionValue =
-    Math.round(((workforceCount * 180 + leadersCount * 800) * sectorFactor) / 100) * 100;
-
-  const lostWorkdaysSaved = Math.max(
-    1,
-    Math.round((workforceCount * 0.22 + leadersCount * 0.8) * sectorFactor)
+  const currentReadyQuestion = readinessQuizQuestions[readyQuizIdx];
+  const readyProgressPct = ((readyQuizIdx + 1) / readinessQuizQuestions.length) * 100;
+  const readyScore = readyAnswers.reduce(
+    (acc, ans, idx) => (ans === readinessQuizQuestions[idx].correctIndex ? acc + 1 : acc),
+    0
   );
 
-  // Per-leader corporate investment scales realistically with group size
-  const perLeaderCost = leadersCount >= 15 ? 380 : leadersCount >= 5 ? 430 : 490;
-  const totalTrainingCost = leadersCount * perLeaderCost;
-  const netTrainingRoi = (annualRiskReductionValue / totalTrainingCost).toFixed(1);
-
-  const leaderSliderPct = ((leadersCount - 1) / (50 - 1)) * 100;
-  const staffSliderPct = ((workforceCount - 10) / (1000 - 10)) * 100;
-
-  const currentQuestion = riskQuizQuestions[quizIdx];
-
-  const handleSelectQuizOption = (optIdx) => {
-    if (selectedOption !== null) return;
-    setSelectedOption(optIdx);
-    if (optIdx === currentQuestion.correctIndex) {
-      setQuizScore((prev) => prev + 1);
-    }
+  const handleSelectReadyOption = (optIdx) => {
+    if (readyFinished) return;
+    if (!readyTimerActive) setReadyTimerActive(true);
+    setReadyAnswers((prev) => {
+      const updated = [...prev];
+      updated[readyQuizIdx] = optIdx;
+      return updated;
+    });
   };
 
-  const handleNextQuestion = () => {
-    if (quizIdx + 1 >= riskQuizQuestions.length) {
-      setQuizFinished(true);
+  const handleReadyPrev = () => {
+    if (readyQuizIdx > 0) setReadyQuizIdx((prev) => prev - 1);
+  };
+
+  const handleReadyNext = () => {
+    if (!readyTimerActive) setReadyTimerActive(true);
+    if (readyQuizIdx + 1 >= readinessQuizQuestions.length) {
+      setReadyFinished(true);
+      setReadyTimerActive(false);
     } else {
-      setQuizIdx((prev) => prev + 1);
-      setSelectedOption(null);
+      setReadyQuizIdx((prev) => prev + 1);
     }
   };
 
-  const handleRestartQuiz = () => {
-    setQuizIdx(0);
-    setQuizScore(0);
-    setSelectedOption(null);
-    setQuizFinished(false);
-    setQuizSeconds(60);
+  const handleRestartReadyQuiz = () => {
+    setReadyQuizIdx(0);
+    setReadyAnswers(Array(readinessQuizQuestions.length).fill(null));
+    setReadySeconds(60);
+    setReadyTimerActive(false);
+    setReadyFinished(false);
   };
+    
+    // FAQ
+    const [openIndex, setOpenIndex] = useState(0);
 
   // Section 7: Live Upcoming IOSH Batches (PostgreSQL Synced!)
 
@@ -486,24 +471,19 @@ export default function Iosh() {
                 <span>Updated 2026 Curriculum &bull; Globally Recognized Qualification</span>
               </span>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold leading-[1.12] tracking-tight text-white">
-                IOSH Managing Safely&reg;{' '}
-                <span className="block iosh-hero-fade-text mt-1">
-                  Practical Safety Leadership for Modern Managers
-                </span>
+              <h1 className="block iosh-hero-fade-text text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.12] tracking-tight text-white">
+                Join IOSH Managing Safely&reg;{' '} Course Online
               </h1>
 
               <p className="text-sm sm:text-base text-purple-100/90 leading-relaxed max-w-xl">
-                Equip supervisors, team leaders, and department managers with actionable tools to
-                assess workplace risks, eliminate hazards, investigate incidents, and drive a
-                proactive safety culture&mdash;without drowning in legal jargon.
+               Build essential workplace health and safety management skills with the <strong className='text-White'>IOSH Managing Safely Course Online at Cognisphere Management and Consultancy </strong>. Gain practical knowledge of hazard identification, risk assessment, incident investigation, and workplace safety management through flexible online training, expert guidance, and internationally recognised IOSH certification.
               </p>
 
               {/* 3 Hero Buttons: Upcoming Batches | Enroll | WhatsApp Icon Only */}
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/upcoming-batches"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#211859] hover:bg-amber-300 text-xs sm:text-sm font-extrabold tracking-wide shadow-lg transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#211859] hover:bg-amber-300 text-xs sm:text-sm font-bold tracking-wide shadow-lg transition-colors"
                 >
                   <Calendar className="w-4 h-4 text-[#a62675]" />
                   <span>Upcoming Batches</span>
@@ -570,7 +550,7 @@ export default function Iosh() {
               <span className="inline-block px-2 py-0.5 rounded bg-[#a62675] text-white text-[10px] font-bold uppercase tracking-wider mb-1">
                 Duration
               </span>
-              <p className="text-lg font-extrabold text-[#211859] leading-tight">3–4 Days</p>
+              <p className="text-lg font-bold text-[#211859] leading-tight">3–4 Days</p>
               <p className="text-xs font-medium text-slate-500">7 Core Modules</p>
             </div>
           </div>
@@ -583,7 +563,7 @@ export default function Iosh() {
               <span className="inline-block px-2 py-0.5 rounded bg-[#211859] text-white text-[10px] font-bold uppercase tracking-wider mb-1">
                 Training Mode
               </span>
-              <p className="text-lg font-extrabold text-[#211859] leading-tight">Online/Offline</p>
+              <p className="text-lg font-bold text-[#211859] leading-tight">Online/Offline</p>
               <p className="text-xs font-medium text-slate-500">Free Recorded Classes</p>
             </div>
           </div>
@@ -593,8 +573,8 @@ export default function Iosh() {
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xl font-extrabold text-[#211859] leading-tight">95%</p>
-              <p className="text-xs font-semibold text-slate-600">First-Time Pass Rate</p>
+              <p className="text-xl font-bold text-[#211859] leading-tight">99%</p>
+              <p className="text-xs font-semibold text-slate-600">High Pass Rate</p>
             </div>
           </div>
 
@@ -604,7 +584,7 @@ export default function Iosh() {
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <p className="text-xl font-extrabold text-[#211859] leading-tight">4.8/5</p>
+                <p className="text-xl font-bold text-[#211859] leading-tight">4.8/5</p>
                 <div className="flex items-center">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-3 h-3 fill-[#E0B04A] text-[#E0B04A]" />
@@ -616,45 +596,550 @@ export default function Iosh() {
           </div>
         </div>
       </div>
-
+      
       {/* =====================================================================
-          SECTION 1: WHY IOSH MANAGING SAFELY®?
+          SECTION 1: INTERACTIVE CURRICULUM — EXPLORE ALL 7 CORE MODULES
          ===================================================================== */}
-      <section className="w-full bg-white py-10 sm:py-14 border-t border-b border-[#ece7f6]">
+      <section className="w-full bg-[#f8f7fc] py-12 sm:py-16 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+
+          <div className="text-center max-w-3xl mx-auto mb-10">
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#a62675]">
-              WHY IOSH MANAGING SAFELY&reg;?
+              INTERACTIVE CURRICULUM
             </p>
-            <h2 className="mt-2 text-2xl sm:text-3xl lg:text-[38px] font-extrabold text-[#211859] tracking-tight leading-tight">
-              Turn Safety Compliance Into Operational Excellence
+            <h2 className="mt-1.5 text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#211859]">
+               IOSH Managing Safely Course Syllabus
             </h2>
-            <p className="mt-3.5 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Designed by the Institution of Occupational Safety and Health (IOSH), this flagship
-              program bridges the gap between executive policy and everyday shop-floor reality.
+            <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Select any module below to inspect learning outcomes, practical exercises, and
+              real-world management takeaways.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {whyIoshCards.map((card) => {
-              const IconComp = card.icon;
-              return (
-                <div key={card.title} className="iosh-feature-card rounded-2xl p-6 flex flex-col">
-                  <div className={`w-11 h-11 rounded-xl flex items-center justify-center mb-5 ${card.iconBg}`}>
-                    <IconComp className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-base sm:text-lg font-bold text-[#211859]">
-                    {card.title}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <div className="lg:col-span-5 space-y-2.5">
+              {ioshModules.map((mod, idx) => {
+                const isActive = activeIdx === idx;
+                return (
+                  <button
+                    key={mod.code}
+                    type="button"
+                    onClick={() => handleSelectModule(idx)}
+                    className={`iosh-mod-btn w-full rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left cursor-pointer ${
+                      isActive ? 'is-active' : ''
+                    }`}
+                  >
+                    <div ref={moduleDetailRef} className="flex items-center gap-3.5 min-w-0">
+                      <span
+                        className={`w-10 h-10 rounded-xl text-xs font-bold flex items-center justify-center shrink-0 ${
+                          isActive
+                            ? 'bg-white/20 text-amber-300 border border-white/25'
+                            : 'bg-[#f3effa] text-[#a62675]'
+                        }`}
+                      >
+                        {mod.code}
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className={`text-sm font-bold truncate ${isActive ? 'text-white' : 'text-[#211859]'}`}>
+                          {mod.title}
+                        </h3>
+                        <p className={`text-[11px] font-medium mt-0.5 ${isActive ? 'text-purple-100' : 'text-slate-500'}`}>
+                          {mod.hours}
+                        </p>
+                      </div>
+                    </div>
+
+                    <ChevronRight className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-300' : 'text-slate-400'}`} />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="iosh-mod-detail-card rounded-3xl p-6 sm:p-8 space-y-6">
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f3effa] text-[#211859] text-xs font-bold border border-[#e2daf3]">
+                    <Compass className="w-3.5 h-3.5 text-[#a62675]" />
+                    <span>Module {activeMod.num} of 07</span>
+                  </span>
+
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f8f7fc] text-slate-600 text-xs font-semibold border border-[#ece7f6]">
+                    <Clock className="w-3.5 h-3.5 text-[#a62675]" />
+                    <span>Study Time: {activeMod.hours}</span>
+                  </span>
+                </div>
+
+                <div className="space-y-2.5 pb-4 border-b border-[#f0ebf8]">
+                  <h3 className="text-2xl sm:text-[26px] font-bold text-[#211859]">
+                    {activeMod.title}
                   </h3>
-                  <p className="mt-2.5 text-xs sm:text-[13.5px] text-slate-600 leading-relaxed">
-                    {card.desc}
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {activeMod.desc}
                   </p>
                 </div>
-              );
-            })}
+
+                <div className="space-y-3">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                    KEY LEARNING OUTCOMES
+                  </p>
+                </div>
+
+                <div className="iosh-workshop-box rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#211859]">
+                      PRACTICAL WORKSHOP EXERCISE:
+                    </p>
+                    <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                      {activeMod.workshop}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      disabled={activeIdx === 0}
+                      onClick={() => setActiveIdx((prev) => Math.max(0, prev - 1))}
+                      aria-label="Previous Module"
+                      className="w-10 h-10 rounded-xl bg-white border border-[#dcd3ef] text-[#211859] hover:border-[#a62675] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40"
+                    >
+                      <ArrowLeft className="w-4 h-4" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveIdx((prev) => (prev + 1) % ioshModules.length)}
+                      className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold gap-1.5 cursor-pointer"
+                    >
+                      <span>{activeIdx === ioshModules.length - 1 ? 'First Module' : 'Next Module'}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
+{/* =====================================================================
+          ASSESSMENT & CERTIFICATE SECTION (LEFT CERT PREVIEW + RIGHT TAB PANEL)
+         ===================================================================== */}
+      <section className="w-full py-14 sm:py-18 bg-[#faf9fd] border-t border-[#ece7f6]">
+        <div className="w-[90%] max-w-[1320px] mx-auto space-y-8">
+
+          {/* Top Left-Aligned Heading & Description */}
+          <div className="max-w-4xl space-y-3">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#211859] tracking-tight leading-tight">
+              IOSH Managing Safely Assessment and Certificate
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              The IOSH Managing Safely programme includes assessments designed to evaluate a
+              learner&apos;s understanding of workplace health and safety management principles.
+            </p>
+          </div>
+
+          {/* Main 2-Column Rounded Card */}
+          <div className="iosh-assess-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#e9e2f6]">
+
+            {/* LEFT COLUMN: Certificate Preview + View Certificate Button */}
+            <div className="lg:col-span-4 xl:col-span-3 p-6 sm:p-7 flex flex-col items-center justify-center gap-5 bg-gradient-to-b from-[#faf8fe] to-white border-b lg:border-b-0 border-[#e9e2f6]">
+              {/* Portrait Certificate Frame */}
+              <button
+                type="button"
+                onClick={() => setShowCertModal(true)}
+                className="iosh-cert-frame w-[185px] sm:w-[200px] rounded-xl p-2 cursor-pointer text-left"
+                title="Click to enlarge certificate"
+              >
+                {ioshCertImg ? (
+                  <img
+                    src={ioshCertImg}
+                    alt="IOSH Managing Safely Sample Certificate"
+                    className="w-full aspect-[3/4] object-cover rounded-lg"
+                  />
+                ) : (
+                  /* Clean IOSH Sample Certificate Mockup (Until Real Certificate Image Added) */
+                  <div className="w-full aspect-[3/4] rounded-lg bg-gradient-to-b from-[#f7f4fc] via-white to-[#f4effa] border border-[#e5ddf5] overflow-hidden flex flex-col justify-between p-3.5 relative">
+                    {/* Top Corner Accent Shapes */}
+                    <div className="absolute top-0 inset-x-0 h-12 bg-gradient-to-r from-[#211859] via-[#5c1e69] to-[#a62675] clip-path-cert">
+                      <div className="px-3 pt-2.5 flex items-center justify-between text-white">
+                        <span className="text-[11px] font-black tracking-wider">IOSH</span>
+                        <Award className="w-4 h-4 text-amber-300" />
+                      </div>
+                    </div>
+
+                    <div className="pt-12 space-y-1.5">
+                      <p className="text-[9.5px] font-extrabold text-[#211859] leading-tight">
+                        IOSH Managing Safely&reg;
+                      </p>
+                      <p className="text-[7.5px] font-semibold text-[#a62675] leading-tight">
+                        Approved Training Provider 5331
+                      </p>
+                      <div className="pt-2 space-y-0.5">
+                        <p className="text-[7px] text-slate-500">This is to certify that</p>
+                        <p className="text-[10px] font-extrabold text-[#211859]">Your Name</p>
+                        <p className="text-[6.8px] text-slate-500 leading-snug">
+                          successfully completed the IOSH Managing Safely training &amp; assessment
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-2 border-t border-[#e7dff6] flex items-end justify-between">
+                      <div>
+                        <div className="w-12 h-[1px] bg-[#211859]/40 mb-1" />
+                        <p className="text-[6.5px] font-bold text-[#211859]">Cognisphere MC</p>
+                        <p className="text-[6px] text-slate-400">Authorized Signatory</p>
+                      </div>
+                      <div className="w-7 h-7 rounded bg-[#211859]/10 border border-[#211859]/20 flex items-center justify-center">
+                        <ShieldCheck className="w-4 h-4 text-[#a62675]" />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </button>
+
+              {/* + View Certificate Pill Button */}
+              <button
+                type="button"
+                onClick={() => setShowCertModal(true)}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-[#a62675]/45 text-xs sm:text-sm font-bold text-[#211859] shadow-sm hover:border-[#a62675] hover:bg-[#f6f2fb] hover:text-[#a62675] transition-all cursor-pointer"
+              >
+                <span className="w-4 h-4 rounded-full bg-gradient-to-r from-[#211859] to-[#a62675] text-white flex items-center justify-center shrink-0">
+                  <Plus className="w-3 h-3" />
+                </span>
+                <span>View Certificate</span>
+              </button>
+            </div>
+
+            {/* RIGHT COLUMN: Pill Tab Switcher + Horizontal Divider + Tab Details */}
+            <div className="lg:col-span-8 xl:col-span-9 p-6 sm:p-8 flex flex-col justify-start">
+              {/* Top Pill Tabs */}
+              <div className="flex flex-nowrap items-center gap-2 sm:gap-3 pb-5 border-b border-[#ece7f6] overflow-x-auto">
+                <button
+                  type="button"
+                  onClick={() => setAssessmentTab('knowledge')}
+                  className={`iosh-assess-tab inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-[11px] sm:text-sm font-bold whitespace-nowrap cursor-pointer ${
+                    assessmentTab === 'knowledge' ? 'is-active' : ''
+                  }`}
+                >
+                  <BookOpen className="w-4 h-4 shrink-0" />
+                  <span>Knowledge Assessment</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setAssessmentTab('practical')}
+                  className={`iosh-assess-tab inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-[11px] sm:text-sm font-bold whitespace-nowrap cursor-pointer ${
+                    assessmentTab === 'practical' ? 'is-active' : ''
+                  }`}
+                >
+                  <AlertTriangle
+                    className={`w-4 h-4 shrink-0 ${
+                      assessmentTab === 'practical' ? 'text-amber-300' : 'text-[#a62675]'
+                    }`}
+                  />
+                  <span>Practical Risk Assessment</span>
+                </button>
+              </div>
+
+              {/* Active Tab Content */}
+              {assessmentTab === 'knowledge' ? (
+                <div className="pt-6 space-y-4">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#211859]">
+                    Knowledge Assessment
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+                    An assessment to evaluate your understanding of the course topics, including
+                    risk assessment, hazard identification, incident investigation and safety
+                    management responsibilities.
+                  </p>
+                  <div className="pt-2 flex flex-wrap gap-2.5">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f6f4fb] border border-[#e3dbf4] text-xs font-semibold text-[#211859]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#a62675]" />
+                      <span>Covers All 7 Core Modules</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f6f4fb] border border-[#e3dbf4] text-xs font-semibold text-[#211859]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>Trainer Guidance Included</span>
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="pt-6 space-y-4">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#211859]">
+                    Practical Risk Assessment
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+                   A practical workplace risk assessment task that allows you to demonstrate your ability to identify hazards, evaluate risks and recommend suitable control measures.
+                  </p>
+                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+                    Upon successfully meeting the assessment requirements, learners receive the IOSH Managing Safely certificate, subject to the awarding body's certification procedures.
+                  </p>
+                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+                    The qualification provides evidence of your training in managing workplace health and safety responsibilities.
+                  </p>
+                  <div className="pt-2 flex flex-wrap gap-2.5">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f6f4fb] border border-[#e3dbf4] text-xs font-semibold text-[#211859]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#a62675]" />
+                      <span>Real Workplace Application</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f6f4fb] border border-[#e3dbf4] text-xs font-semibold text-[#211859]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>IOSH Certificate Upon Completion</span>
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Certificate Zoom Modal */}
+      {showCertModal && (
+        <div
+          className="fixed inset-0 z-50 bg-[#211859]/75 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setShowCertModal(false)}
+        >
+          <div
+            className="relative w-full max-w-md bg-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-[#e6dff5]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#ece7f6]">
+              <div className="flex items-center gap-2">
+                <Award className="w-5 h-5 text-[#a62675]" />
+                <h4 className="text-sm sm:text-base font-extrabold text-[#211859]">
+                  IOSH Managing Safely&reg; Certificate
+                </h4>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowCertModal(false)}
+                className="w-8 h-8 rounded-full bg-[#f6f4fb] hover:bg-[#a62675] text-[#211859] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {ioshCertImg ? (
+              <img
+                src={ioshCertImg}
+                alt="IOSH Managing Safely Certificate Preview"
+                className="w-full max-h-[70vh] object-contain rounded-xl border border-[#e5ddf5]"
+              />
+            ) : (
+              <div className="w-full aspect-[3/4] rounded-2xl bg-gradient-to-b from-[#f7f4fc] via-white to-[#f4effa] border border-[#e5ddf5] overflow-hidden flex flex-col justify-between p-6 relative">
+                <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-r from-[#211859] via-[#5c1e69] to-[#a62675] px-6 flex items-center justify-between text-white">
+                  <div>
+                    <p className="text-lg font-black tracking-wider">IOSH</p>
+                    <p className="text-[10px] text-purple-200 uppercase tracking-widest">
+                      Managing Safely&reg;
+                    </p>
+                  </div>
+                  <Award className="w-8 h-8 text-amber-300" />
+                </div>
+
+                <div className="pt-20 space-y-3">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#a62675]">
+                    Approved Training Provider 5331
+                  </p>
+                  <div className="space-y-1 pt-2">
+                    <p className="text-xs text-slate-500">This is to certify that</p>
+                    <p className="text-2xl font-extrabold text-[#211859]">Your Name</p>
+                    <p className="text-xs text-slate-600 leading-relaxed pt-1">
+                      has successfully completed the IOSH Managing Safely training programme and
+                      assessments delivered by Cognisphere Management and Consultancy.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#e5ddf5] flex items-end justify-between">
+                  <div>
+                    <div className="w-24 h-[1px] bg-[#211859]/40 mb-1.5" />
+                    <p className="text-xs font-extrabold text-[#211859]">Cognisphere MC</p>
+                    <p className="text-[10px] text-slate-500">Authorized Training Signatory</p>
+                  </div>
+                  <div className="w-11 h-11 rounded-xl bg-[#211859]/10 border border-[#211859]/20 flex items-center justify-center">
+                    <ShieldCheck className="w-6 h-6 text-[#a62675]" />
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* =====================================================================
+         Section 3: COURSE DURATION SECTION
+         ===================================================================== */}
+      <section className="iosh-duration-outer relative w-full py-14 sm:py-20 overflow-hidden border-t border-[#ece7f6]">
+        {/* Subtle Ambient Background Arcs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 top-10 w-[460px] h-[460px] rounded-full border border-[#e3dbf5]/70"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 top-28 w-[340px] h-[340px] rounded-full border border-[#e9d7ee]/60"
+        />
+
+        <div className="relative w-[90%] max-w-[1320px] mx-auto">
+          {/* Top 2-Column Row: Curved Picture (Left) + Heading Content (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
+
+            {/* LEFT: Picture Area with Curved Arch Halo & Bottom Mist Blur */}
+            <div className="lg:col-span-5 relative">
+              {/* Outer Curved Halo Ribbon behind photo */}
+              <div
+                aria-hidden="true"
+                className="iosh-duration-curve-halo absolute -top-3 -right-4 sm:-right-6 bottom-4 left-3 pointer-events-none"
+              />
+
+              {/* Curved Image Frame */}
+              <div className="iosh-duration-img-frame relative w-full h-[290px] sm:h-[340px] lg:h-[370px] overflow-hidden">
+                {ioshDurationImg ? (
+                  <img
+                    src={ioshDurationImg}
+                    alt="IOSH Managing Safely 3 Days Course Duration"
+                    className="w-full h-full object-cover object-center"
+                  />
+                ) : (
+                  /* Clean 3-Days Calendar Fallback Mockup (Until Real Photo Added) */
+                  <div className="w-full h-full flex flex-col items-center justify-center p-6 pb-16 bg-gradient-to-br from-[#ede7f9] via-[#f4effb] to-[#e4dcf4]">
+                    <div className="relative w-52 sm:w-56 rounded-2xl bg-white shadow-[0_18px_40px_rgba(33,24,89,0.14)] border border-[#e3daf4] overflow-hidden">
+                      {/* Calendar Top Rings */}
+                      <div className="h-7 bg-gradient-to-r from-[#211859] to-[#a62675] flex items-center justify-evenly px-5">
+                        {[0, 1, 2, 3, 4].map((ring) => (
+                          <span
+                            key={ring}
+                            className="w-2.5 h-4 -mt-3 rounded-full bg-white border-2 border-[#211859]"
+                          />
+                        ))}
+                      </div>
+                      {/* Calendar Body */}
+                      <div className="px-5 py-5 text-center space-y-2">
+                        <div className="w-9 h-9 mx-auto rounded-full bg-[#f3effa] flex items-center justify-center text-[#211859]">
+                          <Clock className="w-5 h-5 text-[#a62675]" />
+                        </div>
+                        <p className="text-3xl sm:text-4xl font-black tracking-tight text-[#211859]">
+                          3 DAYS
+                        </p>
+                        <span className="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-[#211859] to-[#a62675] text-[11px] font-bold text-white shadow-sm">
+                          Course Duration
+                        </span>
+                        <div className="w-16 h-[2px] mx-auto bg-[#e3daf4] mt-2" />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Bottom Smooth Fade + Blur Overlay (Melts seamlessly behind cards) */}
+                <div
+                  aria-hidden="true"
+                  className="iosh-duration-bottom-blur pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-32"
+                />
+              </div>
+            </div>
+
+            {/* RIGHT: Badge + Divider + Dots + Bold Heading + Description */}
+            <div className="lg:col-span-7 space-y-5 lg:pl-4 pb-4 lg:pb-12">
+              {/* Top Pill + Thin Line + 3 Decorative Dots */}
+              <div className="flex items-center gap-4">
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#dfd5f2] shadow-sm text-xs font-extrabold text-[#211859] shrink-0">
+                  <ShieldCheck className="w-4 h-4 text-[#a62675]" />
+                  <span>IOSH Managing Safely</span>
+                </span>
+                <span className="h-[1px] flex-1 bg-[#dcd3ef] hidden sm:block" />
+              </div>
+
+              {/* Main Headline */}
+              <div className="space-y-3">
+                <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#211859] leading-[1.15] tracking-tight">
+                  How Long Does the IOSH Managing Safely Course Take?
+                </h2>
+                <div className="w-12 h-1 rounded-full bg-gradient-to-r from-[#a62675] to-[#211859]" />
+              </div>
+
+              {/* Description Paragraph */}
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                The IOSH Managing Safely Course is typically delivered over three days of classroom
+                or equivalent structured learning, depending on the training arrangement.
+              </p>
+            </div>
+          </div>
+
+          {/* Middle Row: 2 Floating White Glass Cards (Bridging Up Into Image Bottom Blur) */}
+          <div className="relative z-20 -mt-6 sm:-mt-10 lg:-mt-14 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {/* Card 1: Flexible Learning */}
+            <article className="iosh-duration-card rounded-2xl p-5 sm:p-6 flex items-center gap-5">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#f3effa] border border-[#e3daf4] flex items-center justify-center shrink-0">
+                <Laptop className="w-6 h-6 sm:w-7 sm:h-7 text-[#211859]" />
+              </div>
+              <span className="w-[1px] self-stretch bg-[#e3daf4] shrink-0" />
+              <div className="space-y-1">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#211859]">
+                  Flexible Learning
+                </h3>
+                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                  With Cognisphere&apos;s online and e-learning options, learners can access flexible
+                  study arrangements while completing the required learning activities and
+                  assessments.
+                </p>
+              </div>
+            </article>
+
+            {/* Card 2: Plan Your Schedule */}
+            <article className="iosh-duration-card rounded-2xl p-5 sm:p-6 flex items-center gap-5">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#fdf2f8] border border-[#f2d6e7] flex items-center justify-center shrink-0">
+                <Calendar className="w-6 h-6 sm:w-7 sm:h-7 text-[#a62675]" />
+              </div>
+              <span className="w-[1px] self-stretch bg-[#e3daf4] shrink-0" />
+              <div className="space-y-1">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#211859]">
+                  Plan Your Schedule
+                </h3>
+                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                  The actual completion schedule may vary depending on the selected learning option,
+                  training timetable and individual study progress.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          {/* Bottom Full-Width Gradient CTA Banner */}
+          <div className="relative z-20 mt-6">
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(
+                  new CustomEvent('open-register-popup', {
+                    detail: { course: 'IOSH Managing Safely', source: 'iosh_duration_advisor' },
+                  })
+                )
+              }
+              className="iosh-duration-cta w-full rounded-2xl px-5 sm:px-7 py-4 flex items-center justify-between gap-4 text-left cursor-pointer group"
+            >
+              <div className="flex items-center gap-4 sm:gap-5">
+                <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+                  <Users className="w-5 h-5 text-white" />
+                </div>
+                <span className="w-[1px] h-7 bg-white/30 shrink-0 hidden sm:block" />
+                <p className="text-xs sm:text-[15px] font-semibold text-white leading-snug">
+                  Contact our course advisors for the latest batch schedules and available learning
+                  arrangements.
+                </p>
+              </div>
+
+              <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/55 flex items-center justify-center text-white shrink-0 group-hover:bg-white group-hover:text-[#211859] transition-colors">
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+      
 
       {/* =====================================================================
           SECTION 2: WHO SHOULD TAKE IOSH + ASSESSMENT BLUEPRINT
@@ -712,142 +1197,6 @@ export default function Iosh() {
                     <span className="font-bold text-amber-300 shrink-0">Lifetime (3-Yr Refresher Rec.)</span>
                   </div>
                 </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 3: INTERACTIVE CURRICULUM — EXPLORE ALL 7 CORE MODULES
-         ===================================================================== */}
-      <section className="w-full bg-[#f8f7fc] py-12 sm:py-16 border-t border-[#ece7f6]">
-        <div className="w-[90%] max-w-[1400px] mx-auto">
-
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#a62675]">
-              INTERACTIVE CURRICULUM
-            </p>
-            <h2 className="mt-1.5 text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-[#211859]">
-              Explore All 7 Core Modules
-            </h2>
-            <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Select any module below to inspect learning outcomes, practical exercises, and
-              real-world management takeaways.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-
-            <div className="lg:col-span-5 space-y-2.5">
-              {ioshModules.map((mod, idx) => {
-                const isActive = activeIdx === idx;
-                return (
-                  <button
-                    key={mod.code}
-                    type="button"
-                    onClick={() => setActiveIdx(idx)}
-                    className={`iosh-mod-btn w-full rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left cursor-pointer ${
-                      isActive ? 'is-active' : ''
-                    }`}
-                  >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <span
-                        className={`w-10 h-10 rounded-xl text-xs font-extrabold flex items-center justify-center shrink-0 ${
-                          isActive
-                            ? 'bg-white/20 text-amber-300 border border-white/25'
-                            : 'bg-[#f3effa] text-[#a62675]'
-                        }`}
-                      >
-                        {mod.code}
-                      </span>
-                      <div className="min-w-0">
-                        <h3 className={`text-sm font-bold truncate ${isActive ? 'text-white' : 'text-[#211859]'}`}>
-                          {mod.title}
-                        </h3>
-                        <p className={`text-[11px] font-medium mt-0.5 ${isActive ? 'text-purple-100' : 'text-slate-500'}`}>
-                          {mod.hours}
-                        </p>
-                      </div>
-                    </div>
-
-                    <ChevronRight className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-300' : 'text-slate-400'}`} />
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="iosh-mod-detail-card rounded-3xl p-6 sm:p-8 space-y-6">
-
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f3effa] text-[#211859] text-xs font-bold border border-[#e2daf3]">
-                    <Compass className="w-3.5 h-3.5 text-[#a62675]" />
-                    <span>Module {activeMod.num} of 07</span>
-                  </span>
-
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f8f7fc] text-slate-600 text-xs font-semibold border border-[#ece7f6]">
-                    <Clock className="w-3.5 h-3.5 text-[#a62675]" />
-                    <span>Study Time: {activeMod.hours}</span>
-                  </span>
-                </div>
-
-                <div className="space-y-2.5 pb-4 border-b border-[#f0ebf8]">
-                  <h3 className="text-2xl sm:text-[26px] font-extrabold text-[#211859]">
-                    {activeMod.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {activeMod.desc}
-                  </p>
-                </div>
-
-                <div className="space-y-3">
-                  <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                    KEY LEARNING OUTCOMES
-                  </p>
-                  <ul className="space-y-2.5">
-                    {activeMod.outcomes.map((outcome) => (
-                      <li key={outcome} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#211859]">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
-                        <span className="leading-relaxed">{outcome}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="iosh-workshop-box rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#211859]">
-                      PRACTICAL WORKSHOP EXERCISE:
-                    </p>
-                    <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                      {activeMod.workshop}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      disabled={activeIdx === 0}
-                      onClick={() => setActiveIdx((prev) => Math.max(0, prev - 1))}
-                      aria-label="Previous Module"
-                      className="w-10 h-10 rounded-xl bg-white border border-[#dcd3ef] text-[#211859] hover:border-[#a62675] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40"
-                    >
-                      <ArrowLeft className="w-4 h-4" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveIdx((prev) => (prev + 1) % ioshModules.length)}
-                      className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold gap-1.5 cursor-pointer"
-                    >
-                      <span>{activeIdx === ioshModules.length - 1 ? 'First Module' : 'Next Module'}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-
               </div>
             </div>
 
@@ -914,340 +1263,255 @@ export default function Iosh() {
         </div>
       </section> */}
 
-            {/* =====================================================================
-          SECTION 4: INTERACTIVE DIAGNOSTIC & ROI TOOL (Screenshots 1–4 Exact!)
-         ===================================================================== */}
-      <section className="w-full bg-white py-12 sm:py-16 border-t border-[#ece7f6]">
-        <div className="w-[90%] max-w-[1400px] mx-auto">
-
-          {/* Heading */}
-          <div className="text-center max-w-2xl mx-auto mb-8">
-            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#a62675]">
-              INTERACTIVE DIAGNOSTIC &amp; ROI TOOL
-            </p>
-            <h2 className="mt-2 text-2xl sm:text-3xl lg:text-[38px] font-extrabold text-[#211859] leading-tight">
-              Calculate Your Team&apos;s Safety ROI &amp; Readiness
+{/* =====================================================================
+      SECTION 4: 60-SECOND SAFETY READINESS QUIZ (5 QUESTIONS)
+    ===================================================================== */}
+      <section className="w-full py-14 sm:py-14 bg-[#faf9fd] border-t border-[#ece7f6]">
+        <div className="w-[90%] max-w-[920px] mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] mb-14 leading-tight tracking-tight">
+              Why Choose Cognisphere for IOSH Managing Safely Training?
             </h2>
-            <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Adjust your team size and current incident profile to estimate annual savings from
-              proactive safety leadership&mdash;or test your hazard-spotting instincts.
-            </p>
-          </div>
+          <div className="iosh-ready-quiz-stage relative rounded-[30px] p-5 sm:p-9 overflow-hidden">
+            {/* Soft Corner Decorative Blobs */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#a62675]/10"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-20 -left-16 w-52 h-52 rounded-full bg-[#211859]/8"
+            />
 
-         <div className="flex justify-center mb-9">
-            <div className="iosh-tool-switcher inline-flex flex-nowrap items-center justify-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-2xl max-w-full">
-              <button
-                type="button"
-                onClick={() => setToolTab('roi')}
-                className={`iosh-tool-tab inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-bold whitespace-nowrap cursor-pointer ${
-                  toolTab === 'roi' ? 'is-active' : ''
-                }`}
-              >
-                <Calculator className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#a62675] shrink-0" />
-                <span>Training ROI Estimator</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setToolTab('quiz')}
-                className={`iosh-tool-tab inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-bold whitespace-nowrap cursor-pointer ${
-                  toolTab === 'quiz' ? 'is-active' : ''
-                }`}
-              >
-                <AlertTriangle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#E0B04A] shrink-0" />
-                <span>60-Second Risk Quiz</span>
-              </button>
-            </div>
-          </div>
-
-          {/* ================= TAB 1: TRAINING ROI ESTIMATOR ================= */}
-          {toolTab === 'roi' ? (
-            <div className="iosh-roi-shell rounded-3xl p-6 sm:p-9 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-
-              {/* LEFT CONTROLS: 2 Sliders + Sector Dropdown */}
-              <div className="lg:col-span-6 space-y-6">
-
-                {/* Slider 1: Managers / Supervisors to Train */}
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="roi-leaders" className="text-xs sm:text-sm font-bold text-[#211859]">
-                      Managers / Supervisors to Train
-                    </label>
-                    <span className="px-3 py-1 rounded-full bg-[#f3effa] text-[#a62675] text-xs font-extrabold border border-[#e2daf3]">
-                      {leadersCount} {leadersCount === 1 ? 'Leader' : 'Leaders'}
-                    </span>
+            <div className="relative z-10 space-y-6">
+              {/* Top Header Row: Shield Icon + Title + 60s Timer Pill */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#211859] to-[#a62675] shadow-[0_10px_24px_rgba(166,38,117,0.28)] flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-6 h-6 text-white" />
                   </div>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#211859] tracking-tight leading-snug">
+                      60-Second Safety Readiness Quiz
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                      New to safety? Test your knowledge before enrolling
+                    </p>
+                  </div>
+                </div>
 
-                  <input
-                    id="roi-leaders"
-                    type="range"
-                    min={1}
-                    max={50}
-                    value={leadersCount}
-                    onChange={(e) => setLeadersCount(Number(e.target.value))}
-                    className="iosh-range-input"
-                    style={{
-                      background: `linear-gradient(to right, #a62675 0%, #211859 ${leaderSliderPct}%, #e5ddf5 ${leaderSliderPct}%, #e5ddf5 100%)`,
-                    }}
+                {/* Live Countdown Badge */}
+                <div
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border shadow-sm self-start sm:self-auto shrink-0 ${
+                    readySeconds <= 10 && readyTimerActive
+                      ? 'border-rose-300 text-rose-600'
+                      : 'border-[#e2d9f3] text-[#211859]'
+                  }`}
+                >
+                  <Clock
+                    className={`w-4 h-4 ${
+                      readySeconds <= 10 && readyTimerActive ? 'text-rose-500' : 'text-[#a62675]'
+                    }`}
                   />
-
-                  <div className="flex justify-between text-[11px] font-medium text-slate-400">
-                    <span>1 Leader</span>
-                    <span>25 Leaders</span>
-                    <span>50 Leaders</span>
-                  </div>
-                </div>
-
-                {/* Slider 2: Total Workforce Supervised */}
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="roi-workforce" className="text-xs sm:text-sm font-bold text-[#211859]">
-                      Total Workforce Supervised
-                    </label>
-                    <span className="px-3 py-1 rounded-full bg-[#f3effa] text-[#211859] text-xs font-extrabold border border-[#e2daf3]">
-                      {workforceCount.toLocaleString()} Employees
-                    </span>
-                  </div>
-
-                  <input
-                    id="roi-workforce"
-                    type="range"
-                    min={10}
-                    max={1000}
-                    step={10}
-                    value={workforceCount}
-                    onChange={(e) => setWorkforceCount(Number(e.target.value))}
-                    className="iosh-range-input"
-                    style={{
-                      background: `linear-gradient(to right, #a62675 0%, #211859 ${staffSliderPct}%, #e5ddf5 ${staffSliderPct}%, #e5ddf5 100%)`,
-                    }}
-                  />
-
-                  <div className="flex justify-between text-[11px] font-medium text-slate-400">
-                    <span>10 Staff</span>
-                    <span>500 Staff</span>
-                    <span>1,000 Staff</span>
-                  </div>
-                </div>
-
-                {/* Dropdown: Primary Operational Sector */}
-                <div className="space-y-2">
-                  <label htmlFor="roi-sector" className="block text-xs sm:text-sm font-bold text-[#211859]">
-                    Primary Operational Sector
-                  </label>
-                  <select
-                    id="roi-sector"
-                    value={selectedSector}
-                    onChange={(e) => setSelectedSector(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#faf9fd] border border-[#dcd3ef] text-xs sm:text-sm font-semibold text-[#211859] focus:outline-none focus:border-[#a62675] cursor-pointer"
-                  >
-                    {roiSectors.map((sec) => (
-                      <option key={sec.label} value={sec.label}>
-                        {sec.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-              </div>
-
-              {/* RIGHT OUTPUT CARD: Projected Annual Value + Workdays + Net ROI + Claim Quote */}
-              <div className="lg:col-span-6">
-                <div className="iosh-roi-result-panel rounded-3xl p-6 sm:p-7 space-y-6">
-
-                  <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#ebe5f7]">
-                    <div>
-                      <p className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-widest text-slate-500">
-                        PROJECTED ANNUAL RISK REDUCTION VALUE
-                      </p>
-                      <p className="mt-2 text-3xl sm:text-4xl font-extrabold text-emerald-600 tracking-tight tabular-nums">
-                        ${annualRiskReductionValue.toLocaleString()}
-                      </p>
-                    </div>
-
-                    <div className="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
-                      <TrendingUp className="w-5 h-5" />
-                    </div>
-                  </div>
-
-                  {/* 2 Metric Tiles */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="rounded-2xl bg-white border border-[#e6e0f3] p-4 shadow-sm">
-                      <p className="text-[11px] font-medium text-slate-500">
-                        Est. Lost Workdays Saved
-                      </p>
-                      <p className="mt-1 text-lg sm:text-xl font-extrabold text-[#211859] tabular-nums">
-                        {lostWorkdaysSaved} {lostWorkdaysSaved === 1 ? 'Day' : 'Days'} / yr
-                      </p>
-                    </div>
-
-                    <div className="rounded-2xl bg-white border border-[#e6e0f3] p-4 shadow-sm">
-                      <p className="text-[11px] font-medium text-slate-500">
-                        Net Training ROI
-                      </p>
-                      <p className="mt-1 text-lg sm:text-xl font-extrabold text-[#a62675] tabular-nums">
-                        {netTrainingRoi}x Return
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Bottom Rate Info + Claim Team Quote CTA */}
-                  <div className="rounded-2xl bg-[#f3effa] border border-[#e2daf3] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-                    <div>
-                      <p className="text-xs sm:text-sm font-bold text-[#211859]">
-                        {leadersCount >= 5
-                          ? 'Corporate Group Discount Unlocked'
-                          : 'Individual Fast-Track Rate Available'}
-                      </p>
-                      <p className="text-[11px] text-slate-600 mt-0.5">
-                        Based on training {leadersCount} {leadersCount === 1 ? 'manager' : 'managers'} together.
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={handleBookCourse}
-                      className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-5 py-2.5 rounded-xl text-xs font-bold gap-1.5 shrink-0 cursor-pointer"
-                    >
-                      <span>Claim Team Quote</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-
+                  <span className="text-sm font-extrabold tabular-nums">{readySeconds}s</span>
                 </div>
               </div>
 
-            </div>
-          ) : (
-            /* ================= TAB 2: 60-SECOND RISK QUIZ ================= */
-            <div className="iosh-roi-shell rounded-3xl p-6 sm:p-9 max-w-4xl mx-auto">
-              {quizFinished ? (
-                <div className="text-center py-6 space-y-4">
-                  <div className="w-16 h-16 rounded-2xl bg-[#f3effa] border border-[#e2daf3] text-[#a62675] flex items-center justify-center mx-auto">
-                    <Sparkles className="w-8 h-8" />
+              {/* Progress Bar + Counter (e.g., 1 / 5) */}
+              {!readyFinished && (
+                <div className="flex items-center gap-4">
+                  <div className="flex-1 h-2.5 rounded-full bg-[#e6dff5] overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#211859] to-[#a62675] transition-all duration-300"
+                      style={{ width: `${readyProgressPct}%` }}
+                    />
                   </div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#a62675]">
-                    60-SECOND READINESS RESULT
-                  </p>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#211859]">
-                    You Scored {quizScore} out of {riskQuizQuestions.length}!
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                    {quizScore === riskQuizQuestions.length
-                      ? 'Outstanding safety leadership instincts! Take the IOSH Managing Safely® course to earn your globally recognized credential.'
-                      : 'Great start! Our 7-module IOSH Managing Safely® course will sharpen your risk matrix and incident investigation skills.'}
-                  </p>
-
-                  <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
-                    <button
-                      type="button"
-                      onClick={handleRestartQuiz}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#f3effa] hover:bg-[#e5dcf5] text-[#211859] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-                    >
-                      <RotateCcw className="w-4 h-4 text-[#a62675]" />
-                      <span>Retake Quiz</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleBookCourse}
-                      className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold gap-2 cursor-pointer"
-                    >
-                      <span>Book IOSH Course</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
+                  <span className="text-xs sm:text-sm font-extrabold text-[#211859] tabular-nums shrink-0">
+                    {readyQuizIdx + 1} / {readinessQuizQuestions.length}
+                  </span>
                 </div>
-              ) : (
-                <div className="space-y-5">
-                  {/* Top Bar: Question Progress + Score + 60s Timer */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#f0ebf8]">
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#211859]/70">
-                      QUESTION {quizIdx + 1} OF {riskQuizQuestions.length}
-                    </span>
+              )}
 
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f3effa] text-[#211859] text-[11px] font-bold">
-                        <Clock className="w-3 h-3 text-[#a62675]" />
-                        <span>{quizSeconds}s</span>
+              {/* Inner White Card */}
+              <div className="iosh-ready-quiz-card rounded-3xl p-5 sm:p-8">
+                {!readyFinished ? (
+                  <div className="space-y-6">
+                    {/* Question Pill + Question Text */}
+                    <div className="space-y-3">
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f3effa] border border-[#e1d6f5] text-xs font-extrabold text-[#a62675]">
+                        Question {readyQuizIdx + 1} of {readinessQuizQuestions.length}
                       </span>
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-[#a62675]">
-                        SCORE: {quizScore}
-                      </span>
+                      <h3 className="text-lg sm:text-2xl font-bold text-[#211859] leading-snug">
+                        {currentReadyQuestion.question}
+                      </h3>
                     </div>
-                  </div>
 
-                  {/* Question */}
-                  <h3 className="text-lg sm:text-xl font-bold text-[#211859] leading-snug">
-                    {currentQuestion.question}
-                  </h3>
+                    {/* Radio Options */}
+                    <div className="space-y-3">
+                      {currentReadyQuestion.options.map((opt, idx) => {
+                        const isSelected = readyAnswers[readyQuizIdx] === idx;
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            onClick={() => handleSelectReadyOption(idx)}
+                            className={`iosh-ready-option w-full rounded-xl px-4 sm:px-5 py-3.5 flex items-center gap-3.5 text-left cursor-pointer ${
+                              isSelected ? 'is-selected' : ''
+                            }`}
+                          >
+                            {/* Radio Circle */}
+                            <span
+                              className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${
+                                isSelected
+                                  ? 'border-[#a62675] bg-gradient-to-br from-[#211859] to-[#a62675]'
+                                  : 'border-[#c5bbd9] bg-white'
+                              }`}
+                            >
+                              {isSelected && <span className="w-2 h-2 rounded-full bg-white" />}
+                            </span>
 
-                  {/* 3 Option Cards */}
-                  <div className="space-y-3">
-                    {currentQuestion.options.map((opt, optIdx) => {
-                      const isPicked = selectedOption === optIdx;
-                      const isCorrect = optIdx === currentQuestion.correctIndex;
-                      const showResult = selectedOption !== null;
+                            <span
+                              className={`text-sm sm:text-[15px] leading-snug ${
+                                isSelected
+                                  ? 'font-bold text-[#211859]'
+                                  : 'font-medium text-slate-700'
+                              }`}
+                            >
+                              {opt}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
 
-                      let stateStyle = '';
-                      if (showResult) {
-                        if (isCorrect) {
-                          stateStyle = '!border-emerald-500 !bg-emerald-50 text-emerald-900 font-semibold';
-                        } else if (isPicked && !isCorrect) {
-                          stateStyle = '!border-rose-400 !bg-rose-50 text-rose-900';
-                        } else {
-                          stateStyle = 'opacity-60';
-                        }
-                      }
-
-                      return (
-                        <button
-                          key={opt}
-                          type="button"
-                          disabled={showResult}
-                          onClick={() => handleSelectQuizOption(optIdx)}
-                          className={`iosh-quiz-option w-full rounded-xl p-4 text-left text-xs sm:text-sm text-[#211859] flex items-center justify-between gap-3 cursor-pointer ${stateStyle}`}
-                        >
-                          <span>{opt}</span>
-                          {showResult && isCorrect && (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                          )}
-                          {showResult && isPicked && !isCorrect && (
-                            <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Instant Explanation + Next Question Button */}
-                  {selectedOption !== null && (
-                    <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#f8f7fc] border border-[#e6e0f3] rounded-2xl p-4">
-                      <p className="text-xs text-slate-600 leading-relaxed">
-                        <strong className="text-[#211859]">Key Takeaway:</strong>{' '}
-                        {currentQuestion.explanation}
-                      </p>
+                    {/* Bottom Navigation Bar */}
+                    <div className="pt-5 border-t border-[#ece7f6] flex items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={handleReadyPrev}
+                        disabled={readyQuizIdx === 0}
+                        className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-all ${
+                          readyQuizIdx === 0
+                            ? 'border-[#ece7f6] text-slate-300 bg-slate-50 cursor-not-allowed'
+                            : 'border-[#dfd6f2] text-[#211859] bg-white hover:border-[#a62675] hover:text-[#a62675] cursor-pointer'
+                        }`}
+                      >
+                        <ArrowLeft className="w-4 h-4" />
+                        <span>Previous</span>
+                      </button>
 
                       <button
                         type="button"
-                        onClick={handleNextQuestion}
-                        className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-5 py-2.5 rounded-xl text-xs font-bold gap-1.5 shrink-0 cursor-pointer"
+                        onClick={handleReadyNext}
+                        className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#211859] to-[#a62675] text-white text-xs sm:text-sm font-bold shadow-[0_8px_20px_rgba(166,38,117,0.28)] hover:shadow-[0_12px_26px_rgba(166,38,117,0.38)] hover:-translate-y-0.5 transition-all cursor-pointer"
                       >
                         <span>
-                          {quizIdx + 1 === riskQuizQuestions.length ? 'See Result' : 'Next Question'}
+                          {readyQuizIdx + 1 === readinessQuizQuestions.length
+                            ? 'Finish Quiz'
+                            : 'Next'}
                         </span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-4 h-4" />
                       </button>
                     </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
+                  </div>
+                ) : (
+                  /* Completed Result & Answer Review */
+                  <div className="space-y-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#ece7f6]">
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-2xl bg-[#f3effa] border border-[#e1d6f5] flex items-center justify-center shrink-0">
+                          <Award className="w-6 h-6 text-[#a62675]" />
+                        </div>
+                        <div>
+                          <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[#a62675]">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            <span>Quiz Completed</span>
+                          </span>
+                          <h3 className="text-xl sm:text-2xl font-extrabold text-[#211859]">
+                            Your Score: {readyScore} / {readinessQuizQuestions.length}
+                          </h3>
+                        </div>
+                      </div>
 
+                      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f6f4fb] border border-[#e3dbf4] text-xs font-bold text-[#211859]">
+                        <span>
+                          {readyScore >= 4
+                            ? 'Strong Safety Foundation!'
+                            : 'Great Start — IOSH Will Sharpen Your Skills!'}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Compact Question-by-Question Answer Key */}
+                    <div className="space-y-2.5">
+                      {readinessQuizQuestions.map((q, idx) => {
+                        const userAns = readyAnswers[idx];
+                        const isCorrect = userAns === q.correctIndex;
+                        return (
+                          <div
+                            key={idx}
+                            className={`rounded-xl p-3.5 border text-xs sm:text-sm ${
+                              isCorrect
+                                ? 'bg-emerald-50/60 border-emerald-200'
+                                : 'bg-rose-50/50 border-rose-200'
+                            }`}
+                          >
+                            <div className="flex items-start gap-2.5">
+                              {isCorrect ? (
+                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                              ) : (
+                                <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                              )}
+                              <div className="space-y-1">
+                                <p className="font-bold text-[#211859]">
+                                  {idx + 1}. {q.question}
+                                </p>
+                                <p className="text-slate-600">
+                                  Correct Answer:{' '}
+                                  <span className="font-bold text-emerald-700">
+                                    {q.options[q.correctIndex]}
+                                  </span>
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={handleRestartReadyQuiz}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#dfd6f2] bg-white text-xs sm:text-sm font-bold text-[#211859] hover:border-[#a62675] hover:text-[#a62675] transition-all cursor-pointer"
+                      >
+                        <RotateCcw className="w-4 h-4" />
+                        <span>Retake Quiz</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          window.dispatchEvent(
+                            new CustomEvent('open-register-popup', {
+                              detail: { course: 'IOSH Managing Safely', source: 'iosh_readiness_quiz' },
+                            })
+                          )
+                        }
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#211859] to-[#a62675] text-white text-xs sm:text-sm font-bold shadow-[0_8px_20px_rgba(166,38,117,0.28)] hover:shadow-[0_12px_26px_rgba(166,38,117,0.38)] transition-all cursor-pointer"
+                      >
+                        <span>Enroll in IOSH Managing Safely</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-
+      
       {/* =====================================================================
           SECTION 5: CHOOSE YOUR PREFERRED STUDY FORMAT (3 CARDS)
          ===================================================================== */}
@@ -1255,33 +1519,32 @@ export default function Iosh() {
         <div className="w-[90%] max-w-[1400px] mx-auto">
 
           {/* Heading */}
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-5xl mx-auto mb-12">
             <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#a62675]">
               FLEXIBLE LEARNING PATHWAYS
             </p>
-            <h2 className="mt-2 text-2xl sm:text-3xl lg:text-[38px] font-extrabold text-[#211859] leading-tight">
-              Choose Your Preferred Study Format
+            <h2 className="mt-2 text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#211859] leading-tight">
+              Choose Your Learning Option: Online vs E-Learning
             </h2>
             <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              All delivery routes lead to the exact same accredited IOSH Managing Safely&reg;
-              certificate, complete with tutor support and official exam fees included.
+              Cognisphere offers two flexible delivery formats so you can learn the way that works best for you.
             </p>
           </div>
 
           {/* 3 Study Format Cards (Center Card Always Highlighted!) */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch pt-2">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-7 items-stretch pt-2">
             {studyFormats.map((fmt) => {
               const IconComp = fmt.icon;
               return (
                 <div
                   key={fmt.key}
-                  className={`relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between ${
+                  className={`relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between  ${
                     fmt.featured ? 'iosh-format-card-featured' : 'iosh-format-card'
                   }`}
                 >
                   {/* Top Center Badge for Highlighted Card */}
                   {fmt.featured && (
-                    <span className="iosh-format-badge absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[10.5px] font-extrabold uppercase tracking-wider whitespace-nowrap">
+                    <span className="iosh-format-badge absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[10.5px] font-bold uppercase tracking-wider whitespace-nowrap">
                       MOST POPULAR CHOICE
                     </span>
                   )}
@@ -1296,7 +1559,7 @@ export default function Iosh() {
                     </div>
 
                     {/* Title & Description */}
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#211859]">
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#211859]">
                       {fmt.title}
                     </h3>
                     <p className="mt-2 text-xs sm:text-[13.5px] text-slate-600 leading-relaxed min-h-[60px]">
@@ -1306,9 +1569,10 @@ export default function Iosh() {
                     {/* Price & Sub-Note */}
                     <div className="mt-5 pb-5 border-b border-[#ece7f6]">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-3xl sm:text-4xl font-extrabold text-[#211859] tracking-tight">
-                          {fmt.price}
-                        </span>
+                         <span className="text-3xl sm:text-4xl font-bold text-[#211859] inline-flex items-center gap-1 tracking-tight">
+                            <EmiratiDirham className="w-6 h-6 sm:w-8 sm:h-8 shrink-0" />
+                            {fmt.price}
+                          </span>
                         <span className="text-xs font-medium text-slate-500">
                           {fmt.priceUnit}
                         </span>
@@ -1366,7 +1630,7 @@ export default function Iosh() {
             <div className="flex items-start gap-3.5">
               <span className="w-1 h-12 rounded-full bg-gradient-to-b from-[#211859] to-[#a62675] shrink-0 mt-0.5" />
               <div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#211859] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] tracking-tight">
                   Upcoming 2026&ndash;2027 Batches
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-slate-600">
@@ -1428,7 +1692,7 @@ export default function Iosh() {
                       </span>
 
                       <div>
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-[#211859] leading-snug">
+                        <h3 className="text-xl sm:text-2xl font-bold text-[#211859] leading-snug">
                           {card.title}
                         </h3>
                         <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -1486,7 +1750,7 @@ export default function Iosh() {
                             {card.key === 'Online' ? (
                               <>
                                 <Award className="w-6 h-6 text-amber-300 mb-1" />
-                                <span className="text-[10px] font-extrabold tracking-wide">COGNISPHERE</span>
+                                <span className="text-[10px] font-bold tracking-wide">COGNISPHERE</span>
                                 <span className="text-[8.5px] text-purple-200 uppercase tracking-widest">ONLINE</span>
                               </>
                             ) : (
@@ -1507,6 +1771,194 @@ export default function Iosh() {
 
         </div>
       </section>
+
+      {/* =====================================================================
+          HOW CAN IOSH MANAGING SAFELY COURSE SUPPORT YOUR CAREER?
+         ===================================================================== */}
+         
+      <section className="iosh-career-outer w-full py-10 sm:py-15 border-t border-[#ece7f6]">
+         <p className="text-[11px] sm:text-xs mb-12 text-center font-extrabold uppercase tracking-[0.18em] text-[#a62675]">
+              Career Benefits of IOSH Managing Safely Course
+          </p>
+        <div className="w-[90%] max-w-[1320px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+            {/* LEFT COLUMN: Heading + 2 Paragraphs + Important Notice Card */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="flex items-start gap-4">
+                <span className="w-1.5 h-16 sm:h-20 rounded-full bg-gradient-to-b from-[#211859] to-[#a62675] shrink-0 mt-1" />
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-[#211859] leading-[1.18] tracking-tight">
+                  How Can IOSH Managing Safely Course Support Your Career?
+                </h2>
+              </div>
+
+              <div className="space-y-4 text-sm sm:text-[15.5px] text-slate-600 leading-relaxed pl-0 sm:pl-5">
+                <p>
+                  Workplace health and safety knowledge is valuable across industries where
+                  managers and supervisors oversee employees, equipment and operational activities.
+                </p>
+                <p>
+                  Completing the IOSH Managing Safely Course can strengthen your professional
+                  understanding of safety management and help you demonstrate awareness of
+                  workplace risk control.
+                </p>
+              </div>
+
+              {/* Important Disclaimer Callout Card */}
+              <div className="sm:ml-5 rounded-2xl bg-white border border-[#e6dff5] border-l-4 border-l-[#a62675] shadow-[0_10px_28px_rgba(33,24,89,0.05)] p-4 sm:p-5 flex items-start gap-3.5">
+                <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0 mt-0.5">
+                  <AlertTriangle className="w-4 h-4 text-amber-600" />
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <span className="font-extrabold text-[#211859]">Important:</span> IOSH Managing
+                  Safely is primarily a safety management awareness and skills programme. It does
+                  not automatically qualify someone as a competent or professionally certified
+                  Safety Officer.
+                </p>
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN: White Card Stage + 8 Role Cards */}
+            <div className="lg:col-span-6">
+              <div className="iosh-career-panel rounded-3xl p-6 sm:p-8">
+                <p className="text-sm sm:text-base font-extrabold text-[#211859] leading-snug pb-5 mb-5 border-b border-[#ece7f6]">
+                  It can be a valuable addition to the professional development of:
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {careerSupportRoles.map((role, idx) => (
+                    <div
+                      key={idx}
+                      className="iosh-career-role-card rounded-2xl px-4 py-3.5 flex items-center gap-3 group"
+                    >
+                      <span className="w-8 h-8 rounded-xl bg-white border border-[#e3daf4] group-hover:border-[#a62675]/40 flex items-center justify-center shrink-0 shadow-xs transition-colors">
+                        <CheckCircle2 className="w-4 h-4 text-[#a62675]" />
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold text-[#211859] leading-snug">
+                        {role}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+      
+      {/* =====================================================================
+          SECTION 2: WHY CHOOSE COGNISPHERE FOR IOSH MANAGING SAFELY
+         ===================================================================== */}
+      <section className="w-full py-14 sm:py-18 bg-[#faf9fd]">
+        <div className="w-[90%] max-w-[1400px] mx-auto">
+
+          {/* Heading & Intro Paragraphs */}
+          <div className="max-w-7xl mx-auto text-center space-y-3.5">
+            <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#a62675]">
+              Why Choose Cognisphere Management and Consultancy ?
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] leading-tight tracking-tight">
+              Why Choose Cognisphere for IOSH Managing Safely Training?
+            </h2>
+            <div className="space-y-2 pt-1 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+              <p>
+                At Cognisphere Management and Consultancy, we aim to make professional health and
+                safety education accessible through flexible learning solutions and structured
+                training support.
+              </p>
+              <p>
+                We focus on helping learners understand workplace safety concepts and develop
+                practical knowledge that can be applied across different industries.
+              </p>
+            </div>
+          </div>
+
+          {/* Sub-heading Badge */}
+          <div className="mt-9 mb-6 flex justify-center">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#e5def3] shadow-sm text-xs sm:text-sm font-bold text-[#211859]">
+              <Sparkles className="w-3.5 h-3.5 text-[#a62675] shrink-0" />
+              <span>What Makes Cognisphere a Suitable Training Choice?</span>
+            </span>
+          </div>
+
+          {/* Row 1: 4 Main Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {whyIoshCards.map((card, idx) => {
+              const Icon = card.icon;
+              return (
+                <article
+                  key={idx}
+                  className="bg-white rounded-2xl p-3 border border-[#ece7f6] shadow-[0_8px_28px_rgba(33,24,89,0.04)] hover:border-[#a62675]/40 hover:shadow-[0_14px_34px_rgba(33,24,89,0.08)] hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                >
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 shrink-0 ${card.iconBg}`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-[15px] sm:text-base font-extrabold text-[#211859] leading-snug mb-2">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                    {card.desc}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Row 2: Extra 3 Centered Cards (Shown on View More 3) */}
+          {showMoreWhy && (
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-[1045px] mx-auto">
+              {whyIoshExtraCards.map((card, idx) => {
+                const Icon = card.icon;
+                return (
+                  <article
+                    key={idx}
+                    className="bg-white rounded-2xl p-6 border border-[#ece7f6] shadow-[0_8px_28px_rgba(33,24,89,0.04)] hover:border-[#a62675]/40 hover:shadow-[0_14px_34px_rgba(33,24,89,0.08)] hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                  >
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 shrink-0 ${card.iconBg}`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-[15px] sm:text-base font-extrabold text-[#211859] leading-snug mb-2">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                      {card.desc}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+
+          {/* View More (3) / Show Less Button */}
+          <div className="mt-7 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowMoreWhy((prev) => !prev)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#dfd6f2] text-xs sm:text-sm font-bold text-[#211859] shadow-sm hover:border-[#a62675] hover:text-[#a62675] hover:shadow-md transition-all duration-200 cursor-pointer"
+            >
+              <span>{showMoreWhy ? 'Show Less' : 'View More (3)'}</span>
+              {showMoreWhy ? (
+                <ChevronUp className="w-4 h-4 text-[#a62675]" />
+              ) : (
+                <ChevronDown className="w-4 h-4 text-[#a62675]" />
+              )}
+            </button>
+          </div>
+
+          {/* Closing Objective Note */}
+          <div className="mt-7 max-w-5xl mx-auto">
+            <div className="rounded-2xl bg-gradient-to-r from-[#f5f1fc] via-white to-[#fdf2f8] border border-[#e6def4] px-5 py-4 flex items-center justify-center gap-3 text-center">
+              <CheckCircle2 className="w-5 h-5 text-[#a62675] shrink-0 hidden sm:block" />
+              <p className="text-xs sm:text-sm font-semibold text-[#211859] leading-relaxed">
+                Our objective is to help professionals build workplace safety knowledge and apply
+                effective risk management practices with confidence.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
 {/* =====================================================================
           SECTION 7: VIDEO TESTIMONIALS & GOOGLE REVIEWS
          ===================================================================== */}
@@ -1522,7 +1974,7 @@ export default function Iosh() {
             <div className="w-[90%] max-w-[1400px] mx-auto relative z-10">
       
               {/* ================= TOP CENTERED HEADER ================= */}
-              <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+              <div className="text-center max-w-5xl mx-auto mb-10 sm:mb-12">
                 <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f3effa] border border-[#e1d7f3] text-[11px] font-bold uppercase tracking-widest text-[#211859]">
                   <span className="w-5 h-5 rounded-full bg-gradient-to-br from-[#211859] to-[#a62675] text-white flex items-center justify-center">
                     <HelpCircle className="w-3.5 h-3.5" />
@@ -1531,7 +1983,7 @@ export default function Iosh() {
                 </span>
       
                 <h2 className="mt-3 text-2xl sm:text-3xl lg:text-[36px] font-bold text-[#211859] tracking-tight">
-                  Frequently Asked Questions &ndash; <span className="text-[#a62675]">NEBOSH</span>
+                  <span className="text-[#a62675]">IOSH Managing Safely Course </span> &ndash; Frequently Asked Questions
                 </h2>
       
                 <div className="w-12 h-[3px] rounded-full bg-gradient-to-r from-[#211859] to-[#a62675] mx-auto my-3" />
@@ -1585,10 +2037,7 @@ export default function Iosh() {
                     </div>
       
                     {/* BOTTOM-LEFT FLOATING WHITE PILL CARD: Get Expert Guidance */}
-                    <button
-                      type="button"
-                      onClick={scrollToRegister}
-                      className="faq-float-pill absolute -bottom-1 left-2 sm:left-4 right-4 sm:right-auto z-20 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    <button className="faq-float-pill absolute -bottom-1 left-2 sm:left-4 right-4 sm:right-auto z-20 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-4 text-left"
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-xl bg-[#f3effa] text-[#211859] border border-[#e1d7f3] flex items-center justify-center shrink-0">
@@ -1600,9 +2049,9 @@ export default function Iosh() {
                         </div>
                       </div>
       
-                      <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#a62675] to-[#7c1d63] text-white flex items-center justify-center shrink-0 shadow-sm">
+                      {/* <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#a62675] to-[#7c1d63] text-white flex items-center justify-center shrink-0 shadow-sm">
                         <ChevronRight className="w-4 h-4" />
-                      </span>
+                      </span> */}
                     </button>
       
                   </div>
@@ -1626,7 +2075,7 @@ export default function Iosh() {
                         >
                           <div className="flex items-center gap-3.5 min-w-0">
                             <span
-                              className={`w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 transition-colors ${
+                              className={`w-7 h-7 rounded-full text-xs font-bold flex items-center justify-center shrink-0 transition-colors ${
                                 isOpen
                                   ? 'bg-[#f3effa] text-[#211859] border border-[#dcd3ef]'
                                   : 'bg-[#f3effa] text-[#211859]'

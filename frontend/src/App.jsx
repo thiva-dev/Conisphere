@@ -107,7 +107,7 @@ useEffect(() => {
           <Route path="/nebosh-course-umm-al-quwain" element={<UmmAlQuwain/>}/>
           <Route path="/nebosh-course-rak" element={<Rak/>}/>
 
-          <Route path="/iosh-managing-safely" element={<Iosh />} />
+          <Route path="/iosh-managing-safely-course" element={<Iosh />} />
           
 
           <Route path="/courses/:slug" element={<LegacyCourseRedirect />} />
