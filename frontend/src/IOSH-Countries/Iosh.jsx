@@ -27,6 +27,21 @@ const WHATSAPP_MSG = 'Hi Cognisphere MC, I would like to know more about the IOS
 
 // 1. Section 1 Cards
 // 1. Section 1 Cards (Top 4 + Extra 3 View More)
+
+const ioshQuickNav = [
+  { id: 'iosh-why', label: 'Why Cognisphere' },
+  { id: 'iosh-audience', label: 'Who Should Attend' },
+  { id: 'iosh-modules', label: 'Course Syllabus' },
+  { id: 'iosh-roi', label: 'ROI & Risk Tool' },
+  { id: 'iosh-formats', label: 'Study Formats' },
+  { id: 'iosh-upcoming-batches', label: 'Upcoming Batches' },
+  { id: 'iosh-duration', label: 'Course Duration' },
+  { id: 'iosh-assessment', label: 'Assessment & Certificate' },
+  { id: 'iosh-quiz', label: 'Readiness Quiz' },
+  { id: 'iosh-career', label: 'Career Support' },
+  { id: 'iosh-faq', label: 'FAQs' },
+];
+
 const whyIoshCards = [
   {
     icon: ShieldCheck,
@@ -307,6 +322,34 @@ export default function Iosh() {
       }, 60);
     }
   };
+
+  const [activeQuickNav, setActiveQuickNav] = useState(ioshQuickNav[0].id);
+
+  const handleQuickNavClick = (id) => {
+    setActiveQuickNav(id);
+    const targetEl = document.getElementById(id);
+    if (targetEl) {
+      const yOffset = -90; // Sticky Navbar height gap
+      const y = targetEl.getBoundingClientRect().top + window.scrollY + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
+
+  // Auto-highlight active pill while scrolling
+  useEffect(() => {
+    const onScroll = () => {
+      const scrollPos = window.scrollY + 140;
+      for (let i = ioshQuickNav.length - 1; i >= 0; i--) {
+        const el = document.getElementById(ioshQuickNav[i].id);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveQuickNav(ioshQuickNav[i].id);
+          break;
+        }
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
     // Standalone 60-Second Safety Readiness Quiz (5 Questions)
   const [readyQuizIdx, setReadyQuizIdx] = useState(0);
@@ -600,6 +643,31 @@ export default function Iosh() {
           </div>
         </div>
       </div>
+
+      {/* =====================================================================
+          SINGLE-ROW QUICK SECTION NAVIGATION (NO TITLE — DIRECT UNDER HERO)
+         ===================================================================== */}
+      <nav aria-label="IOSH Page Sections" className="iosh-quick-nav-wrap w-full">
+        <div className="w-[92%] max-w-[1400px] mx-auto py-3">
+          <div className="iosh-quick-nav-scroll flex flex-nowrap items-center justify-start xl:justify-center gap-2 overflow-x-auto">
+            {ioshQuickNav.map((item) => {
+              const isActive = activeQuickNav === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleQuickNavClick(item.id)}
+                  className={`iosh-quick-nav-item px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer ${
+                    isActive ? 'is-active' : ''
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </nav>
       
       {/* =====================================================================
           SECTION 1: INTERACTIVE CURRICULUM — EXPLORE ALL 7 CORE MODULES

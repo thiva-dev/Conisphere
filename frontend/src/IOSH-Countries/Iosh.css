@@ -499,3 +499,41 @@
   border-color: rgba(166, 38, 117, 0.5);
   box-shadow: 0 10px 24px rgba(166, 38, 117, 0.1);
 }
+
+/* ================= TOP HERO QUICK NAVIGATION BAR ================= */
+.iosh-quick-nav-wrap {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid #e6dff5;
+  box-shadow: 0 8px 24px rgba(33, 24, 89, 0.05);
+}
+
+.iosh-quick-nav-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.iosh-quick-nav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.iosh-quick-nav-item {
+  background: #f6f4fb;
+  color: #211859;
+  border: 1px solid #e4dcf4;
+  transition: all 0.22s ease;
+}
+
+.iosh-quick-nav-item:hover {
+  border-color: #a62675;
+  color: #a62675;
+  background: #fdf4f9;
+}
+
+.iosh-quick-nav-item.is-active {
+  background: linear-gradient(135deg, #211859 0%, #a62675 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(166, 38, 117, 0.25);
+}
