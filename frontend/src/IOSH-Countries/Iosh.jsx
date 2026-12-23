@@ -481,13 +481,17 @@ export default function Iosh() {
 
               {/* 3 Hero Buttons: Upcoming Batches | Enroll | WhatsApp Icon Only */}
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                <Link
-                  to="/upcoming-batches"
+                <a
+                  href="#learning-options"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document.getElementById('learning-options')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#211859] hover:bg-amber-300 text-xs sm:text-sm font-bold tracking-wide shadow-lg transition-colors"
                 >
                   <Calendar className="w-4 h-4 text-[#a62675]" />
                   <span>Upcoming Batches</span>
-                </Link>
+                </a>
 
                 <button
                   type="button"
@@ -724,6 +728,176 @@ export default function Iosh() {
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+         Section 3: COURSE DURATION SECTION
+         ===================================================================== */}
+      <section className="iosh-duration-outer relative w-full py-14 sm:py-20 overflow-hidden border-t border-[#ece7f6]">
+        {/* Subtle Ambient Background Arcs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 top-10 w-[460px] h-[460px] rounded-full border border-[#e3dbf5]/70"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 top-28 w-[340px] h-[340px] rounded-full border border-[#e9d7ee]/60"
+        />
+
+        <div className="relative w-[90%] max-w-[1320px] mx-auto">
+          {/* Top 2-Column Row: Curved Picture (Left) + Heading Content (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
+
+            {/* LEFT: Picture Area with Curved Arch Halo & Bottom Mist Blur */}
+            <div className="lg:col-span-5 relative">
+              {/* Outer Curved Halo Ribbon behind photo */}
+              <div
+                aria-hidden="true"
+                className="iosh-duration-curve-halo absolute -top-3 -right-4 sm:-right-6 bottom-4 left-3 pointer-events-none"
+              />
+
+              {/* Curved Image Frame */}
+              <div className="iosh-duration-img-frame relative w-full h-[290px] sm:h-[340px] lg:h-[370px] overflow-hidden">
+                {ioshDurationImg ? (
+                  <img
+                    src={ioshDurationImg}
+                    alt="IOSH Managing Safely 3 Days Course Duration"
+                    className="w-full h-full object-cover object-center"
+                  />
+                ) : (
+                  /* Clean 3-Days Calendar Fallback Mockup (Until Real Photo Added) */
+                  <div className="w-full h-full flex flex-col items-center justify-center p-6 pb-16 bg-gradient-to-br from-[#ede7f9] via-[#f4effb] to-[#e4dcf4]">
+                    <div className="relative w-52 sm:w-56 rounded-2xl bg-white shadow-[0_18px_40px_rgba(33,24,89,0.14)] border border-[#e3daf4] overflow-hidden">
+                      {/* Calendar Top Rings */}
+                      <div className="h-7 bg-gradient-to-r from-[#211859] to-[#a62675] flex items-center justify-evenly px-5">
+                        {[0, 1, 2, 3, 4].map((ring) => (
+                          <span
+                            key={ring}
+                            className="w-2.5 h-4 -mt-3 rounded-full bg-white border-2 border-[#211859]"
+                          />
+                        ))}
+                      </div>
+                      {/* Calendar Body */}
+                      <div className="px-5 py-5 text-center space-y-2">
+                        <div className="w-9 h-9 mx-auto rounded-full bg-[#f3effa] flex items-center justify-center text-[#211859]">
+                          <Clock className="w-5 h-5 text-[#a62675]" />
+                        </div>
+                        <p className="text-3xl sm:text-4xl font-black tracking-tight text-[#211859]">
+                          3 DAYS
+                        </p>
+                        <span className="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-[#211859] to-[#a62675] text-[11px] font-bold text-white shadow-sm">
+                          Course Duration
+                        </span>
+                        <div className="w-16 h-[2px] mx-auto bg-[#e3daf4] mt-2" />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Bottom Smooth Fade + Blur Overlay (Melts seamlessly behind cards) */}
+                <div
+                  aria-hidden="true"
+                  className="iosh-duration-bottom-blur pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-32"
+                />
+              </div>
+            </div>
+
+            {/* RIGHT: Badge + Divider + Dots + Bold Heading + Description */}
+            <div className="lg:col-span-7 space-y-5 lg:pl-4 pb-4 lg:pb-12">
+              {/* Top Pill + Thin Line + 3 Decorative Dots */}
+              <div className="flex items-center gap-4">
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#dfd5f2] shadow-sm text-xs font-extrabold text-[#211859] shrink-0">
+                  <ShieldCheck className="w-4 h-4 text-[#a62675]" />
+                  <span>IOSH Managing Safely</span>
+                </span>
+                <span className="h-[1px] flex-1 bg-[#dcd3ef] hidden sm:block" />
+              </div>
+
+              {/* Main Headline */}
+              <div className="space-y-3">
+                <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#211859] leading-[1.15] tracking-tight">
+                  How Long Does the IOSH Managing Safely Course Take?
+                </h2>
+                <div className="w-12 h-1 rounded-full bg-gradient-to-r from-[#a62675] to-[#211859]" />
+              </div>
+
+              {/* Description Paragraph */}
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                The IOSH Managing Safely Course is typically delivered over three days of classroom
+                or equivalent structured learning, depending on the training arrangement.
+              </p>
+            </div>
+          </div>
+
+          {/* Middle Row: 2 Floating White Glass Cards (Bridging Up Into Image Bottom Blur) */}
+          <div className="relative z-20 -mt-6 sm:-mt-10 lg:-mt-14 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {/* Card 1: Flexible Learning */}
+            <article className="iosh-duration-card rounded-2xl p-5 sm:p-6 flex items-center gap-5">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#f3effa] border border-[#e3daf4] flex items-center justify-center shrink-0">
+                <Laptop className="w-6 h-6 sm:w-7 sm:h-7 text-[#211859]" />
+              </div>
+              <span className="w-[1px] self-stretch bg-[#e3daf4] shrink-0" />
+              <div className="space-y-1">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#211859]">
+                  Flexible Learning
+                </h3>
+                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                  With Cognisphere&apos;s online and e-learning options, learners can access flexible
+                  study arrangements while completing the required learning activities and
+                  assessments.
+                </p>
+              </div>
+            </article>
+
+            {/* Card 2: Plan Your Schedule */}
+            <article className="iosh-duration-card rounded-2xl p-5 sm:p-6 flex items-center gap-5">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#fdf2f8] border border-[#f2d6e7] flex items-center justify-center shrink-0">
+                <Calendar className="w-6 h-6 sm:w-7 sm:h-7 text-[#a62675]" />
+              </div>
+              <span className="w-[1px] self-stretch bg-[#e3daf4] shrink-0" />
+              <div className="space-y-1">
+                <h3 className="text-base sm:text-lg font-extrabold text-[#211859]">
+                  Plan Your Schedule
+                </h3>
+                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                  The actual completion schedule may vary depending on the selected learning option,
+                  training timetable and individual study progress.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          {/* Bottom Full-Width Gradient CTA Banner */}
+          <div className="relative z-20 mt-6">
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(
+                  new CustomEvent('open-register-popup', {
+                    detail: { course: 'IOSH Managing Safely', source: 'iosh_duration_advisor' },
+                  })
+                )
+              }
+              className="iosh-duration-cta w-full rounded-2xl px-5 sm:px-7 py-4 flex items-center justify-between gap-4 text-left cursor-pointer group"
+            >
+              <div className="flex items-center gap-4 sm:gap-5">
+                <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+                  <Users className="w-5 h-5 text-white" />
+                </div>
+                <span className="w-[1px] h-7 bg-white/30 shrink-0 hidden sm:block" />
+                <p className="text-xs sm:text-[15px] font-semibold text-white leading-snug">
+                  Contact our course advisors for the latest batch schedules and available learning
+                  arrangements.
+                </p>
+              </div>
+
+              <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/55 flex items-center justify-center text-white shrink-0 group-hover:bg-white group-hover:text-[#211859] transition-colors">
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
 {/* =====================================================================
           ASSESSMENT & CERTIFICATE SECTION (LEFT CERT PREVIEW + RIGHT TAB PANEL)
          ===================================================================== */}
@@ -970,299 +1144,7 @@ export default function Iosh() {
           </div>
         </div>
       )}
-
-      {/* =====================================================================
-         Section 3: COURSE DURATION SECTION
-         ===================================================================== */}
-      <section className="iosh-duration-outer relative w-full py-14 sm:py-20 overflow-hidden border-t border-[#ece7f6]">
-        {/* Subtle Ambient Background Arcs */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-32 top-10 w-[460px] h-[460px] rounded-full border border-[#e3dbf5]/70"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 top-28 w-[340px] h-[340px] rounded-full border border-[#e9d7ee]/60"
-        />
-
-        <div className="relative w-[90%] max-w-[1320px] mx-auto">
-          {/* Top 2-Column Row: Curved Picture (Left) + Heading Content (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
-
-            {/* LEFT: Picture Area with Curved Arch Halo & Bottom Mist Blur */}
-            <div className="lg:col-span-5 relative">
-              {/* Outer Curved Halo Ribbon behind photo */}
-              <div
-                aria-hidden="true"
-                className="iosh-duration-curve-halo absolute -top-3 -right-4 sm:-right-6 bottom-4 left-3 pointer-events-none"
-              />
-
-              {/* Curved Image Frame */}
-              <div className="iosh-duration-img-frame relative w-full h-[290px] sm:h-[340px] lg:h-[370px] overflow-hidden">
-                {ioshDurationImg ? (
-                  <img
-                    src={ioshDurationImg}
-                    alt="IOSH Managing Safely 3 Days Course Duration"
-                    className="w-full h-full object-cover object-center"
-                  />
-                ) : (
-                  /* Clean 3-Days Calendar Fallback Mockup (Until Real Photo Added) */
-                  <div className="w-full h-full flex flex-col items-center justify-center p-6 pb-16 bg-gradient-to-br from-[#ede7f9] via-[#f4effb] to-[#e4dcf4]">
-                    <div className="relative w-52 sm:w-56 rounded-2xl bg-white shadow-[0_18px_40px_rgba(33,24,89,0.14)] border border-[#e3daf4] overflow-hidden">
-                      {/* Calendar Top Rings */}
-                      <div className="h-7 bg-gradient-to-r from-[#211859] to-[#a62675] flex items-center justify-evenly px-5">
-                        {[0, 1, 2, 3, 4].map((ring) => (
-                          <span
-                            key={ring}
-                            className="w-2.5 h-4 -mt-3 rounded-full bg-white border-2 border-[#211859]"
-                          />
-                        ))}
-                      </div>
-                      {/* Calendar Body */}
-                      <div className="px-5 py-5 text-center space-y-2">
-                        <div className="w-9 h-9 mx-auto rounded-full bg-[#f3effa] flex items-center justify-center text-[#211859]">
-                          <Clock className="w-5 h-5 text-[#a62675]" />
-                        </div>
-                        <p className="text-3xl sm:text-4xl font-black tracking-tight text-[#211859]">
-                          3 DAYS
-                        </p>
-                        <span className="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-[#211859] to-[#a62675] text-[11px] font-bold text-white shadow-sm">
-                          Course Duration
-                        </span>
-                        <div className="w-16 h-[2px] mx-auto bg-[#e3daf4] mt-2" />
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Bottom Smooth Fade + Blur Overlay (Melts seamlessly behind cards) */}
-                <div
-                  aria-hidden="true"
-                  className="iosh-duration-bottom-blur pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-32"
-                />
-              </div>
-            </div>
-
-            {/* RIGHT: Badge + Divider + Dots + Bold Heading + Description */}
-            <div className="lg:col-span-7 space-y-5 lg:pl-4 pb-4 lg:pb-12">
-              {/* Top Pill + Thin Line + 3 Decorative Dots */}
-              <div className="flex items-center gap-4">
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#dfd5f2] shadow-sm text-xs font-extrabold text-[#211859] shrink-0">
-                  <ShieldCheck className="w-4 h-4 text-[#a62675]" />
-                  <span>IOSH Managing Safely</span>
-                </span>
-                <span className="h-[1px] flex-1 bg-[#dcd3ef] hidden sm:block" />
-              </div>
-
-              {/* Main Headline */}
-              <div className="space-y-3">
-                <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#211859] leading-[1.15] tracking-tight">
-                  How Long Does the IOSH Managing Safely Course Take?
-                </h2>
-                <div className="w-12 h-1 rounded-full bg-gradient-to-r from-[#a62675] to-[#211859]" />
-              </div>
-
-              {/* Description Paragraph */}
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-                The IOSH Managing Safely Course is typically delivered over three days of classroom
-                or equivalent structured learning, depending on the training arrangement.
-              </p>
-            </div>
-          </div>
-
-          {/* Middle Row: 2 Floating White Glass Cards (Bridging Up Into Image Bottom Blur) */}
-          <div className="relative z-20 -mt-6 sm:-mt-10 lg:-mt-14 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-            {/* Card 1: Flexible Learning */}
-            <article className="iosh-duration-card rounded-2xl p-5 sm:p-6 flex items-center gap-5">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#f3effa] border border-[#e3daf4] flex items-center justify-center shrink-0">
-                <Laptop className="w-6 h-6 sm:w-7 sm:h-7 text-[#211859]" />
-              </div>
-              <span className="w-[1px] self-stretch bg-[#e3daf4] shrink-0" />
-              <div className="space-y-1">
-                <h3 className="text-base sm:text-lg font-extrabold text-[#211859]">
-                  Flexible Learning
-                </h3>
-                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                  With Cognisphere&apos;s online and e-learning options, learners can access flexible
-                  study arrangements while completing the required learning activities and
-                  assessments.
-                </p>
-              </div>
-            </article>
-
-            {/* Card 2: Plan Your Schedule */}
-            <article className="iosh-duration-card rounded-2xl p-5 sm:p-6 flex items-center gap-5">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#fdf2f8] border border-[#f2d6e7] flex items-center justify-center shrink-0">
-                <Calendar className="w-6 h-6 sm:w-7 sm:h-7 text-[#a62675]" />
-              </div>
-              <span className="w-[1px] self-stretch bg-[#e3daf4] shrink-0" />
-              <div className="space-y-1">
-                <h3 className="text-base sm:text-lg font-extrabold text-[#211859]">
-                  Plan Your Schedule
-                </h3>
-                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                  The actual completion schedule may vary depending on the selected learning option,
-                  training timetable and individual study progress.
-                </p>
-              </div>
-            </article>
-          </div>
-
-          {/* Bottom Full-Width Gradient CTA Banner */}
-          <div className="relative z-20 mt-6">
-            <button
-              type="button"
-              onClick={() =>
-                window.dispatchEvent(
-                  new CustomEvent('open-register-popup', {
-                    detail: { course: 'IOSH Managing Safely', source: 'iosh_duration_advisor' },
-                  })
-                )
-              }
-              className="iosh-duration-cta w-full rounded-2xl px-5 sm:px-7 py-4 flex items-center justify-between gap-4 text-left cursor-pointer group"
-            >
-              <div className="flex items-center gap-4 sm:gap-5">
-                <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
-                  <Users className="w-5 h-5 text-white" />
-                </div>
-                <span className="w-[1px] h-7 bg-white/30 shrink-0 hidden sm:block" />
-                <p className="text-xs sm:text-[15px] font-semibold text-white leading-snug">
-                  Contact our course advisors for the latest batch schedules and available learning
-                  arrangements.
-                </p>
-              </div>
-
-              <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/55 flex items-center justify-center text-white shrink-0 group-hover:bg-white group-hover:text-[#211859] transition-colors">
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
-              </span>
-            </button>
-          </div>
-        </div>
-      </section>
       
-
-      {/* =====================================================================
-          SECTION 2: WHO SHOULD TAKE IOSH + ASSESSMENT BLUEPRINT
-         ===================================================================== */}
-      <section className="w-full bg-white py-10 sm:py-14">
-        <div className="w-[90%] max-w-[1400px] mx-auto">
-          <div className="iosh-dark-card rounded-3xl p-6 sm:p-10 lg:p-12 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-
-            <div className="lg:col-span-7 space-y-5">
-              <h2 className="text-2xl sm:text-3xl font-bold text-white leading-snug">
-                Who Should Take IOSH Managing Safely&reg;?
-              </h2>
-              <p className="text-xs sm:text-[15px] text-purple-100/90 leading-relaxed max-w-xl">
-                No prior health and safety qualifications are required. This course is purpose-built
-                for anyone responsible for people, processes, or workspaces:
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                {targetAudience.map((role) => (
-                  <div key={role} className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-white">
-                    <CheckCircle2 className="w-4 h-4 text-[#E0B04A] shrink-0" />
-                    <span>{role}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="iosh-blueprint-box rounded-2xl p-5 sm:p-6 space-y-4">
-                <div className="flex items-center gap-3.5 pb-3 border-b border-white/10">
-                  <div className="w-11 h-11 rounded-xl bg-[#a62675]/30 border border-[#a62675]/60 text-[#E0B04A] flex items-center justify-center shrink-0">
-                    <GraduationCap className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-[10.5px] font-bold uppercase tracking-widest text-purple-200/80">
-                      ASSESSMENT BLUEPRINT
-                    </p>
-                    <h3 className="text-base sm:text-lg font-bold text-white">
-                      2-Part Practical Evaluation
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="space-y-2.5 text-xs sm:text-[13.5px]">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-purple-100/85">1. Knowledge Assessment (30 Qs):</span>
-                    <span className="font-bold text-emerald-400 shrink-0">45 Mins (60% Pass)</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-purple-100/85">2. Workplace Risk Project:</span>
-                    <span className="font-bold text-emerald-400 shrink-0">2-Week Window</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 pt-1 border-t border-white/10">
-                    <span className="text-purple-100/85">Certificate Validity:</span>
-                    <span className="font-bold text-amber-300 shrink-0">Lifetime (3-Yr Refresher Rec.)</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          OPTIONAL IMAGE SLOTS + ENROLL CTA
-         ===================================================================== */}
-      {/* <section className="w-full bg-white py-12 sm:py-14 border-t border-[#ece7f6]">
-        <div className="w-[90%] max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-            <div className="iosh-feature-card rounded-2xl p-3 flex flex-col items-center justify-center text-center aspect-square">
-              {ioshBadgeImg ? (
-                <img src={ioshBadgeImg} alt="IOSH Approved Training Provider 5331" className="w-full h-full object-contain rounded-xl" />
-              ) : (
-                <div className="w-full h-full border-2 border-dashed border-[#dcd3ef] rounded-xl bg-[#faf9fd] flex flex-col items-center justify-center p-3">
-                  <Award className="w-8 h-8 text-[#E0B04A] mb-1.5" />
-                  <p className="text-xs font-bold text-[#211859]">IOSH Badge Slot</p>
-                  <span className="text-[10px] text-[#a62675] mt-0.5">ioshBadgeImg</span>
-                </div>
-              )}
-            </div>
-
-            <div className="iosh-feature-card rounded-2xl p-3 flex flex-col items-center justify-center text-center aspect-square">
-              {ioshCertImg ? (
-                <img src={ioshCertImg} alt="IOSH Managing Safely Sample Certificate" className="w-full h-full object-contain rounded-xl" />
-              ) : (
-                <div className="w-full h-full border-2 border-dashed border-[#dcd3ef] rounded-xl bg-[#faf9fd] flex flex-col items-center justify-center p-3">
-                  <ImageIcon className="w-8 h-8 text-[#a62675]/75 mb-1.5" />
-                  <p className="text-xs font-bold text-[#211859]">Certificate Slot</p>
-                  <span className="text-[10px] text-[#a62675] mt-0.5">ioshCertImg</span>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f3effa] border border-[#e2daf3] text-xs font-bold text-[#a62675]">
-              <Laptop className="w-3.5 h-3.5" />
-              IOSH Approved Training Provider &bull; Centre 5331
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#211859]">
-              Ready to Book Your IOSH Managing Safely&reg; Course?
-            </h2>
-            <p className="text-sm text-slate-600 leading-relaxed max-w-xl">
-              Join our upcoming live online batches with expert IOSH tutors, digital study packs,
-              and full project assessment guidance across UAE, GCC &amp; India.
-            </p>
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={handleBookCourse}
-                className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold gap-2 cursor-pointer"
-              >
-                <span>Book IOSH Course</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </section> */}
-
 {/* =====================================================================
       SECTION 4: 60-SECOND SAFETY READINESS QUIZ (5 QUESTIONS)
     ===================================================================== */}
@@ -1511,11 +1393,87 @@ export default function Iosh() {
           </div>
         </div>
       </section>
+
+      {/* =====================================================================
+          HOW CAN IOSH MANAGING SAFELY COURSE SUPPORT YOUR CAREER?
+         ===================================================================== */}
+         
+      <section className="iosh-career-outer w-full py-10 sm:py-15 border-t border-[#ece7f6]">
+         <p className="text-[11px] sm:text-xs mb-12 text-center font-extrabold uppercase tracking-[0.18em] text-[#a62675]">
+              Career Benefits of IOSH Managing Safely Course
+          </p>
+        <div className="w-[90%] max-w-[1320px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+            {/* LEFT COLUMN: Heading + 2 Paragraphs + Important Notice Card */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="flex items-start gap-4">
+                <span className="w-1.5 h-16 sm:h-20 rounded-full bg-gradient-to-b from-[#211859] to-[#a62675] shrink-0 mt-1" />
+                <h2 className="text-2xl sm:text-4xl font-extrabold text-[#211859] leading-[1.18] tracking-tight">
+                  How Can IOSH Managing Safely Course Support Your Career?
+                </h2>
+              </div>
+
+              <div className="space-y-4 text-sm sm:text-[15.5px] text-slate-600 leading-relaxed pl-0 sm:pl-5">
+                <p>
+                  Workplace health and safety knowledge is valuable across industries where
+                  managers and supervisors oversee employees, equipment and operational activities.
+                </p>
+                <p>
+                  Completing the IOSH Managing Safely Course can strengthen your professional
+                  understanding of safety management and help you demonstrate awareness of
+                  workplace risk control.
+                </p>
+              </div>
+
+              {/* Important Disclaimer Callout Card */}
+              <div className="sm:ml-5 rounded-2xl bg-white border border-[#e6dff5] border-l-4 border-l-[#a62675] shadow-[0_10px_28px_rgba(33,24,89,0.05)] p-4 sm:p-5 flex items-start gap-3.5">
+                <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0 mt-0.5">
+                  <AlertTriangle className="w-4 h-4 text-amber-600" />
+                </div>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <span className="font-extrabold text-[#211859]">Important:</span> IOSH Managing
+                  Safely is primarily a safety management awareness and skills programme. It does
+                  not automatically qualify someone as a competent or professionally certified
+                  Safety Officer.
+                </p>
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN: White Card Stage + 8 Role Cards */}
+            <div className="lg:col-span-6">
+              <div className="iosh-career-panel rounded-3xl p-6 sm:p-8">
+                <p className="text-sm sm:text-base font-extrabold text-[#211859] leading-snug pb-5 mb-5 border-b border-[#ece7f6]">
+                  It can be a valuable addition to the professional development of:
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {careerSupportRoles.map((role, idx) => (
+                    <div
+                      key={idx}
+                      className="iosh-career-role-card rounded-2xl px-4 py-3.5 flex items-center gap-3 group"
+                    >
+                      <span className="w-8 h-8 rounded-xl bg-white border border-[#e3daf4] group-hover:border-[#a62675]/40 flex items-center justify-center shrink-0 shadow-xs transition-colors">
+                        <CheckCircle2 className="w-4 h-4 text-[#a62675]" />
+                      </span>
+                      <span className="text-xs sm:text-sm font-bold text-[#211859] leading-snug">
+                        {role}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
       
       {/* =====================================================================
           SECTION 5: CHOOSE YOUR PREFERRED STUDY FORMAT (3 CARDS)
          ===================================================================== */}
-      <section className="w-full bg-[#f8f7fc] py-14 sm:py-18 border-t border-[#ece7f6]">
+      <section id="learning-options" className="w-full scroll-mt-28  bg-[#f8f7fc] py-14 sm:py-18 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto">
 
           {/* Heading */}
@@ -1769,81 +1727,6 @@ export default function Iosh() {
             </div>
           </div>
 
-        </div>
-      </section>
-
-      {/* =====================================================================
-          HOW CAN IOSH MANAGING SAFELY COURSE SUPPORT YOUR CAREER?
-         ===================================================================== */}
-         
-      <section className="iosh-career-outer w-full py-10 sm:py-15 border-t border-[#ece7f6]">
-         <p className="text-[11px] sm:text-xs mb-12 text-center font-extrabold uppercase tracking-[0.18em] text-[#a62675]">
-              Career Benefits of IOSH Managing Safely Course
-          </p>
-        <div className="w-[90%] max-w-[1320px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-
-            {/* LEFT COLUMN: Heading + 2 Paragraphs + Important Notice Card */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="flex items-start gap-4">
-                <span className="w-1.5 h-16 sm:h-20 rounded-full bg-gradient-to-b from-[#211859] to-[#a62675] shrink-0 mt-1" />
-                <h2 className="text-2xl sm:text-4xl font-extrabold text-[#211859] leading-[1.18] tracking-tight">
-                  How Can IOSH Managing Safely Course Support Your Career?
-                </h2>
-              </div>
-
-              <div className="space-y-4 text-sm sm:text-[15.5px] text-slate-600 leading-relaxed pl-0 sm:pl-5">
-                <p>
-                  Workplace health and safety knowledge is valuable across industries where
-                  managers and supervisors oversee employees, equipment and operational activities.
-                </p>
-                <p>
-                  Completing the IOSH Managing Safely Course can strengthen your professional
-                  understanding of safety management and help you demonstrate awareness of
-                  workplace risk control.
-                </p>
-              </div>
-
-              {/* Important Disclaimer Callout Card */}
-              <div className="sm:ml-5 rounded-2xl bg-white border border-[#e6dff5] border-l-4 border-l-[#a62675] shadow-[0_10px_28px_rgba(33,24,89,0.05)] p-4 sm:p-5 flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0 mt-0.5">
-                  <AlertTriangle className="w-4 h-4 text-amber-600" />
-                </div>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  <span className="font-extrabold text-[#211859]">Important:</span> IOSH Managing
-                  Safely is primarily a safety management awareness and skills programme. It does
-                  not automatically qualify someone as a competent or professionally certified
-                  Safety Officer.
-                </p>
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN: White Card Stage + 8 Role Cards */}
-            <div className="lg:col-span-6">
-              <div className="iosh-career-panel rounded-3xl p-6 sm:p-8">
-                <p className="text-sm sm:text-base font-extrabold text-[#211859] leading-snug pb-5 mb-5 border-b border-[#ece7f6]">
-                  It can be a valuable addition to the professional development of:
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {careerSupportRoles.map((role, idx) => (
-                    <div
-                      key={idx}
-                      className="iosh-career-role-card rounded-2xl px-4 py-3.5 flex items-center gap-3 group"
-                    >
-                      <span className="w-8 h-8 rounded-xl bg-white border border-[#e3daf4] group-hover:border-[#a62675]/40 flex items-center justify-center shrink-0 shadow-xs transition-colors">
-                        <CheckCircle2 className="w-4 h-4 text-[#a62675]" />
-                      </span>
-                      <span className="text-xs sm:text-sm font-bold text-[#211859] leading-snug">
-                        {role}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-          </div>
         </div>
       </section>
       
