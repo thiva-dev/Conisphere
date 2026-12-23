@@ -5,7 +5,7 @@ import {
   Clock, Compass, ArrowLeft, ArrowRight, ChevronRight, Image as ImageIcon,
   Award, Laptop, Calendar,ShieldCheck,HelpCircle, Star, AlertTriangle, TrendingUp, RotateCcw, Sparkles, XCircle,
   Check,Infinity as InfinityIcon, ChevronUp ,Video, Users, PlayCircle, 
-  ChevronDown, BookOpen, Plus, X,EmiratiDirham
+  ChevronDown, BookOpen, Plus, X,EmiratiDirham 
 } from 'lucide-react';
 import { fetchPublicBatches } from '../api';
 import Breadcrumbs from '../Components/Breadcrumbs';
@@ -29,17 +29,16 @@ const WHATSAPP_MSG = 'Hi Cognisphere MC, I would like to know more about the IOS
 // 1. Section 1 Cards (Top 4 + Extra 3 View More)
 
 const ioshQuickNav = [
-  { id: 'iosh-why', label: 'Why Cognisphere' },
-  { id: 'iosh-audience', label: 'Who Should Attend' },
-  { id: 'iosh-modules', label: 'Course Syllabus' },
-  { id: 'iosh-roi', label: 'ROI & Risk Tool' },
-  { id: 'iosh-formats', label: 'Study Formats' },
-  { id: 'iosh-upcoming-batches', label: 'Upcoming Batches' },
-  { id: 'iosh-duration', label: 'Course Duration' },
-  { id: 'iosh-assessment', label: 'Assessment & Certificate' },
-  { id: 'iosh-quiz', label: 'Readiness Quiz' },
-  { id: 'iosh-career', label: 'Career Support' },
-  { id: 'iosh-faq', label: 'FAQs' },
+  { id: 'iosh-modules', label: 'Course Syllabus', icon: BookOpen },
+  { id: 'iosh-duration', label: 'Course Duration', icon: Clock },
+  { id: 'iosh-assessment', label: 'Assessment & Certificate', icon: Award },
+  { id: 'iosh-quiz', label: '60s Quiz', icon: ClipboardCheck },
+  { id: 'iosh-career', label: 'Career Support', icon: TrendingUp },
+  { id: 'iosh-formats', label: 'Study Formats', icon: Laptop },
+  { id: 'iosh-upcoming-batches', label: 'Upcoming Batches', icon: Calendar },
+  { id: 'iosh-why', label: 'Why Cognisphere', icon: ShieldCheck },
+  { id: 'iosh-review', label: 'Review & videos', icon: Star },
+  { id: 'iosh-faq', label: 'FAQs', icon: HelpCircle },
 ];
 
 const whyIoshCards = [
@@ -511,7 +510,7 @@ export default function Iosh() {
             <div className="lg:col-span-7 space-y-5">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] sm:text-xs font-semibold tracking-wide text-purple-100">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                <span>Updated 2026 Curriculum &bull; Globally Recognized Qualification</span>
+                <span>IOSH Managing Safely - Version 5.0</span>
               </span>
 
               <h1 className="block iosh-hero-fade-text text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.12] tracking-tight text-white">
@@ -525,10 +524,10 @@ export default function Iosh() {
               {/* 3 Hero Buttons: Upcoming Batches | Enroll | WhatsApp Icon Only */}
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <a
-                  href="#learning-options"
+                  href="#iosh-upcoming-batches"
                   onClick={(e) => {
                     e.preventDefault();
-                    document.getElementById('learning-options')?.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('iosh-upcoming-batches')?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#211859] hover:bg-amber-300 text-xs sm:text-sm font-bold tracking-wide shadow-lg transition-colors"
                 >
@@ -644,27 +643,39 @@ export default function Iosh() {
         </div>
       </div>
 
-      {/* =====================================================================
-          SINGLE-ROW QUICK SECTION NAVIGATION (NO TITLE — DIRECT UNDER HERO)
+     {/* =====================================================================
+          SINGLE-ROW QUICK SECTION NAVIGATION DOCK (ICON + PILL UI)
          ===================================================================== */}
-      <nav aria-label="IOSH Page Sections" className="iosh-quick-nav-wrap w-full">
-        <div className="w-[92%] max-w-[1400px] mx-auto py-3">
-          <div className="iosh-quick-nav-scroll flex flex-nowrap items-center justify-start xl:justify-center gap-2 overflow-x-auto">
-            {ioshQuickNav.map((item) => {
-              const isActive = activeQuickNav === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleQuickNavClick(item.id)}
-                  className={`iosh-quick-nav-item px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer ${
-                    isActive ? 'is-active' : ''
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+      <nav aria-label="IOSH Page Sections" className="iosh-quick-nav-wrap w-full py-5">
+        <div className="w-[94%] max-w-[1400px] mx-auto">
+          <div className="iosh-quick-nav-dock rounded-2xl p-1.5 sm:p-4">
+            <div className="iosh-quick-nav-scroll flex flex-nowrap items-center justify-start 2xl:justify-center gap-1.5 overflow-x-auto scroll-smooth">
+              {ioshQuickNav.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeQuickNav === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleQuickNavClick(item.id)}
+                    className={`iosh-quick-nav-item inline-flex items-center gap-2 px-3 py-2 rounded-xl text-[11.5px] sm:text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer ${
+                      isActive ? 'is-active' : ''
+                    }`}
+                  >
+                    <span
+                      className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                        isActive
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[#f3effa] text-[#a62675]'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                    </span>
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </nav>
@@ -672,7 +683,7 @@ export default function Iosh() {
       {/* =====================================================================
           SECTION 1: INTERACTIVE CURRICULUM — EXPLORE ALL 7 CORE MODULES
          ===================================================================== */}
-      <section className="w-full bg-[#f8f7fc] py-12 sm:py-16 border-t border-[#ece7f6]">
+      <section id="iosh-modules" className="w-full bg-[#f8f7fc] py-12 sm:py-16 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto">
 
           <div className="text-center max-w-3xl mx-auto mb-10">
@@ -800,7 +811,7 @@ export default function Iosh() {
       {/* =====================================================================
          Section 3: COURSE DURATION SECTION
          ===================================================================== */}
-      <section className="iosh-duration-outer relative w-full py-14 sm:py-20 overflow-hidden border-t border-[#ece7f6]">
+      <section id= "iosh-duration" className="iosh-duration-outer relative w-full py-14 sm:py-20 overflow-hidden border-t border-[#ece7f6]">
         {/* Subtle Ambient Background Arcs */}
         <div
           aria-hidden="true"
@@ -966,10 +977,11 @@ export default function Iosh() {
         </div>
       </section>
 
+
 {/* =====================================================================
           ASSESSMENT & CERTIFICATE SECTION (LEFT CERT PREVIEW + RIGHT TAB PANEL)
          ===================================================================== */}
-      <section className="w-full py-14 sm:py-18 bg-[#faf9fd] border-t border-[#ece7f6]">
+      <section id="iosh-assessment" className="w-full py-14 sm:py-18 bg-[#faf9fd] border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1320px] mx-auto space-y-8">
 
           {/* Top Left-Aligned Heading & Description */}
@@ -1212,11 +1224,11 @@ export default function Iosh() {
           </div>
         </div>
       )}
-      
+     
 {/* =====================================================================
       SECTION 4: 60-SECOND SAFETY READINESS QUIZ (5 QUESTIONS)
     ===================================================================== */}
-      <section className="w-full py-14 sm:py-14 bg-[#faf9fd] border-t border-[#ece7f6]">
+      <section id="iosh-quiz" className="w-full py-14 sm:py-14 bg-[#faf9fd] border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[920px] mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] mb-14 leading-tight tracking-tight">
               Why Choose Cognisphere for IOSH Managing Safely Training?
@@ -1461,12 +1473,12 @@ export default function Iosh() {
           </div>
         </div>
       </section>
-
+ 
       {/* =====================================================================
           HOW CAN IOSH MANAGING SAFELY COURSE SUPPORT YOUR CAREER?
          ===================================================================== */}
          
-      <section className="iosh-career-outer w-full py-10 sm:py-15 border-t border-[#ece7f6]">
+      <section id="iosh-career" className="iosh-career-outer w-full py-10 sm:py-15 border-t border-[#ece7f6]">
          <p className="text-[11px] sm:text-xs mb-12 text-center font-extrabold uppercase tracking-[0.18em] text-[#a62675]">
               Career Benefits of IOSH Managing Safely Course
           </p>
@@ -1537,11 +1549,11 @@ export default function Iosh() {
         </div>
       </section>
 
-      
+  
       {/* =====================================================================
-          SECTION 5: CHOOSE YOUR PREFERRED STUDY FORMAT (3 CARDS)
+          SECTION 5: CHOOSE YOUR PREFERRED STUDY FORMAT (2 CARDS)
          ===================================================================== */}
-      <section id="learning-options" className="w-full scroll-mt-28  bg-[#f8f7fc] py-14 sm:py-18 border-t border-[#ece7f6]">
+      <section id="iosh-formats" className="w-full scroll-mt-28  bg-[#f8f7fc] py-14 sm:py-18 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto">
 
           {/* Heading */}
@@ -1644,11 +1656,13 @@ export default function Iosh() {
             })}
           </div>
         </div>
-      </section>      
+      </section>     
+
+  
       {/* =====================================================================
           SECTION 6: UPCOMING 2026–2027 BATCHES (LIVE DB SYNCED!)
          ===================================================================== */}
-      <section id="iosh-upcoming-batches" className="iosh-batches-outer w-full py-14 sm:py-18 border-t border-[#ece7f6]">
+      <section  id="iosh-upcoming-batches" className="iosh-batches-outer w-full py-14 sm:py-18 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto space-y-8">
 
           {/* Top Bar: Left Heading + Right 3-Tab Filter */}
@@ -1797,11 +1811,11 @@ export default function Iosh() {
 
         </div>
       </section>
-      
+     
       {/* =====================================================================
-          SECTION 2: WHY CHOOSE COGNISPHERE FOR IOSH MANAGING SAFELY
+          SECTION 7: WHY CHOOSE COGNISPHERE FOR IOSH MANAGING SAFELY
          ===================================================================== */}
-      <section className="w-full py-14 sm:py-18 bg-[#faf9fd]">
+      <section id="iosh-why" className="w-full py-14 sm:py-18 bg-[#faf9fd]">
         <div className="w-[90%] max-w-[1400px] mx-auto">
 
           {/* Heading & Intro Paragraphs */}
@@ -1910,15 +1924,20 @@ export default function Iosh() {
 
         </div>
       </section>
+
+
 {/* =====================================================================
           SECTION 7: VIDEO TESTIMONIALS & GOOGLE REVIEWS
          ===================================================================== */}
-      <ReviewsAndFeedback />
+      <section id="iosh-review">
+        <ReviewsAndFeedback />
+      </section>
+     
 
   {/*  =====================================================================
          SECTION 8: Frequently Questions section
     ===================================================================== */}
-          <section className="faq-stage-bg w-full py-6 sm:py-8 border-t border-[#ece7f6]">
+          <section id="iosh-faq" className="faq-stage-bg w-full py-6 sm:py-8 border-t border-[#ece7f6]">
             {/* Subtle Top-Left & Top-Right Dotted Pattern */}
             <div className="faq-dots-pattern hidden md:block absolute top-8 left-8 w-40 h-30 pointer-events-none" aria-hidden="true" />
             <div className="faq-dots-pattern hidden md:block absolute top-8 right-8 w-40 h-30 pointer-events-none" aria-hidden="true" />
