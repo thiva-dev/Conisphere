@@ -20,8 +20,7 @@ const ioshOnlineBatchImg = '/IOSH/Online.png';
 const ioshELearningBatchImg = '/IOSH/E-Learning.png'; 
 const faqBannerImg = '/Course/Dubai-Nebosh.png'; 
 const ioshDurationImg = '/IOSH/Cource-Duration.png';
-const ioshCertImg = ''; // <-- Sample IOSH Certificate Image Slot (e.g. '/Course/iosh-certificate.webp')
-
+const ioshCertImg = '/IOSH/certificate.jpeg'; // <-- Sample IOSH Certificate Image Slot
 
 const WHATSAPP_NUMBER = '971523764712';
 const WHATSAPP_MSG = 'Hi Cognisphere MC, I would like to know more about the IOSH Managing Safely Course.';
