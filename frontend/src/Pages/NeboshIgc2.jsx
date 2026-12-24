@@ -138,13 +138,13 @@ const whoCanEnroll = [
 ];
 
 const courseLocations = [
-  { name: 'NEBOSH Course in Dubai', slug: 'dubai' },
-  { name: 'NEBOSH Course in Abu Dhabi', slug: 'abu-dhabi' },
-  { name: 'NEBOSH Course in Ajman', slug: 'Ajman' },
-  { name: 'NEBOSH Course in Fujairah', slug: 'Fujairah' },
-  { name: 'NEBOSH Course in Ras AI Khaimah', slug: 'Ras AI Khaimah' },
-  { name: 'NEBOSH Course in Sharjah', slug: 'Sharjah' },
-  { name: 'NEBOSH Course in Umm Al Quwain', slug: 'Umm Al Quwain' },
+  { name: 'NEBOSH Course in Dubai', slug: 'dubai', path:'/nebosh-course-dubai'},
+  { name: 'NEBOSH Course in Abu Dhabi', slug: 'abu-dhabi', path:'/nebosh-course-abu-dhabi' },
+  { name: 'NEBOSH Course in Ajman', slug: 'Ajman', path:"/nebosh-course-ajman" },
+  { name: 'NEBOSH Course in Fujairah', slug: 'Fujairah', path:"/nebosh-course-fujairah" },
+  { name: 'NEBOSH Course in Ras Al Khaimah', slug: 'Ras AI Khaimah', path:"/nebosh-course-rak" },
+  { name: 'NEBOSH Course in Sharjah', slug: 'Sharjah', path:"/nebosh-course-sharjah" },
+  { name: 'NEBOSH Course in Umm Al Quwain', slug: 'Umm Al Quwain', path:"/nebosh-course-umm-al-quwain" },
 ];
 
 const regionTabs = ['All', 'UAE'];
@@ -914,11 +914,11 @@ export default function NeboshIgc2() {
 
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] text-center mb-6">
-              Find NEBOSH Courses in Your Preferred Location
+              Find NEBOSH Courses in Your Preferred Location in the UAE
             </h2>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               {courseLocations.map((loc) => (
-                <Link key={loc.slug} to={`/locations/${loc.slug}`} className="igc-enroll-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#211859] hover:text-[#a62675]">
+                <Link key={loc.slug} to={loc.path} className="igc-enroll-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#211859] hover:text-[#a62675]">
                   <MapPin className="w-3.5 h-3.5 text-[#a62675]" />
                   <span>{loc.name}</span>
                 </Link>

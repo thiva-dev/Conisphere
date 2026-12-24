@@ -62,7 +62,7 @@ const branchOffices = [
     label: 'UAE - Dubai',
     short: 'Dubai',
     address: 'Ground Floor, Giovanni Boutique Suites – Roma – Dubai Sports City – Dubai – United Arab Emirates.',
-    phones: ['+971504607383'],
+    phones: ['+971523764712'],
     mapQuery: 'Giovanni Boutique Suites Dubai Sports City Dubai',
   },
   {
@@ -222,6 +222,7 @@ export default function Footer() {
                     >
                       <Link
                         to={item.to}
+                        data-bc-reset="true"
                         className={`footer-link-item inline-flex items-center gap-1.5 text-[13px] font-medium text-[#211859]/85 ${
                           isActiveCourse ? '!text-[#fcd34d] font-bold' : ''
                         }`}
@@ -245,8 +246,11 @@ export default function Footer() {
                       <li key={`${activeQuickCourseObj.label}-${city.slug}`}>
                         <Link
                           to={`${activeQuickCourseObj.cityPathPrefix}${city.slug}`}
+                          data-bc-label={city.name}
+                          data-bc-parent={activeQuickCourseObj.label}
+                          data-bc-parent-to={activeQuickCourseObj.to}
                           className="footer-link-item inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#211859]/85"
-                        >
+                          >
                           <MapPin className="w-3 h-3 text-[#a62675] shrink-0" />
                           <span>{city.name}</span>
                         </Link>
@@ -342,11 +346,13 @@ export default function Footer() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {presenceData[regionTab].map((loc) => (
-                  <a
-                    key={loc.name}
-                    href={loc.href}
-                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#faf9fd] border border-[#ece7f6] text-xs font-medium text-[#211859] no-underline cursor-pointer transition-all hover:bg-[#f3effa] hover:border-[#a62675] hover:text-[#a62675]"
-                  >
+              <a
+                key={loc.name}
+                href={loc.href}
+                data-bc-label={loc.name}
+                data-bc-parent={regionTab}
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#faf9fd] border border-[#ece7f6] text-xs font-medium text-[#211859] no-underline cursor-pointer transition-all hover:bg-[#f3effa] hover:border-[#a62675] hover:text-[#a62675]"
+              >
                     <MapPin className="w-3 h-3 text-[#a62675] shrink-0" />
                     <span className="truncate">{loc.name}</span>
                   </a>

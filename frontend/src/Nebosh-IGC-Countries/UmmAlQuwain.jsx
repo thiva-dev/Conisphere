@@ -531,7 +531,7 @@ const [yearFilter, setYearFilter] = useState('All');
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <p className="text-xl font-extrabold text-[#211859] leading-tight">4.6/5</p>
+                <p className="text-xl font-extrabold text-[#211859] leading-tight">4.8/5</p>
                 <div className="flex items-center">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-3 h-3 fill-[#E0B04A] text-[#E0B04A]" />
@@ -842,7 +842,7 @@ const [yearFilter, setYearFilter] = useState('All');
 
               <div className="lg:col-span-6 space-y-2.5">
                 <h3 className="text-xl font-bold text-[#211859]">
-                  What Makes Our UAE Classroom Training Different?
+                  What Makes Our Umm Al Quwain Classroom Training Different?
                 </h3>
                 {offlineTrainingFeatures.map((feat) => (
                   <div key={feat} className="online-feature-pill rounded-xl px-4 py-2.5 flex items-center gap-3">
@@ -1505,7 +1505,7 @@ const [yearFilter, setYearFilter] = useState('All');
         
                   <div>
                     <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] text-center mb-6">
-                      Find NEBOSH Courses in Your Preferred Location
+                      Find NEBOSH Courses in Your Preferred Location in the UAE
                     </h2>
                     <div className="flex flex-wrap items-center justify-center gap-2.5">
                       {courseLocations.map((loc) => (
@@ -1760,7 +1760,7 @@ const [yearFilter, setYearFilter] = useState('All');
                           Starting your NEBOSH International General Certificate (IGC) journey is easier with the right guidance. At <strong>Cognisphere Management and Consultancy</strong>, we provide dedicated learner support throughout every stage of your training journey, from your initial course enquiry and registration to expert-led training, mock tests for examination preparation, and certification guidance.
                         </p>
                         <p className="text-sm text-black leading-relaxed">
-                          Our structured approach ensures you understand each step, stay on track with your learning, and receive the academic assistance you need to work towards your NEBOSH IGC qualification.
+                          Our structured approach ensures you understand each step, stay on track with your learning, and receive the academic assistance you need to work towards your NEBOSH IGC qualification in Umm Al Quwain.
                         </p>
                       </div>
         
@@ -1779,7 +1779,7 @@ const [yearFilter, setYearFilter] = useState('All');
                   {/* Register Section: 30% Left Poster + 70% Right Form (With Subtitle Header!) */}
                   <div ref={registerSectionRef} id="nebosh-register" className="scroll-mt-28 pt-6 border-t border-[#ece7f6]">
                     <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] text-center mb-7">
-                      Register NEBOSH IGC Course &amp; Exam
+                      Register NEBOSH IGC Course and Examination
                     </h2>
         
                     <div className="flex flex-col lg:flex-row gap-6 items-stretch">

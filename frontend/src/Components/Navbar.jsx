@@ -143,13 +143,13 @@ const locationHubs = [
     label: 'UAE',
     rightHeading: 'UAE Training Centres (7 Cities)',
     cities: [
-      { label: 'Dubai', path: '/nebosh-course-dubai' },
-      { label: 'Abu Dhabi', path: '/nebosh-course-abu-dhabi' },
-      { label: 'Ajman', path: '/nebosh-course-ajman' },
-      { label: 'Fujairah', path: '/nebosh-course-fujairah' },
-      { label: 'Ras Al Khaimah', path: '/nebosh-course-rak' },
-      { label: 'Sharjah', path: '/nebosh-course-sharjah' },
-      { label: 'Umm Al Quwain', path: '/nebosh-course-umm-al-quwain' },
+      { label: 'Dubai', path: '' },
+      { label: 'Abu Dhabi', path: '' },
+      { label: 'Ajman', path: '' },
+      { label: 'Fujairah', path: '' },
+      { label: 'Ras Al Khaimah', path: '' },
+      { label: 'Sharjah', path: '' },
+      { label: 'Umm Al Quwain', path: '' },
     ],
   },
   {
@@ -469,6 +469,8 @@ function Navbar() {
                               <Link
                                 key={item.path}
                                 to={item.path}
+                                data-bc-label={item.label}
+                                data-bc-reset="true"
                                 onClick={closeAll}
                                 onMouseEnter={() =>
                                   setHoveredCourseItem(item.showUaeLocations ? item.label : null)
@@ -516,11 +518,14 @@ function Navbar() {
                             <div className="grid grid-cols-2 gap-2.5">
                               {courseUaeCities.map((city) => (
                                 <Link
-                                  key={`${activeHoveredCourse.label}-${city.slug}`}
-                                  to={`${activeHoveredCourse.cityPathPrefix}${city.slug}`}
-                                  onClick={closeAll}
-                                  className="mega-course-link rounded-lg px-3 py-2 flex items-center justify-between text-[13px] font-semibold text-purple-100 hover:text-amber-300 group"
-                                >
+                              key={`${activeHoveredCourse.label}-${city.slug}`}
+                              to={`${activeHoveredCourse.cityPathPrefix}${city.slug}`}
+                              data-bc-label={city.label}
+                              data-bc-parent={activeHoveredCourse.label}
+                              data-bc-parent-to={activeHoveredCourse.path}
+                              onClick={closeAll}
+                              className="mega-course-link rounded-lg px-3 py-2 flex items-center justify-between text-[13px] font-semibold text-purple-100 hover:text-amber-300 group"
+                            >
                                   <span className="inline-flex items-center gap-2 min-w-0">
                                     <MapPin className="w-3.5 h-3.5 text-[#a62675] shrink-0" />
                                     <span className="truncate">{city.label}</span>
@@ -626,6 +631,8 @@ function Navbar() {
                       <Link
                         key={city.path}
                         to={city.path}
+                        data-bc-label={city.label}
+                        data-bc-parent={activeLocationObj.label}
                         onClick={closeAll}
                         className="mega-course-link rounded-lg px-3 py-2 flex items-center justify-between text-[13px] font-semibold text-purple-100 hover:text-amber-300 group"
                       >
@@ -667,6 +674,7 @@ function Navbar() {
                             <Link
                               to={item.path}
                               onClick={closeAll}
+                              data-bc-reset="true"
                               className="flex items-center justify-between gap-2 text-[12.5px] font-medium text-purple-100 hover:text-amber-300 py-1 transition-colors group"
                             >
                               <span className="inline-flex items-center gap-1.5">
@@ -876,6 +884,7 @@ function Navbar() {
             <div key={menu}>
               <button
                 type="button"
+                data-bc-reset="true"
                 onClick={() => setMobileAccordion(mobileAccordion === menu ? null : menu)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-semibold cursor-pointer ${
                   mobileAccordion === menu ? 'bg-[#f3effa] text-[#a62675]' : 'text-[#211859]'
@@ -888,7 +897,7 @@ function Navbar() {
               {mobileAccordion === menu && (
                 <div className="pl-4 py-1 space-y-1 border-l-2 border-[#a62675] ml-3 my-1">
                   {simpleMegaMenus[menu].groups.flatMap((g) => g.items).map((item) => (
-                    <Link key={item.path} to={item.path} onClick={closeAll} className="block px-3 py-1.5 text-sm text-slate-700 hover:text-[#a62675]">
+                    <Link key={item.path} to={item.path} data-bc-reset="true" onClick={closeAll} className="block px-3 py-1.5 text-sm text-slate-700 hover:text-[#a62675]">
                       {item.label}
                     </Link>
                   ))}
@@ -897,10 +906,10 @@ function Navbar() {
             </div>
           ))}
 
-          <Link to="/about" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">
+          <Link to="/about" data-bc-reset="true" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">
             About
           </Link>
-          <Link to="/blogs" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">
+          <Link to="/blogs" data-bc-reset="true" onClick={closeAll} className="block px-3.5 py-2.5 rounded-xl font-semibold text-[#211859] hover:bg-[#f3effa]">
             Blogs
           </Link>
         </div>

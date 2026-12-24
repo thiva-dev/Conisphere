@@ -1,86 +1,223 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Home, ChevronRight } from 'lucide-react';
 
-const labelMap = {
-  jobs: 'Jobs',
-  about: 'About Us',
-  blogs: 'Blogs',
-  contact: 'Contact Us',
-  payment: 'Pay Course Fees',
-  'upcoming-batches': 'Upcoming Batches',
-  courses: 'Courses',
-  locations: 'Locations',
-  'corporate-trainings': 'Corporate Trainings',
-  services: 'Services',
-  policies: 'Policies',
-  'nebosh-igc': 'NEBOSH IGC',
-  'nebosh-hsw': 'NEBOSH HSW',
-  'osha-30-general': 'OSHA 30hrs General Industry',
-  'osha-10-general': 'OSHA 10hrs General Industry',
-  'osha-30-construction': 'OSHA 30hrs Construction Industry',
-  'osha-10-construction': 'OSHA 10hrs Construction Industry',
-  'iosh-managing-safely': 'IOSH Managing Safely',
-  'highfield-l3-iadt': 'Delivering Training – IADT',
-  'abu-dhabi': 'Abu Dhabi',
+const STORAGE_KEY = 'cg_breadcrumb_trail_v1';
+
+// Clean fallback labels when someone opens a URL directly from Google / Bookmarks
+const ROUTE_META = {
+  '/nebosh-igc': { label: 'NEBOSH IGC', parent: null },
+  '/nebosh-igc-certificate': { label: 'NEBOSH IGC', parent: null },
+  '/nebosh-hsw': { label: 'NEBOSH HSW', parent: null },
+  '/iosh-managing-safely': { label: 'IOSH Managing Safely', parent: null },
+  '/iosh': { label: 'IOSH Managing Safely', parent: null },
+  '/upcoming-batches': { label: 'Upcoming Batches', parent: null },
+  '/jobs': { label: 'Jobs', parent: null },
+  '/nebosh-course-dubai': { label: 'NEBOSH Course in Dubai', parent: { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate' } },
+  '/nebosh-course-abu-dhabi': { label: 'NEBOSH Course in Abu Dhabi', parent: { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate' } },
+  '/nebosh-course-ajman': { label: 'NEBOSH Course in Ajman', parent: { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate' } },
+  '/nebosh-course-fujairah': { label: 'NEBOSH Course in Fujairah', parent: { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate' } },
+  '/nebosh-course-rak': { label: 'NEBOSH Course in Ras Al Khaimah', parent: { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate' } },
+  '/nebosh-course-ras-al-khaimah': { label: 'NEBOSH Course in Ras Al Khaimah', parent: { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate' } },
+  '/nebosh-course-sharjah': { label: 'NEBOSH Course in Sharjah', parent: { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate' } },
+  '/nebosh-course-umm-al-quwain': { label: 'NEBOSH Course in Umm Al Quwain', parent: { label: 'NEBOSH IGC', to: '/nebosh-igc-certificate' } },
 };
 
-function formatSegment(segment) {
-  const decoded = decodeURIComponent(segment);
-  if (labelMap[decoded]) return labelMap[decoded];
-  return decoded
-    .replace(/-/g, ' ')
-    .replace(/\b\w/g, (ch) => ch.toUpperCase());
+function formatSlugFallback(pathname) {
+  const clean = pathname.replace(/^\/+|\/+$/g, '').split('/').pop() || 'Page';
+  return clean
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+function getDefaultTrail(pathname) {
+  const meta = ROUTE_META[pathname];
+  if (meta) {
+    return meta.parent
+      ? [meta.parent, { label: meta.label, to: pathname }]
+      : [{ label: meta.label, to: pathname }];
+  }
+  return [{ label: formatSlugFallback(pathname), to: pathname }];
+}
+
+function readStoredTrail() {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredTrail(trail) {
+  try {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(trail));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+// Global Click Tracker (Connect once in App.jsx — Tracks exact clicked text across ALL pages!)
+export function attachGlobalBreadcrumbTracker() {
+  const handleLinkClick = (e) => {
+    const link = e.target?.closest?.('a[href]');
+    if (!link) return;
+
+    const hrefAttr = link.getAttribute('href') || '';
+    if (!hrefAttr || hrefAttr.startsWith('http') || hrefAttr.startsWith('tel:') || hrefAttr.startsWith('mailto:') || hrefAttr.startsWith('#')) {
+      return;
+    }
+
+    let targetPath = hrefAttr;
+    try {
+      targetPath = new URL(hrefAttr, window.location.origin).pathname;
+    } catch {
+      return;
+    }
+
+    // Home link resets trail
+    if (targetPath === '/') {
+      writeStoredTrail([]);
+      return;
+    }
+
+    // If user clicked directly inside Breadcrumbs itself -> slice back to that item
+    if (link.closest('[data-bc-nav="true"]')) {
+      const current = readStoredTrail();
+      const idx = current.findIndex((item) => item.to === targetPath);
+      if (idx !== -1) {
+        writeStoredTrail(current.slice(0, idx + 1));
+      }
+      return;
+    }
+
+    // Determine exact clicked text (prefer explicit data-bc-label for multi-line cards)
+    const explicitLabel = link.getAttribute('data-bc-label');
+    const rawText = (link.textContent || '').replace(/\s+/g, ' ').trim();
+    const label = explicitLabel || (rawText && rawText.length <= 55 ? rawText : (ROUTE_META[targetPath]?.label || formatSlugFallback(targetPath)));
+
+    // Case A: Explicit parent passed (e.g., Navbar Courses -> NEBOSH IGC -> Dubai, Footer Quick Links, Locations)
+    const explicitParent = link.getAttribute('data-bc-parent');
+    const explicitParentTo = link.getAttribute('data-bc-parent-to') || null;
+    if (explicitParent) {
+      writeStoredTrail([
+        { label: explicitParent, to: explicitParentTo },
+        { label, to: targetPath },
+      ]);
+      return;
+    }
+
+    // Case B: Top-level Navbar/Footer link reset (starts fresh: Home > Page)
+    if (link.getAttribute('data-bc-reset') === 'true') {
+      writeStoredTrail([{ label, to: targetPath }]);
+      return;
+    }
+
+    // Case C: In-Page Link (Preserves where user came from! e.g. Home > NEBOSH IGC > NEBOSH Course in Abu Dhabi)
+    const currentPath = window.location.pathname;
+    if (currentPath === '/') {
+      writeStoredTrail([{ label, to: targetPath }]);
+      return;
+    }
+
+    let prevTrail = readStoredTrail();
+    if (!prevTrail.length || prevTrail[prevTrail.length - 1]?.to !== currentPath) {
+      prevTrail = getDefaultTrail(currentPath);
+    }
+
+    // Avoid duplicate or city-to-city infinite chaining
+    const existingIdx = prevTrail.findIndex((item) => item.to === targetPath);
+    if (existingIdx !== -1) {
+      writeStoredTrail(prevTrail.slice(0, existingIdx + 1));
+      return;
+    }
+
+    const isSiblingCitySwap =
+      currentPath.includes('-course-') && targetPath.includes('-course-');
+    if (isSiblingCitySwap && prevTrail.length >= 2) {
+      writeStoredTrail([...prevTrail.slice(0, -1), { label, to: targetPath }]);
+      return;
+    }
+
+    writeStoredTrail([...prevTrail, { label, to: targetPath }]);
+  };
+
+  document.addEventListener('click', handleLinkClick, true);
+  return () => document.removeEventListener('click', handleLinkClick, true);
 }
 
 export default function Breadcrumbs({ variant = 'light', className = '' }) {
   const { pathname } = useLocation();
-  if (pathname === '/') return null;
+  const [trail, setTrail] = useState([]);
 
-  const segments = pathname.split('/').filter(Boolean);
+  useEffect(() => {
+    const stored = readStoredTrail();
+    const last = stored[stored.length - 1];
+    if (stored.length > 0 && last?.to === pathname) {
+      setTrail(stored);
+    } else {
+      const fallback = getDefaultTrail(pathname);
+      setTrail(fallback);
+      writeStoredTrail(fallback);
+    }
+  }, [pathname]);
+
   const isDark = variant === 'dark';
-
-  const prevClass = isDark
-    ? 'text-purple-200/65 hover:text-white'
-    : 'text-[#211859]/50 hover:text-[#a62675]';
-
-  const arrowClass = isDark
-    ? 'text-purple-200/45'
-    : 'text-[#211859]/35';
-
-  const activeClass = isDark
-    ? 'text-white font-bold'
-    : 'text-[#211859] font-bold';
 
   return (
     <nav
       aria-label="Breadcrumb"
-      className={`flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-[13px] ${className}`}
+      data-bc-nav="true"
+      className={`flex flex-wrap items-center gap-1.5 text-xs sm:text-[13px] ${className}`}
     >
-      {/* Home (Faded) */}
       <Link
         to="/"
-        className={`inline-flex items-center gap-1.5 font-medium transition-colors ${prevClass}`}
+        className={`inline-flex items-center gap-1.5 font-medium transition-colors ${
+          isDark
+            ? 'text-purple-200/80 hover:text-amber-300'
+            : 'text-[#211859]/70 hover:text-[#a62675]'
+        }`}
       >
         <Home className="w-3.5 h-3.5 shrink-0" />
         <span>Home</span>
       </Link>
 
-      {segments.map((seg, index) => {
-        const isLast = index === segments.length - 1;
-        const label = formatSegment(seg);
-
+      {trail.map((step, idx) => {
+        const isLast = idx === trail.length - 1;
         return (
-          <React.Fragment key={`${seg}-${index}`}>
-            <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${arrowClass}`} aria-hidden="true" />
-            {isLast ? (
-              <span aria-current="page" className={activeClass}>
-                {label}
+          <React.Fragment key={`${step.label}-${idx}`}>
+            <ChevronRight
+              className={`w-3.5 h-3.5 shrink-0 ${
+                isDark ? 'text-purple-300/60' : 'text-slate-400'
+              }`}
+            />
+
+            {isLast || !step.to ? (
+              <span
+                className={
+                  isLast
+                    ? isDark
+                      ? 'font-bold text-white'
+                      : 'font-bold text-[#211859]'
+                    : isDark
+                    ? 'font-medium text-purple-200/80'
+                    : 'font-medium text-[#211859]/70'
+                }
+              >
+                {step.label}
               </span>
             ) : (
-              <span className={`font-medium ${prevClass}`}>
-                {label}
-              </span>
+              <Link
+                to={step.to}
+                className={`font-medium transition-colors ${
+                  isDark
+                    ? 'text-purple-200/80 hover:text-amber-300'
+                    : 'text-[#211859]/75 hover:text-[#a62675]'
+                }`}
+              >
+                {step.label}
+              </Link>
             )}
           </React.Fragment>
         );

@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation, Link, Navigate, us
 import './App.css';
 import { attachGlobalEmailValidation } from './api';
 import ErrorBoundary from './Components/ErrorBoundary';
+import { attachGlobalBreadcrumbTracker } from './Components/Breadcrumbs';
 import TopBar from './Components/TopBar';
 import Navbar from './Components/Navbar';
 import Heroslider from './Components/Heroslider';
@@ -31,6 +32,13 @@ import Ajman from './Nebosh-IGC-Countries/Ajman';
 import Fujairah from './Nebosh-IGC-Countries/Fujairah';
 import Rak from './Nebosh-IGC-Countries/Rak';
 import UmmAlQuwain from './Nebosh-IGC-Countries/UmmAlQuwain';
+import IoshDubai from './IOSH-Countries/IoshDubai';
+import IoshAbudhabi from './IOSH-Countries/IoshAbudhabi';
+import IoshSharjah from './IOSH-Countries/IoshSharjah';
+import IoshFujairah from './IOSH-Countries/IoshFujairah';
+import IoshAjman from './IOSH-Countries/IoshAjman';
+import IoshRak from './IOSH-Countries/IoshRak';
+import IoshUmmAlQuwain from './IOSH-Countries/IoshUmmAlQuwain';
 
 
 
@@ -108,6 +116,13 @@ useEffect(() => {
           <Route path="/nebosh-course-rak" element={<Rak/>}/>
 
           <Route path="/iosh-managing-safely-course" element={<Iosh />} />
+          <Route path="/iosh-course-dubai" element={<IoshDubai/>} />
+          <Route path='/iosh-course-abu-dhabi' element={<IoshAbudhabi/>}/>
+          <Route path='/iosh-course-sharjah' element={<IoshSharjah/>}/>
+          <Route path='/iosh-course-fujairah' element={<IoshFujairah/>}/>
+          <Route path='/iosh-course-ajman' element={<IoshAjman/>}/>
+          <Route path='/iosh-course-rak' element={<IoshRak/>}/>
+          <Route path='/iosh-course-umm-al-quwain' element={<IoshUmmAlQuwain/>}/>
           
 
           <Route path="/courses/:slug" element={<LegacyCourseRedirect />} />
@@ -125,7 +140,10 @@ useEffect(() => {
 }
 
 function App() {
-  // Unga Global Button Cursor Glow Effect (Preserved 100%)
+
+  useEffect(() => attachGlobalBreadcrumbTracker(), []);
+
+  //Global Button Cursor Glow Effect (Preserved 100%)
   
   useEffect(() => {
     const trackCursor = (e) => {

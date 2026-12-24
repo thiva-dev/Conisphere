@@ -5,11 +5,12 @@ import {
   Clock, Compass, ArrowLeft, ArrowRight, ChevronRight, Image as ImageIcon,
   Award, Laptop, Calendar,ShieldCheck,HelpCircle, Star, AlertTriangle, TrendingUp, RotateCcw, Sparkles, XCircle,
   Check,Infinity as InfinityIcon, ChevronUp ,Video, Users, PlayCircle, 
-  ChevronDown, BookOpen, Plus, X,EmiratiDirham 
+  ChevronDown, BookOpen, Plus, X,EmiratiDirham,MapPin, Phone, Copy,
 } from 'lucide-react';
 import { fetchPublicBatches } from '../api';
 import Breadcrumbs from '../Components/Breadcrumbs';
 import './Iosh.css';
+import '../Pages/NeboshIgc.css';
 import ReviewsAndFeedback from '../Components/ReviewsAndFeedback';
 // Image Slots (
 const ioshHeroImg = '';   // <-- Top-Right Hero Banner Image Slot (e.g. '/Course/iosh-banner.webp')
@@ -38,7 +39,6 @@ const ioshQuickNav = [
   { id: 'iosh-upcoming-batches', label: 'Upcoming Batches', icon: Calendar },
   { id: 'iosh-why', label: 'Why Cognisphere', icon: ShieldCheck },
   { id: 'iosh-review', label: 'Review & videos', icon: Star },
-  { id: 'iosh-faq', label: 'FAQs', icon: HelpCircle },
 ];
 
 const whyIoshCards = [
@@ -157,6 +157,27 @@ const ioshModules = [
   },
 ];
 
+const courseLocations = [
+  { name: 'NEBOSH Course in Dubai', slug: 'dubai', path:'/iosh-course-dubai'},
+  { name: 'NEBOSH Course in Abu Dhabi', slug: 'abu-dhabi', path:'/iosh-course-abu-dhabi' },
+  { name: 'NEBOSH Course in Ajman', slug: 'Ajman', path:"/iosh-course-ajman" },
+  { name: 'NEBOSH Course in Fujairah', slug: 'Fujairah', path:"/iosh-course-fujairah" },
+  { name: 'NEBOSH Course in Ras Al Khaimah', slug: 'Ras AI Khaimah', path:"/iosh-course-rak" },
+  { name: 'NEBOSH Course in Sharjah', slug: 'Sharjah', path:"/iosh-course-sharjah" },
+  { name: 'NEBOSH Course in Umm Al Quwain', slug: 'Umm Al Quwain', path:"/iosh-course-umm-al-quwain" },
+];
+
+const regionTabs = ['All', 'UAE'];
+const regionalContacts = [
+  { city: 'Dubai', region: 'UAE', phone: '+971 52 376 4712' },
+  { city: 'Abu Dhabi', region: 'UAE', phone: '+971 52 376 4712' },
+  { city: 'Ajman', region: 'UAE', phone: '+971 52 376 4712' },
+  { city: 'Fujairah', region: 'UAE', phone: '+971 52 376 4712' },
+  { city: 'Ras AI Khaimah', region: 'UAE', phone: '+971 52 376 4712' },
+  { city: 'Sharjah', region: 'UAE', phone: '+971 52 376 4712' },
+  { city: 'Umm Al Quwain', region: 'UAE', phone: '+971 52 376 4712' },
+];
+
 // 60-Second Safety Readiness Quiz (5 Questions)
 const readinessQuizQuestions = [
   {
@@ -216,7 +237,7 @@ const studyFormats = [
     iconColor: 'text-slate-400',
     title: 'Interactive E-Learning',
     desc: 'Study anytime, anywhere at your own pace with interactive animations and dedicated tutor feedback.',
-    price: '295',
+    price: 'XXX',
     priceUnit: '/ delegate (all-inclusive)',
     subNote: 'Instant access upon enrollment',
     subNoteColor: 'text-emerald-600',
@@ -237,7 +258,7 @@ const studyFormats = [
     iconColor: 'text-[#a62675]',
     title: 'Live Online Course',
     desc: 'Real-time instructor-led workshops, breakout group exercises, and live Q&A without travel costs.',
-    price: 'XXXX',
+    price: 'XXX',
     priceUnit: '/ delegate (all-inclusive)',
     subNote: '3 Consecutive Days (09:00 – 16:30)',
     subNoteColor: 'text-[#a62675]',
@@ -304,7 +325,19 @@ export default function Iosh() {
 
     const [assessmentTab, setAssessmentTab] = useState('knowledge');
     const [showCertModal, setShowCertModal] = useState(false);
+    const [regionTab, setRegionTab] = useState('All');
+  const [copiedCity, setCopiedCity] = useState(null);
 
+  const visibleContacts =
+    regionTab === 'All'
+      ? regionalContacts
+      : regionalContacts.filter((c) => c.region === regionTab);
+
+  const handleCopyPhone = (city, phone) => {
+    navigator.clipboard.writeText(phone);
+    setCopiedCity(city);
+    setTimeout(() => setCopiedCity(null), 1500);
+  };
     const activeMod = ioshModules[activeIdx];
 
     const moduleDetailRef = useRef(null);
@@ -380,6 +413,7 @@ export default function Iosh() {
     (acc, ans, idx) => (ans === readinessQuizQuestions[idx].correctIndex ? acc + 1 : acc),
     0
   );
+  
 
   const handleSelectReadyOption = (optIdx) => {
     if (readyFinished) return;
@@ -644,12 +678,12 @@ export default function Iosh() {
       </div>
 
      {/* =====================================================================
-          SINGLE-ROW QUICK SECTION NAVIGATION DOCK (ICON + PILL UI)
+          QUICK SECTION NAVIGATION DOCK (COMPACT — FITS INSIDE BOX ON WEB & MOBILE)
          ===================================================================== */}
-      <nav aria-label="IOSH Page Sections" className="iosh-quick-nav-wrap w-full py-5">
-        <div className="w-[94%] max-w-[1400px] mx-auto">
-          <div className="iosh-quick-nav-dock rounded-2xl p-1.5 sm:p-4">
-            <div className="iosh-quick-nav-scroll flex flex-nowrap items-center justify-start 2xl:justify-center gap-1.5 overflow-x-auto scroll-smooth">
+      <nav aria-label="IOSH Page Sections" className="iosh-quick-nav-wrap w-full py-2.5">
+        <div className="w-[95%] max-w-[1400px] mx-auto">
+          <div className="iosh-quick-nav-dock rounded-2xl p-1.5 sm:p-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-1.5">
               {ioshQuickNav.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeQuickNav === item.id;
@@ -658,18 +692,18 @@ export default function Iosh() {
                     key={item.id}
                     type="button"
                     onClick={() => handleQuickNavClick(item.id)}
-                    className={`iosh-quick-nav-item inline-flex items-center gap-2 px-3 py-2 rounded-xl text-[11.5px] sm:text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`iosh-quick-nav-item w-full lg:w-auto inline-flex items-center justify-start lg:justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold leading-tight text-left lg:whitespace-nowrap cursor-pointer ${
                       isActive ? 'is-active' : ''
                     }`}
                   >
                     <span
-                      className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                      className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors ${
                         isActive
                           ? 'bg-white/20 text-white'
                           : 'bg-[#f3effa] text-[#a62675]'
                       }`}
                     >
-                      <Icon className="w-3.5 h-3.5" />
+                      <Icon className="w-3 h-3" />
                     </span>
                     <span>{item.label}</span>
                   </button>
@@ -884,7 +918,7 @@ export default function Iosh() {
             <div className="lg:col-span-7 space-y-5 lg:pl-4 pb-4 lg:pb-12">
               {/* Top Pill + Thin Line + 3 Decorative Dots */}
               <div className="flex items-center gap-4">
-                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#dfd5f2] shadow-sm text-xs font-extrabold text-[#211859] shrink-0">
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#dfd5f2] shadow-sm text-xs font-bold text-[#211859] shrink-0">
                   <ShieldCheck className="w-4 h-4 text-[#a62675]" />
                   <span>IOSH Managing Safely</span>
                 </span>
@@ -916,7 +950,7 @@ export default function Iosh() {
               </div>
               <span className="w-[1px] self-stretch bg-[#e3daf4] shrink-0" />
               <div className="space-y-1">
-                <h3 className="text-base sm:text-lg font-extrabold text-[#211859]">
+                <h3 className="text-base sm:text-lg font-bold text-[#211859]">
                   Flexible Learning
                 </h3>
                 <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
@@ -934,7 +968,7 @@ export default function Iosh() {
               </div>
               <span className="w-[1px] self-stretch bg-[#e3daf4] shrink-0" />
               <div className="space-y-1">
-                <h3 className="text-base sm:text-lg font-extrabold text-[#211859]">
+                <h3 className="text-base sm:text-lg font-bold text-[#211859]">
                   Plan Your Schedule
                 </h3>
                 <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
@@ -986,7 +1020,7 @@ export default function Iosh() {
 
           {/* Top Left-Aligned Heading & Description */}
           <div className="max-w-4xl space-y-3">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#211859] tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#211859] tracking-tight leading-tight">
               IOSH Managing Safely Assessment and Certificate
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -1101,7 +1135,7 @@ export default function Iosh() {
               {/* Active Tab Content */}
               {assessmentTab === 'knowledge' ? (
                 <div className="pt-6 space-y-4">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#211859]">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#211859]">
                     Knowledge Assessment
                   </h3>
                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
@@ -1122,7 +1156,7 @@ export default function Iosh() {
                 </div>
               ) : (
                 <div className="pt-6 space-y-4">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#211859]">
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#211859]">
                     Practical Risk Assessment
                   </h3>
                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
@@ -1164,7 +1198,7 @@ export default function Iosh() {
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#ece7f6]">
               <div className="flex items-center gap-2">
                 <Award className="w-5 h-5 text-[#a62675]" />
-                <h4 className="text-sm sm:text-base font-extrabold text-[#211859]">
+                <h4 className="text-sm sm:text-base font-bold text-[#211859]">
                   IOSH Managing Safely&reg; Certificate
                 </h4>
               </div>
@@ -1196,12 +1230,12 @@ export default function Iosh() {
                 </div>
 
                 <div className="pt-20 space-y-3">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#a62675]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#a62675]">
                     Approved Training Provider 5331
                   </p>
                   <div className="space-y-1 pt-2">
                     <p className="text-xs text-slate-500">This is to certify that</p>
-                    <p className="text-2xl font-extrabold text-[#211859]">Your Name</p>
+                    <p className="text-2xl font-bold text-[#211859]">Your Name</p>
                     <p className="text-xs text-slate-600 leading-relaxed pt-1">
                       has successfully completed the IOSH Managing Safely training programme and
                       assessments delivered by Cognisphere Management and Consultancy.
@@ -1212,7 +1246,7 @@ export default function Iosh() {
                 <div className="pt-4 border-t border-[#e5ddf5] flex items-end justify-between">
                   <div>
                     <div className="w-24 h-[1px] bg-[#211859]/40 mb-1.5" />
-                    <p className="text-xs font-extrabold text-[#211859]">Cognisphere MC</p>
+                    <p className="text-xs font-bold text-[#211859]">Cognisphere MC</p>
                     <p className="text-[10px] text-slate-500">Authorized Training Signatory</p>
                   </div>
                   <div className="w-11 h-11 rounded-xl bg-[#211859]/10 border border-[#211859]/20 flex items-center justify-center">
@@ -1230,8 +1264,12 @@ export default function Iosh() {
     ===================================================================== */}
       <section id="iosh-quiz" className="w-full py-14 sm:py-14 bg-[#faf9fd] border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[920px] mx-auto">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f3effa] text-[#a62675] text-xs font-bold border border-[#e2daf3]">
+            <Clock className="w-3.5 h-3.5 text-[#a62675]" />
+            <p>60-Second Safety Readiness Quiz</p>
+          </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] mb-14 leading-tight tracking-tight">
-              Why Choose Cognisphere for IOSH Managing Safely Training?
+              New to safety? Test your knowledge before enrolling
             </h2>
           <div className="iosh-ready-quiz-stage relative rounded-[30px] p-5 sm:p-9 overflow-hidden">
             {/* Soft Corner Decorative Blobs */}
@@ -1252,9 +1290,9 @@ export default function Iosh() {
                     <ShieldCheck className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#211859] tracking-tight leading-snug">
-                      60-Second Safety Readiness Quiz
-                    </h3>
+                    <h4 className="sm:text-xl font-bold text-[#211859] tracking-tight leading-snug">
+                      60-Second Quiz
+                    </h4>
                     <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                       New to safety? Test your knowledge before enrolling
                     </p>
@@ -1274,7 +1312,7 @@ export default function Iosh() {
                       readySeconds <= 10 && readyTimerActive ? 'text-rose-500' : 'text-[#a62675]'
                     }`}
                   />
-                  <span className="text-sm font-extrabold tabular-nums">{readySeconds}s</span>
+                  <span className="text-sm font-bold tabular-nums">{readySeconds}s</span>
                 </div>
               </div>
 
@@ -1287,7 +1325,7 @@ export default function Iosh() {
                       style={{ width: `${readyProgressPct}%` }}
                     />
                   </div>
-                  <span className="text-xs sm:text-sm font-extrabold text-[#211859] tabular-nums shrink-0">
+                  <span className="text-xs sm:text-sm font-bold text-[#211859] tabular-nums shrink-0">
                     {readyQuizIdx + 1} / {readinessQuizQuestions.length}
                   </span>
                 </div>
@@ -1299,7 +1337,7 @@ export default function Iosh() {
                   <div className="space-y-6">
                     {/* Question Pill + Question Text */}
                     <div className="space-y-3">
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f3effa] border border-[#e1d6f5] text-xs font-extrabold text-[#a62675]">
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f3effa] border border-[#e1d6f5] text-xs font-bold text-[#a62675]">
                         Question {readyQuizIdx + 1} of {readinessQuizQuestions.length}
                       </span>
                       <h3 className="text-lg sm:text-2xl font-bold text-[#211859] leading-snug">
@@ -1388,7 +1426,7 @@ export default function Iosh() {
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>Quiz Completed</span>
                           </span>
-                          <h3 className="text-xl sm:text-2xl font-extrabold text-[#211859]">
+                          <h3 className="text-xl sm:text-2xl font-bold text-[#211859]">
                             Your Score: {readyScore} / {readinessQuizQuestions.length}
                           </h3>
                         </div>
@@ -1489,7 +1527,7 @@ export default function Iosh() {
             <div className="lg:col-span-6 space-y-6">
               <div className="flex items-start gap-4">
                 <span className="w-1.5 h-16 sm:h-20 rounded-full bg-gradient-to-b from-[#211859] to-[#a62675] shrink-0 mt-1" />
-                <h2 className="text-2xl sm:text-4xl font-extrabold text-[#211859] leading-[1.18] tracking-tight">
+                <h2 className="text-2xl sm:text-4xl font-bold text-[#211859] leading-[1.18] tracking-tight">
                   How Can IOSH Managing Safely Course Support Your Career?
                 </h2>
               </div>
@@ -1859,7 +1897,7 @@ export default function Iosh() {
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 shrink-0 ${card.iconBg}`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-[15px] sm:text-base font-extrabold text-[#211859] leading-snug mb-2">
+                  <h3 className="text-[15px] sm:text-base font-bold text-[#211859] leading-snug mb-2">
                     {card.title}
                   </h3>
                   <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
@@ -1883,7 +1921,7 @@ export default function Iosh() {
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-4 shrink-0 ${card.iconBg}`}>
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="text-[15px] sm:text-base font-extrabold text-[#211859] leading-snug mb-2">
+                    <h3 className="text-[15px] sm:text-base font-bold text-[#211859] leading-snug mb-2">
                       {card.title}
                     </h3>
                     <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
@@ -1925,6 +1963,86 @@ export default function Iosh() {
         </div>
       </section>
 
+            {/* =====================================================================
+                      REMAINING: LOCATIONS & REGIONAL CONTACT NUMBERS
+                     ===================================================================== */}
+                <section className="w-full bg-[#f8f7fc] py-7 sm:py-10 border-t border-[#ece7f6]">
+                    <div className="w-[90%] max-w-[1400px] mx-auto space-y-10">
+            
+                      <div>
+                        <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] text-center mb-6">
+                          Find NEBOSH Courses in Your Preferred Location in the UAE
+                        </h2>
+                        <div className="flex flex-wrap items-center justify-center gap-2.5">
+                                      {courseLocations.map((loc) => (
+                                        <Link key={loc.slug} to={loc.path} className="igc-enroll-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#211859] hover:text-[#a62675]">
+                                          <MapPin className="w-3.5 h-3.5 text-[#a62675]" />
+                                          <span>{loc.name}</span>
+                                        </Link>
+                                      ))}
+                                    </div>
+                      </div>
+            
+                      <div>
+                        <div className="text-center mb-5">
+                          <h2 className="text-2xl sm:text-3xl font-bold text-[#211859]">Get IOSH Course Information for Your Preferred Location</h2>
+                          <p className="mt-1 text-xs sm:text-sm text-slate-500">Connect with our team in the Abu Dhabi to receive location-specific information about course availability, training schedules, fees, learning options, and registration.</p>
+                        </div>
+            
+                        <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
+                          {regionTabs.map((tab) => (
+                            <button
+                              key={tab}
+                              type="button"
+                              onClick={() => setRegionTab(tab)}
+                              className={`igc-filter-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer ${
+                                regionTab === tab ? 'is-active' : ''
+                              }`}
+                            >
+                              {tab}
+                            </button>
+                          ))}
+                        </div>
+            
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                          {visibleContacts.map((item) => {
+                            const isCopied = copiedCity === item.city;
+                            return (
+                              <div key={item.city} className="igc-exec-card rounded-2xl p-4 flex flex-col justify-between">
+                                <div className="flex items-center justify-between">
+                                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#211859]">
+                                    <MapPin className="w-4 h-4 text-[#a62675]" />
+                                    {item.city}
+                                  </span>
+                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#f8f7fc] text-slate-500 border border-[#ebe5f7]">
+                                    {item.region}
+                                  </span>
+                                </div>
+                                <p className="mt-2 text-sm font-semibold text-[#211859]/85">{item.phone}</p>
+                                <div className="mt-3 pt-2.5 border-t border-[#f0ebf8] flex items-center gap-2">
+                                  <a href={`tel:${item.phone.replace(/\s+/g, '')}`} className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#211859] hover:bg-[#a62675] text-white text-xs font-semibold transition-colors">
+                                    <Phone className="w-3.5 h-3.5" />
+                                    <span>Call</span>
+                                  </a>
+                                  <button
+                                    type="button"
+                                    onClick={() => handleCopyPhone(item.city, item.phone)}
+                                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1 border cursor-pointer ${
+                                      isCopied ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : 'bg-[#f8f7fc] text-[#211859] border-[#e2daf3]'
+                                    }`}
+                                  >
+                                    {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                                    <span>{isCopied ? 'Copied' : 'Copy'}</span>
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+            
+                    </div>
+                </section>
 
 {/* =====================================================================
           SECTION 7: VIDEO TESTIMONIALS & GOOGLE REVIEWS
