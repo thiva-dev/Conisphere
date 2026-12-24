@@ -40,7 +40,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <section className="login-page-shell w-full min-h-[84vh] py-12 px-4 flex items-center justify-center">
+   <section className="login-page-shell w-full min-h-screen py-12 px-4 flex items-center justify-center">
 
       {/* Background Image Slot (Image path kudutha udane full screen-la load aagum) */}
       {loginBgImg && (

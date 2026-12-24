@@ -67,6 +67,10 @@ function AppLayout() {
   const location = useLocation();
   
   const isAdminDashboard = location.pathname.startsWith('/admin-dashboard');
+  const isAdminRoute =
+    location.pathname.startsWith('/admin-dashboard') ||
+    location.pathname.startsWith('/adminlogin') ||
+    location.pathname.startsWith('/lms-login');
   const hideFloatingWidgets =
     isAdminDashboard ||
     location.pathname.startsWith('/adminlogin') ||
@@ -79,7 +83,7 @@ useEffect(() => {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       {/* Admin Dashboard illadha ella pages-layum TopBar & Navbar varum */}
-      {!isAdminDashboard && (
+      {!isAdminRoute && (
         <div className="sticky top-0 z-[45] w-full">
           <TopBar />
           <Navbar />
@@ -135,9 +139,9 @@ useEffect(() => {
       </main>
 
       {/* Admin Dashboard illadha ella pages-layum Footer & FloatingWidgets varum */}
-      {!isAdminDashboard && <Footer />}
-      {!hideFloatingWidgets && <FloatingWidgets />}
-      {!isAdminDashboard && <GlobalOfferPopup />}
+      {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <FloatingWidgets />}
+      {!isAdminRoute && <GlobalOfferPopup />}
     
     </div>
   );
