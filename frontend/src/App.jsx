@@ -67,6 +67,10 @@ function AppLayout() {
   const location = useLocation();
   
   const isAdminDashboard = location.pathname.startsWith('/admin-dashboard');
+  const hideFloatingWidgets =
+    isAdminDashboard ||
+    location.pathname.startsWith('/adminlogin') ||
+    location.pathname.startsWith('/lms-login');
 useEffect(() => {
     if (!location.hash) {
       window.scrollTo(0, 0);
@@ -132,7 +136,7 @@ useEffect(() => {
 
       {/* Admin Dashboard illadha ella pages-layum Footer & FloatingWidgets varum */}
       {!isAdminDashboard && <Footer />}
-      {!isAdminDashboard && <FloatingWidgets />}
+      {!hideFloatingWidgets && <FloatingWidgets />}
       {!isAdminDashboard && <GlobalOfferPopup />}
     
     </div>
