@@ -30,15 +30,15 @@ const WHATSAPP_MSG = 'Hi Cognisphere MC, I would like to know more about the IOS
 // 1. Section 1 Cards (Top 4 + Extra 3 View More)
 
 const ioshQuickNav = [
-  { id: 'iosh-modules', label: 'Course Syllabus', icon: BookOpen },
+  { id: 'iosh-modules', label: 'Syllabus', icon: BookOpen },
   { id: 'iosh-duration', label: 'Course Duration', icon: Clock },
-  { id: 'iosh-assessment', label: 'Assessment & Certificate', icon: Award },
-  { id: 'iosh-quiz', label: '60s Quiz', icon: ClipboardCheck },
-  { id: 'iosh-career', label: 'Career Support', icon: TrendingUp },
-  { id: 'iosh-formats', label: 'Study Formats', icon: Laptop },
+  { id: 'iosh-assessment', label: 'Certificate', icon: Award },
+  { id: 'iosh-quiz', label: 'Quiz', icon: ClipboardCheck },
+  { id: 'iosh-career', label: 'Career Scope', icon: TrendingUp },
+  { id: 'iosh-formats', label: 'Learning Options', icon: Laptop },
   { id: 'iosh-upcoming-batches', label: 'Upcoming Batches', icon: Calendar },
   { id: 'iosh-why', label: 'Why Cognisphere', icon: ShieldCheck },
-  { id: 'iosh-review', label: 'Review & videos', icon: Star },
+  { id: 'iosh-review', label: 'Review', icon: Star },
 ];
 
 const whyIoshCards = [
@@ -208,12 +208,12 @@ const readinessQuizQuestions = [
 
 // CONTACT SECTION
 const courseLocations = [
-  { name: 'NEBOSH Course in Dubai', slug: 'Dubai', path:'/iosh-course-dubai' },
-  { name: 'NEBOSH Course in Abu Dhabi', slug: 'abu-dhabi', path:'/iosh-course-abu-dhabi' },
-  { name: 'NEBOSH Course in Ajman', slug: 'ajman', path:'/iosh-course-ajman' },
-  { name: 'NEBOSH Course in Ras AI Khaimah', slug: 'Ras AI Khaimah', path:'/iosh-course-rak' },
-  { name: 'NEBOSH Course in Sharjah', slug: 'Sharjah', path:'/iosh-course-sharjah' },
-  { name: 'NEBOSH Course in Umm Al Quwain', slug: 'Umm Al Quwain', path:'/iosh-course-umm-al-quwain' },
+  { name: 'IOSH Course in Dubai', slug: 'Dubai', path:'/iosh-course-dubai' },
+  { name: 'IOSH Course in Abu Dhabi', slug: 'abu-dhabi', path:'/iosh-course-abu-dhabi' },
+  { name: 'IOSH Course in Ajman', slug: 'ajman', path:'/iosh-course-ajman' },
+  { name: 'IOSH Course in Ras AI Khaimah', slug: 'Ras AI Khaimah', path:'/iosh-course-rak' },
+  { name: 'IOSH Course in Sharjah', slug: 'Sharjah', path:'/iosh-course-sharjah' },
+  { name: 'IOSH Course in Umm Al Quwain', slug: 'Umm Al Quwain', path:'/iosh-course-umm-al-quwain' },
 ];
 
 const regionTabs = ['All', 'UAE'];
@@ -924,7 +924,7 @@ export default function IoshFujairah() {
               <div className="flex items-center gap-4">
                 <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#dfd5f2] shadow-sm text-xs font-bold text-[#211859] shrink-0">
                   <ShieldCheck className="w-4 h-4 text-[#a62675]" />
-                  <span>IOSH Managing Safely</span>
+                  <span>IOSH Managing Safely Course Duration</span>
                 </span>
                 <span className="h-[1px] flex-1 bg-[#dcd3ef] hidden sm:block" />
               </div>
@@ -1642,12 +1642,13 @@ export default function IoshFujairah() {
 
                     {/* Price & Sub-Note */}
                     <div className="mt-5 pb-5 border-b border-[#ece7f6]">
-                      <div className="flex items-baseline gap-1.5">
-                         <span className="text-3xl sm:text-4xl font-bold text-[#211859] inline-flex items-center gap-1 tracking-tight">
-                            <EmiratiDirham className="w-6 h-6 sm:w-8 sm:h-8 shrink-0" />
-                            {fmt.price}
+                      <div className="flex items-baseline gap-2.5">
+                         <span className="text-2xl sm:text-3xl font-bold text-[#211859] inline-flex items-center gap-2 tracking-tight">
+                             {/* <EmiratiDirham  /> */} 
+                             {fmt.price}
+                            <p className="w-6 h-7 sm:w-8 sm:h-9 shrink-0">AED</p>
                           </span>
-                        <span className="text-xs font-medium text-slate-500">
+                        <span className="text-xs p-5 font-medium text-slate-500">
                           {fmt.priceUnit}
                         </span>
                       </div>

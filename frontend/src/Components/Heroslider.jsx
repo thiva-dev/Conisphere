@@ -11,21 +11,21 @@ import './Heroslider.css';
 const slidesData = [
   {
     id: 1,
-    image: '/Homepages/banner1.jpeg',
+    image: '/Homepages/banner-1.webp',
     alt: ' NEBOSH IGC Christmas and New Year Offer Banner Image',
     buttonText: 'Book Your Seat',
     redirectTo: '#get-in-touch',
   },
   {
     id: 2,
-    image: '/Homepages/banner-2.webp',
+    image: '/Homepages/banner-2.jpeg',
     alt: 'Global HSE Certification Courses - NEBOSH, IOSH, OSHA',
     buttonText: 'Learnmore Nebosh-IGC',
     redirectTo: '/nebosh-igc',
   },
   {
     id: 3,
-    image: '/Homepages/banner-3.png',
+    image: '/Homepages/banner-3.jpeg',
     alt: 'India & Dubai/GCC HSE Job Placement Support',
     buttonText: 'Book Your Seat',
     redirectTo: '#get-in-touch',

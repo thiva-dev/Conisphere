@@ -29,15 +29,15 @@ const WHATSAPP_MSG = 'Hi Cognisphere MC, I would like to know more about the IOS
 // 1. Section 1 Cards (Top 4 + Extra 3 View More)
 
 const ioshQuickNav = [
-  { id: 'iosh-modules', label: 'Course Syllabus', icon: BookOpen },
+  { id: 'iosh-modules', label: 'Syllabus', icon: BookOpen },
   { id: 'iosh-duration', label: 'Course Duration', icon: Clock },
-  { id: 'iosh-assessment', label: 'Assessment & Certificate', icon: Award },
-  { id: 'iosh-quiz', label: '60s Quiz', icon: ClipboardCheck },
-  { id: 'iosh-career', label: 'Career Support', icon: TrendingUp },
-  { id: 'iosh-formats', label: 'Study Formats', icon: Laptop },
+  { id: 'iosh-assessment', label: 'Certificate', icon: Award },
+  { id: 'iosh-quiz', label: 'Quiz', icon: ClipboardCheck },
+  { id: 'iosh-career', label: 'Career Scope', icon: TrendingUp },
+  { id: 'iosh-formats', label: 'Learning Options', icon: Laptop },
   { id: 'iosh-upcoming-batches', label: 'Upcoming Batches', icon: Calendar },
   { id: 'iosh-why', label: 'Why Cognisphere', icon: ShieldCheck },
-  { id: 'iosh-review', label: 'Review & videos', icon: Star },
+  { id: 'iosh-review', label: 'Review', icon: Star },
 ];
 
 const whyIoshCards = [
@@ -157,13 +157,13 @@ const ioshModules = [
 ];
 
 const courseLocations = [
-  { name: 'NEBOSH Course in Dubai', slug: 'dubai', path:'/iosh-course-dubai'},
-  { name: 'NEBOSH Course in Abu Dhabi', slug: 'abu-dhabi', path:'/iosh-course-abu-dhabi' },
-  { name: 'NEBOSH Course in Ajman', slug: 'Ajman', path:"/iosh-course-ajman" },
-  { name: 'NEBOSH Course in Fujairah', slug: 'Fujairah', path:"/iosh-course-fujairah" },
-  { name: 'NEBOSH Course in Ras Al Khaimah', slug: 'Ras AI Khaimah', path:"/iosh-course-rak" },
-  { name: 'NEBOSH Course in Sharjah', slug: 'Sharjah', path:"/iosh-course-sharjah" },
-  { name: 'NEBOSH Course in Umm Al Quwain', slug: 'Umm Al Quwain', path:"/iosh-course-umm-al-quwain" },
+  { name: 'IOSH Course in Dubai', slug: 'dubai', path:'/iosh-course-dubai'},
+  { name: 'IOSH Course in Abu Dhabi', slug: 'abu-dhabi', path:'/iosh-course-abu-dhabi' },
+  { name: 'IOSH Course in Ajman', slug: 'Ajman', path:"/iosh-course-ajman" },
+  { name: 'IOSH Course in Fujairah', slug: 'Fujairah', path:"/iosh-course-fujairah" },
+  { name: 'IOSH Course in Ras Al Khaimah', slug: 'Ras AI Khaimah', path:"/iosh-course-rak" },
+  { name: 'IOSH Course in Sharjah', slug: 'Sharjah', path:"/iosh-course-sharjah" },
+  { name: 'IOSH Course in Umm Al Quwain', slug: 'Umm Al Quwain', path:"/iosh-course-umm-al-quwain" },
 ];
 
 const regionTabs = ['All', 'UAE'];
@@ -230,20 +230,21 @@ const readinessQuizQuestions = [
 const studyFormats = [
   {
     key: 'elearning',
-    pill: '100% flexible—study anytime, anywhere',
+    pill: '100% flexible study anytime, anywhere',
     pillStyle: 'bg-[#f3effa] text-[#211859] border border-[#e2daf3]',
     icon: Laptop,
     iconColor: 'text-slate-400',
-    title: 'Interactive E-Learning',
+    title: 'Self-Paced E-Learning',
     desc: 'Study anytime, anywhere at your own pace with interactive animations and dedicated tutor feedback.',
     price: 'XXX',
     priceUnit: '/ delegate (all-inclusive)',
     subNote: 'Instant access upon enrollment',
     subNoteColor: 'text-emerald-600',
     features: [
-      'Interactive digital modules & multimedia lessons',
-      'Independent learning with trainer support access',
-      'Working professionals with shifting or busy schedules',
+      { label: 'Schedule', text: '100% flexible—study anytime, anywhere' },
+      { label: 'Instruction', text: 'Interactive digital modules & multimedia lessons' },
+      { label: 'Interaction', text: 'Independent learning with trainer support access' },
+      { label: 'Best For', text: 'Working professionals with shifting or busy schedules' },
     ],
     btnText: 'Enroll in E-Learning',
     source: 'iosh_elearning',
@@ -251,7 +252,7 @@ const studyFormats = [
   },
   {
     key: 'virtual',
-    pill: 'Fixed live virtual sessions',
+    pill: 'Fixed live virtua',
     pillStyle: 'bg-[#f3effa] text-[#a62675] border border-[#e2daf3]',
     icon: Video,
     iconColor: 'text-[#a62675]',
@@ -262,9 +263,10 @@ const studyFormats = [
     subNote: '3 Consecutive Days (09:00 – 16:30)',
     subNoteColor: 'text-[#a62675]',
     features: [
-      'Real-time guidance from experienced trainers',
-      'Live Q&A and group discussions',
-      'Learners who prefer classroom-style structure',
+      { label: 'Schedule', text: 'Fixed live virtual sessions' },
+      { label: 'Instruction', text: 'Real-time guidance from experienced trainers' },
+      { label: 'Interaction', text: 'Live Q&A and group discussions' },
+      { label: 'Best For', text: 'Learners who prefer classroom-style structure' },
     ],
     btnText: 'Reserve Virtual Seat',
     source: 'iosh_virtual',
@@ -919,7 +921,7 @@ export default function Iosh() {
               <div className="flex items-center gap-4">
                 <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#dfd5f2] shadow-sm text-xs font-bold text-[#211859] shrink-0">
                   <ShieldCheck className="w-4 h-4 text-[#a62675]" />
-                  <span>IOSH Managing Safely</span>
+                  <span> IOSH Managing Safely Course Duration</span>
                 </span>
                 <span className="h-[1px] flex-1 bg-[#dcd3ef] hidden sm:block" />
               </div>
@@ -1643,12 +1645,13 @@ export default function Iosh() {
 
                     {/* Price & Sub-Note */}
                     <div className="mt-5 pb-5 border-b border-[#ece7f6]">
-                      <div className="flex items-baseline gap-1.5">
-                         <span className="text-3xl sm:text-4xl font-bold text-[#211859] inline-flex items-center gap-1 tracking-tight">
-                            <EmiratiDirham className="w-6 h-6 sm:w-8 sm:h-8 shrink-0" />
-                            {fmt.price}
+                      <div className="flex items-baseline gap-2.5">
+                         <span className="text-2xl sm:text-3xl font-bold text-[#211859] inline-flex items-center gap-2 tracking-tight">
+                             {/* <EmiratiDirham  /> */} 
+                             {fmt.price}
+                            <p className="w-6 h-7 sm:w-8 sm:h-9 shrink-0">AED</p>
                           </span>
-                        <span className="text-xs font-medium text-slate-500">
+                        <span className="text-xs p-5 font-medium text-slate-500">
                           {fmt.priceUnit}
                         </span>
                       </div>
@@ -1660,9 +1663,12 @@ export default function Iosh() {
                     {/* 4 Feature Checkpoints */}
                     <ul className="mt-5 space-y-3">
                       {fmt.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2.5 text-xs sm:text-[13.5px] text-[#211859]">
-                          <Check className="w-4 h-4 text-emerald-500 stroke-[2.5] shrink-0 mt-0.5" />
-                          <span className="leading-snug">{feat}</span>
+                        <li
+                          key={feat.label}
+                          className="text-xs sm:text-[13.5px] text-slate-600 leading-snug"
+                        >
+                          <span className="font-bold text-[#211859]">{feat.label}:</span>{' '}
+                          <span>{feat.text}</span>
                         </li>
                       ))}
                     </ul>

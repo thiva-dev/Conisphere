@@ -6,7 +6,7 @@ import {
   Copy, Check, Image as ImageIcon, User, Mail, BookOpen, Send,
   CheckCircle2, AlertCircle, Flame, ArrowRight,
   FileText, Download, Eye, Headphones, ClipboardCheck, Trophy,
-  Users, ShieldCheck, RefreshCw, Video, TrendingUp, Award, ZoomIn, X
+  Users, ShieldCheck, RefreshCw, Video, TrendingUp, Award, ZoomIn, X,
 } from 'lucide-react';
 
 import { fetchPublicBatches, submitEnquiry } from '../api';
@@ -40,15 +40,7 @@ const classSchedules = [
   { mode: 'Online / Offline', days: 'Full Day Class', time: '10:00 AM – 06:00 PM IST', duration: '10 Days', students: 20 },
 ];
 
-const questionPapers = [
-  { month: 'May 2026', tag: 'NEBOSH IGC • OBE Paper', pdfUrl: '/Papers/NEBOSH-IGC-August-2026-Exam-Question-Paper-1.pdf', fileName: 'NEBOSH-IGC-May-2026.pdf' },
-  { month: 'June 2026', tag: 'NEBOSH IGC • OBE Paper', pdfUrl: '/Papers/NEBOSH-IGC-July-2026-Exam-Question-Paper-1.pdf', fileName: 'NEBOSH-IGC-June-2026.pdf' },
-  { month: 'July 2026', tag: 'NEBOSH IGC • OBE Paper', pdfUrl: '/Papers/NEBOSH-IGC-June-2026-Exam-Question-Paper-1.pdf', fileName: 'NEBOSH-IGC-July-2026.pdf' },
-  { month: 'August 2026', tag: 'NEBOSH IGC • OBE Paper', pdfUrl: '/Papers/NEBOSH-IGC-May-2026-Exam-Question-Paper.pdf', fileName: 'NEBOSH-IGC-August-2026.pdf' },
-  { month: 'September 2026', tag: 'NEBOSH IGC • OBE Paper', pdfUrl: '/Papers/NEBOSH-IGC-Nov-2026-Exam-Question-Paper.pdf', fileName: 'NEBOSH-IGC-September-2026.pdf' },
-  { month: 'October 2026', tag: 'NEBOSH IGC • OBE Paper', pdfUrl: '/Papers/NEBOSH-IGC-Oct-2026-Exam-Question-Paper.pdf', fileName: 'NEBOSH-IGC-October-2026.pdf' },
-  { month: 'November 2026', tag: 'NEBOSH IGC • OBE Paper', pdfUrl: '/Papers/NEBOSH-IGC-Sep-2026-Exam-Question-Paper.pdf', fileName: 'NEBOSH-IGC-November-2026.pdf' },
-];
+
 
 const whyChooseItems = [
   { icon: BookOpen, title: 'Original NEBOSH IGC E-book', highlight: 'Official Study Material', desc: 'Access official NEBOSH learning materials to support your studies and exam preparation.' },
@@ -175,7 +167,6 @@ export default function NeboshIgc2() {
   const [yearFilter, setYearFilter] = useState('All');
   const [showAllDates, setShowAllDates] = useState(false);
   const [igcBatches, setIgcBatches] = useState([]);
-  const [showAllPapers, setShowAllPapers] = useState(false);
   const [showAllReasons, setShowAllReasons] = useState(false);
   const [regionTab, setRegionTab] = useState('All');
   const [copiedCity, setCopiedCity] = useState(null);
@@ -213,7 +204,6 @@ export default function NeboshIgc2() {
 
   const filteredExamDates = yearFilter === 'All' ? examDates : examDates.filter((d) => d.year === yearFilter);
   const visibleExamDates = showAllDates ? filteredExamDates : filteredExamDates.slice(0, 5);
-  const visiblePapers = showAllPapers ? questionPapers : questionPapers.slice(0, 4);
   const visibleReasons = showAllReasons ? whyChooseItems : whyChooseItems.slice(0, 3);
   const visibleContacts = regionTab === 'All' ? regionalContacts : regionalContacts.filter((c) => c.region === regionTab);
 
@@ -273,7 +263,7 @@ export default function NeboshIgc2() {
       {/* =====================================================================
           5th: NEBOSH IGC EXAM DATES 2026 - 2027
          ===================================================================== */}
-      <section className="w-full bg-[#f8f7fc] py-7 sm:py-10 border-t border-[#ece7f6]">
+      <section id="nebosh-exam" className="w-full bg-[#f8f7fc] py-7 sm:py-10 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-5">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#e2daf3] text-[11px] font-bold uppercase tracking-[0.16em] text-[#a62675]">
@@ -349,7 +339,7 @@ export default function NeboshIgc2() {
       {/* =====================================================================
           6th & 7th: NEBOSH CLASS SCHEDULES & UPCOMING NEBOSH COURSE BATCHES
          ===================================================================== */}
-      <section className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
+      <section id="nebosh-schedules" className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto space-y-12">
 
           {/* 6th: NEBOSH Class Schedules */}
@@ -382,7 +372,7 @@ export default function NeboshIgc2() {
 
           {/* 7th: Upcoming NEBOSH Course Batches (Scroll Target!) */}
           <div id="upcoming-nebosh-batches" className="scroll-mt-28">
-            <div className="text-center mb-5">
+            <div id='nebosh-upcoming-nebosh-batches' className="text-center mb-5">
               <h2 className="text-2xl sm:text-3xl font-bold text-[#211859]">
                 Upcoming NEBOSH Course Batches
               </h2>
@@ -471,7 +461,7 @@ export default function NeboshIgc2() {
 {/*      =====================================================================
           CERTIFICATION & RECOGNITION + SAMPLE CERTIFICATE ZOOM MODAL
          ===================================================================== */}
-      <section className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
+      <section id="Certifiacte" className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto">
           <div className="mb-7 space-y-3">
             <h2 className="text-2xl sm:text-3xl font-bold text-[#211859]">
@@ -671,80 +661,11 @@ export default function NeboshIgc2() {
           </div>
         </div>
       )}
-      {/* =====================================================================
-          8th: DOWNLOAD NEBOSH IGC EXAM QUESTION PAPERS 2026 (View + Download)
-         ===================================================================== */}
-      <section className="w-full bg-[#f8f7fc] py-7 sm:py-10 border-t border-[#ece7f6]">
-        <div className="w-[90%] max-w-[1400px] mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-6">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#e2daf3] text-[11px] font-bold uppercase tracking-[0.16em] text-[#a62675]">
-              <FileText className="w-3.5 h-3.5" />
-              2026 OBE Exam Archive • PDF
-            </span>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl font-bold text-[#211859]">
-              Download NEBOSH IGC Exam Question Papers 2026
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {visiblePapers.map((paper) => (
-              <div key={paper.month} className="paper-download-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="paper-pdf-icon w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
-                    <FileText className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-base sm:text-lg font-bold text-[#211859] truncate">{paper.month}</h3>
-                    <p className="text-xs font-medium text-slate-500">{paper.tag}</p>
-                  </div>
-                </div>
-
-                {/* View PDF + Download PDF Buttons Side-by-Side */}
-                <div className="flex items-center gap-2.5 shrink-0">
-                  <a
-                    href={paper.pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-[#f3effa] hover:bg-[#211859] text-[#211859] hover:text-white border border-[#dfd6f2] text-xs font-semibold gap-1.5 transition-colors"
-                  >
-                    <Eye className="w-3.5 h-3.5" />
-                    <span>View</span>
-                  </a>
-
-                  <a
-                    href={paper.pdfUrl}
-                    download={paper.fileName}
-                    className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-4 py-2.5 rounded-xl text-xs font-semibold gap-1.5 cursor-pointer"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download PDF</span>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {questionPapers.length > 4 && (
-            <div className="text-center mt-6">
-              <button
-                type="button"
-                onClick={() => setShowAllPapers((prev) => !prev)}
-                className="brand-glow-btn inline-flex items-center justify-center relative overflow-hidden px-7 py-2.5 rounded-full text-xs sm:text-sm font-semibold gap-2 cursor-pointer"
-              >
-                <span>
-                  {showAllPapers ? 'Show Less' : `View More (${questionPapers.length - 4})`}
-                </span>
-                {showAllPapers ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </button>
-            </div>
-          )}
-        </div>
-      </section>
 
       {/* =====================================================================
           9th & 10th: WHY CHOOSE OUR NEBOSH TRAINING & WHO CAN ENROLL?
          ===================================================================== */}
-      <section className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
+      <section id='why' className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto space-y-12">
 
           {/* 9th: Why Choose Our NEBOSH Training */}
@@ -986,7 +907,12 @@ export default function NeboshIgc2() {
 
         </div>
       </section>
-<ReviewsAndFeedback />
+
+      {/* REVIW SECTION */}
+      <section id='why'>
+              <ReviewsAndFeedback />
+      </section>
+
      {/* =====================================================================
           REMAINING: LEARNER'S JOURNEY + REGISTER COURSE & EXAM (30% IMG + 70% FORM)
          ===================================================================== */}

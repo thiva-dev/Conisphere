@@ -4,7 +4,7 @@ import 'swiper/css';
 import {
   Clock, Laptop, Award, Star, MapPin, Calendar,
   Image as ImageIcon, ShieldCheck, BookOpen, ClipboardCheck, Layers,
-  Check, ChevronDown, ChevronUp,
+  Check, ChevronDown, ChevronUp, TrendingUp,
 } from 'lucide-react';
 import './NeboshIgc.css';
 import Breadcrumbs from '../Components/Breadcrumbs';
@@ -15,6 +15,17 @@ const neboshStripImg = '';
 
 const WHATSAPP_NUMBER = '971523764712';
 const WHATSAPP_MSG = 'Hi Cognisphere MC, I would like to know more about the NEBOSH IGC Certificate Course.';
+
+const neboshQuickNav = [
+  { id: 'nebosh-syllabus', label: 'Syllabus', icon: BookOpen },
+  { id: 'nebosh-modes', label: 'Training Modes', icon: Clock },
+  { id: 'nebosh-exam', label: 'Exam Dates', icon: Award },
+  { id: 'nebosh-schedules', label: ' Class Schedules', icon: ClipboardCheck },
+  { id: 'nebosh-upcoming-nebosh-batches', label: 'Upcoming Batch', icon: TrendingUp },
+  { id: 'nebosh-certificate', label: 'Certificate', icon: Laptop },
+  { id: 'nebosh-why', label: ' Why Cognisphere', icon: ShieldCheck },
+  { id: 'nebosh-review', label: 'Review', icon: Star },
+];
 
 const syllabusUnits = [
   {
@@ -84,6 +95,35 @@ export default function NeboshIgc() {
     setTimeout(() => syllabusSwiper?.updateAutoHeight(300), 60);
   };
 
+  // Quick nav
+
+  const [activeQuickNav, setActiveQuickNav] = useState(neboshQuickNav[0].id);
+
+  const handleQuickNavClick = (id) => {
+    setActiveQuickNav(id);
+    const targetEl = document.getElementById(id);
+    if (targetEl) {
+      const yOffset = -90; // Sticky Navbar height gap
+      const y = targetEl.getBoundingClientRect().top + window.scrollY + yOffset;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    const onScroll = () => {
+      let currentId = neboshQuickNav[0].id;
+      for (let i = 0; i < neboshQuickNav.length; i++) {
+        const el = document.getElementById(neboshQuickNav[i].id);
+        if (el && el.getBoundingClientRect().top <= 160) {
+          currentId = neboshQuickNav[i].id;
+        }
+      }
+      setActiveQuickNav(currentId);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MSG)}`;
 
   return (
@@ -226,6 +266,43 @@ export default function NeboshIgc() {
           </div>
         </div>
       </div>
+      
+       {/* =====================================================================
+          NEBOSH QUICK SECTION NAVIGATION DOCK (WORKS ACROSS BOTH FILES)
+         ===================================================================== */}
+      <nav aria-label="NEBOSH Page Sections" className="iosh-quick-nav-wrap w-full py-2.5">
+        <div className="w-[95%] max-w-[1400px] mx-auto">
+          <div className="iosh-quick-nav-dock rounded-2xl p-1.5 sm:p-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-1.5">
+              {neboshQuickNav.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeQuickNav === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleQuickNavClick(item.id)}
+                    className={`iosh-quick-nav-item w-full lg:w-auto inline-flex items-center justify-start lg:justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold leading-tight text-left lg:whitespace-nowrap cursor-pointer ${
+                      isActive ? 'is-active' : ''
+                    }`}
+                  >
+                    <span
+                      className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-colors ${
+                        isActive
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[#f3effa] text-[#a62675]'
+                      }`}
+                    >
+                      <Icon className="w-3 h-3" />
+                    </span>
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </nav>
 
       {/* =====================================================================
           NEBOSH GOLD LEARNING PARTNER RIBBON
@@ -260,7 +337,7 @@ export default function NeboshIgc() {
       {/* =====================================================================
           1st & 2nd: NEBOSH IGC CERTIFICATE SYLLABUS + MARK & RESULT
          ===================================================================== */}
-      <section className="w-full bg-[#f8f7fc] py-7 sm:py-10 border-t border-[#ece7f6]">
+      <section id='nebosh-syllabus' className="w-full bg-[#f8f7fc] py-7 sm:py-10 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto space-y-6">
 
           <div className="text-center max-w-2xl mx-auto">
@@ -405,7 +482,7 @@ export default function NeboshIgc() {
       {/* =====================================================================
           4th: EXPLORE OUR NEBOSH TRAINING MODES (Online / Offline Switcher)
          ===================================================================== */}
-      <section className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
+      <section id='nebosh-modes' className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
         <div className="w-[90%] max-w-[1400px] mx-auto">
           <div className="text-center max-w-xl mx-auto mb-6">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a62675]">
