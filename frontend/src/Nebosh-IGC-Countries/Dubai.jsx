@@ -577,7 +577,7 @@ const [yearFilter, setYearFilter] = useState('All');
           QUICK SECTION NAVIGATION DOCK (COMPACT — FITS INSIDE BOX ON WEB & MOBILE)
          ===================================================================== */}
       <nav aria-label="IOSH Page Sections" className="iosh-quick-nav-wrap w-full py-2.5">
-        <div className="w-[95%] max-w-[1400px] mx-auto">
+        <div className="w-[100%] max-w-[1400px] mx-auto">
           <div className="iosh-quick-nav-dock rounded-2xl p-2.5 sm:p-3">
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-1.5">
               {ioshQuickNav.map((item) => {

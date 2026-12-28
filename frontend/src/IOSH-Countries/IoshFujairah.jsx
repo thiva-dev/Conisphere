@@ -232,20 +232,21 @@ const regionalContacts = [
 const studyFormats = [
   {
     key: 'elearning',
-    pill: '100% flexible—study anytime, anywhere',
+    pill: '100% flexible study anytime, anywhere',
     pillStyle: 'bg-[#f3effa] text-[#211859] border border-[#e2daf3]',
     icon: Laptop,
     iconColor: 'text-slate-400',
-    title: 'Interactive E-Learning',
+    title: 'Self-Paced E-Learning',
     desc: 'Study anytime, anywhere at your own pace with interactive animations and dedicated tutor feedback.',
     price: 'XXX',
     priceUnit: '/ delegate (all-inclusive)',
     subNote: 'Instant access upon enrollment',
     subNoteColor: 'text-emerald-600',
     features: [
-      'Interactive digital modules & multimedia lessons',
-      'Independent learning with trainer support access',
-      'Working professionals with shifting or busy schedules',
+      { label: 'Schedule', text: '100% flexible—study anytime, anywhere' },
+      { label: 'Instruction', text: 'Interactive digital modules & multimedia lessons' },
+      { label: 'Interaction', text: 'Independent learning with trainer support access' },
+      { label: 'Best For', text: 'Working professionals with shifting or busy schedules' },
     ],
     btnText: 'Enroll in E-Learning',
     source: 'iosh_elearning',
@@ -253,7 +254,7 @@ const studyFormats = [
   },
   {
     key: 'virtual',
-    pill: 'Fixed live virtual sessions',
+    pill: 'Fixed live virtua',
     pillStyle: 'bg-[#f3effa] text-[#a62675] border border-[#e2daf3]',
     icon: Video,
     iconColor: 'text-[#a62675]',
@@ -264,9 +265,10 @@ const studyFormats = [
     subNote: '3 Consecutive Days (09:00 – 16:30)',
     subNoteColor: 'text-[#a62675]',
     features: [
-      'Real-time guidance from experienced trainers',
-      'Live Q&A and group discussions',
-      'Learners who prefer classroom-style structure',
+      { label: 'Schedule', text: 'Fixed live virtual sessions' },
+      { label: 'Instruction', text: 'Real-time guidance from experienced trainers' },
+      { label: 'Interaction', text: 'Live Q&A and group discussions' },
+      { label: 'Best For', text: 'Learners who prefer classroom-style structure' },
     ],
     btnText: 'Reserve Virtual Seat',
     source: 'iosh_virtual',
@@ -1660,9 +1662,12 @@ export default function IoshFujairah() {
                     {/* 4 Feature Checkpoints */}
                     <ul className="mt-5 space-y-3">
                       {fmt.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2.5 text-xs sm:text-[13.5px] text-[#211859]">
-                          <Check className="w-4 h-4 text-emerald-500 stroke-[2.5] shrink-0 mt-0.5" />
-                          <span className="leading-snug">{feat}</span>
+                        <li
+                          key={feat.label}
+                          className="text-xs sm:text-[13.5px] text-slate-600 leading-snug"
+                        >
+                          <span className="font-bold text-[#211859]">{feat.label}:</span>{' '}
+                          <span>{feat.text}</span>
                         </li>
                       ))}
                     </ul>
@@ -1708,7 +1713,7 @@ export default function IoshFujairah() {
               <span className="w-1 h-12 rounded-full bg-gradient-to-b from-[#211859] to-[#a62675] shrink-0 mt-0.5" />
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] tracking-tight">
-                  Upcoming 2026&ndash;2027 Batches
+                 Upcoming 2026&ndash;2027 IOSH Course Batches
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-slate-600">
                   Filter and book your preferred learning mode. Learn anytime, anywhere.
@@ -1967,7 +1972,7 @@ export default function IoshFujairah() {
             
                       <div>
                         <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] text-center mb-6">
-                          Find NEBOSH Courses in Your Preferred Location in the UAE
+                          Find IOSH Course in Your Preferred Location in the UAE
                         </h2>
                         <div className="flex flex-wrap items-center justify-center gap-2.5">
                                       {courseLocations.map((loc) => (

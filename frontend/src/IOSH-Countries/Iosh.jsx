@@ -683,7 +683,7 @@ export default function Iosh() {
          ===================================================================== */}
       <nav aria-label="IOSH Page Sections" className="iosh-quick-nav-wrap w-full py-2.5">
         <div className="w-[95%] max-w-[1400px] mx-auto">
-          <div className="iosh-quick-nav-dock rounded-2xl p-1.5 sm:p-2">
+          <div className="iosh-quick-nav-dock rounded-2xl p-2.5 sm:p-3">
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-1.5">
               {ioshQuickNav.map((item) => {
                 const Icon = item.icon;
@@ -1714,7 +1714,7 @@ export default function Iosh() {
               <span className="w-1 h-12 rounded-full bg-gradient-to-b from-[#211859] to-[#a62675] shrink-0 mt-0.5" />
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] tracking-tight">
-                  Upcoming 2026&ndash;2027 Batches
+                 Upcoming 2026&ndash;2027 IOSH Course Batches
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-slate-600">
                   Filter and book your preferred learning mode. Learn anytime, anywhere.
