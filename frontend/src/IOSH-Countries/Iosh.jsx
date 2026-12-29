@@ -252,7 +252,7 @@ const studyFormats = [
   },
   {
     key: 'virtual',
-    pill: 'Fixed live virtua',
+    pill: 'Fixed Live Virtual Sessions',
     pillStyle: 'bg-[#f3effa] text-[#a62675] border border-[#e2daf3]',
     icon: Video,
     iconColor: 'text-[#a62675]',
@@ -263,7 +263,7 @@ const studyFormats = [
     subNote: '3 Consecutive Days (09:00 – 16:30)',
     subNoteColor: 'text-[#a62675]',
     features: [
-      { label: 'Schedule', text: 'Fixed live virtual sessions' },
+      { label: 'Schedule', text: 'Fixed Live Virtual Sessionsl sessions' },
       { label: 'Instruction', text: 'Real-time guidance from experienced trainers' },
       { label: 'Interaction', text: 'Live Q&A and group discussions' },
       { label: 'Best For', text: 'Learners who prefer classroom-style structure' },
@@ -693,7 +693,7 @@ export default function Iosh() {
                     key={item.id}
                     type="button"
                     onClick={() => handleQuickNavClick(item.id)}
-                    className={`iosh-quick-nav-item w-full lg:w-auto inline-flex items-center justify-start lg:justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold leading-tight text-left lg:whitespace-nowrap cursor-pointer ${
+                    className={`iosh-quick-nav-item w-full lg:w-auto inline-flex items-center justify-start lg:justify-center gap-1.5 px-4.5 py-2.5 rounded-xl text-[12px] sm:text-[14px] font-bold leading-tight text-left lg:whitespace-nowrap cursor-pointer ${
                       isActive ? 'is-active' : ''
                     }`}
                   >
@@ -1976,7 +1976,7 @@ export default function Iosh() {
             
                       <div>
                         <h2 className="text-2xl sm:text-3xl font-bold text-[#211859] text-center mb-6">
-                          Find NEBOSH Courses in Your Preferred Location in the UAE
+                          Find IOSH Course in Your Preferred Location in the UAE
                         </h2>
                         <div className="flex flex-wrap items-center justify-center gap-2.5">
                                       {courseLocations.map((loc) => (

@@ -252,7 +252,7 @@ const studyFormats = [
   },
   {
     key: 'virtual',
-    pill: 'Fixed live virtua',
+    pill: 'Fixed Live Virtual Sessions',
     pillStyle: 'bg-[#f3effa] text-[#a62675] border border-[#e2daf3]',
     icon: Video,
     iconColor: 'text-[#a62675]',
@@ -686,7 +686,7 @@ export default function IoshSharjah() {
          ===================================================================== */}
       <nav aria-label="IOSH Page Sections" className="iosh-quick-nav-wrap w-full py-2.5">
         <div className="w-[95%] max-w-[1400px] mx-auto">
-          <div className="iosh-quick-nav-dock rounded-2xl p-1.5 sm:p-2">
+          <div className="iosh-quick-nav-dock rounded-2xl p-2.5 sm:p-3">
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-1.5">
               {ioshQuickNav.map((item) => {
                 const Icon = item.icon;
@@ -696,7 +696,7 @@ export default function IoshSharjah() {
                     key={item.id}
                     type="button"
                     onClick={() => handleQuickNavClick(item.id)}
-                    className={`iosh-quick-nav-item w-full lg:w-auto inline-flex items-center justify-start lg:justify-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-bold leading-tight text-left lg:whitespace-nowrap cursor-pointer ${
+                    className={`iosh-quick-nav-item w-full lg:w-auto inline-flex items-center justify-start lg:justify-center gap-1.5 px-4.5 py-2.5 rounded-xl text-[12px] sm:text-[14px] font-bold leading-tight text-left lg:whitespace-nowrap cursor-pointer ${
                       isActive ? 'is-active' : ''
                     }`}
                   >

@@ -232,7 +232,7 @@ const studyFormats = [
   },
   {
     key: 'virtual',
-    pill: 'Fixed live virtua',
+    pill: 'Fixed Live Virtua Sessions',
     pillStyle: 'bg-[#f3effa] text-[#a62675] border border-[#e2daf3]',
     icon: Video,
     iconColor: 'text-[#a62675]',
