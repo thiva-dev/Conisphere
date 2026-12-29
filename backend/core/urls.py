@@ -16,8 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include,path
+from user.views import HealthCheckView
 
 urlpatterns = [
+    path('', HealthCheckView.as_view(), name='root-health'),
     path('admin/', admin.site.urls),
      path('api/', include('user.urls')),
 ]
