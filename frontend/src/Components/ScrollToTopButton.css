@@ -1,0 +1,46 @@
+/* =========================================================
+   Scroll To Top Floating Button (Stacked Above WhatsApp)
+   ========================================================= */
+
+.scroll-top-btn {
+  background: #ffffff;
+  color: #211859;
+  box-shadow: 0 8px 22px rgba(33, 24, 89, 0.22);
+  opacity: 0;
+  max-height: 0;
+  margin-bottom: -12px;
+  transform: scale(0.65);
+  pointer-events: none;
+  overflow: hidden;
+  transition:
+    opacity 0.28s ease,
+    max-height 0.3s ease,
+    margin-bottom 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.scroll-top-btn.is-visible {
+  opacity: 1;
+  max-height: 60px;
+  margin-bottom: 0;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  background: linear-gradient(135deg, #211859 0%, #a62675 100%);
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 12px 28px rgba(166, 38, 117, 0.38);
+}
+
+.scroll-top-arrow {
+  transition: transform 0.25s ease;
+}
+
+.scroll-top-btn:hover .scroll-top-arrow {
+  transform: translateY(-2px);
+}

@@ -1,3 +1,8 @@
 User-agent: *
+Allow: /
 Disallow: /adminlogin
 Disallow: /admin-dashboard
+Disallow: /lms-login
+Disallow: /api/
+
+Sitemap: https://cognispheresafety.ae/sitemap.xml

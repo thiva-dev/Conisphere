@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Main Pages -->
+  <url>
+    <loc>https://cognispheresafety.ae/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://cognispheresafety.ae/nebosh-igc-certificate</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://cognispheresafety.ae/iosh-managing-safely-course</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://cognispheresafety.ae/upcoming-batches</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://cognispheresafety.ae/jobs</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <!-- NEBOSH UAE Emirate Pages -->
+  <url><loc>https://cognispheresafety.ae/nebosh-course-dubai</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/nebosh-course-abu-dhabi</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/nebosh-course-sharjah</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/nebosh-course-ajman</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/nebosh-course-fujairah</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/nebosh-course-rak</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/nebosh-course-umm-al-quwain</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+
+  <!-- IOSH UAE Emirate Pages -->
+  <url><loc>https://cognispheresafety.ae/iosh-course-dubai</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/iosh-course-abu-dhabi</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/iosh-course-sharjah</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/iosh-course-fujairah</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/iosh-course-ajman</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/iosh-course-rak</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://cognispheresafety.ae/iosh-course-umm-al-quwain</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
+</urlset>

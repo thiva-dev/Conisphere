@@ -23,7 +23,7 @@ import "../Pages/NeboshIgc.css";
 import Breadcrumbs from '../Components/Breadcrumbs';
 
 // Image Slots
-const neboshHeroImg = '/Course/Niboshigc-banner.webp';
+const neboshHeroImg = '/Course/nebosh-igc-dubai.jpg';
 const neboshStripImg = '';
 const neboshSampleCertImg = '/Course/nebosh-certificate.webp';
 const learnersJourneyImg = '/Course/journey.webp';
@@ -748,6 +748,9 @@ const [yearFilter, setYearFilter] = useState('All');
           <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-center text-[#211859]">
             NEBOSH IGC Passing Marks – Unit-Wise Breakdown
           </h2>
+          <p className="text-xs sm:text-sm text-slate-600 font-semibold leading-relaxed">
+                Understand the minimum passing requirements for each unit of the updated NEBOSH International General Certificate (IGC):
+              </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="mark-result-card rounded-3xl p-5 sm:p-6">
               <div className="flex items-center justify-between gap-3 mb-2.5">
@@ -928,7 +931,7 @@ const [yearFilter, setYearFilter] = useState('All');
           5th: NEBOSH IGC EXAM DATES 2026 - 2027
          ===================================================================== */}
 
-            <section id='exam' className="w-full bg-[#f8f7fc] py-7 sm:py-10 border-t border-[#ece7f6]">
+            <section id='nebosh-exam' className="w-full bg-[#f8f7fc] py-7 sm:py-10 border-t border-[#ece7f6]">
                 <div className="w-[90%] max-w-[1400px] mx-auto">
                   <div className="text-center max-w-2xl mx-auto mb-5">
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#e2daf3] text-[11px] font-bold uppercase tracking-[0.16em] text-[#a62675]">
@@ -1004,7 +1007,7 @@ const [yearFilter, setYearFilter] = useState('All');
               {/* =====================================================================
                   6th & 7th: NEBOSH CLASS SCHEDULES & UPCOMING NEBOSH COURSE BATCHES
                  ===================================================================== */}
-            <section id='nebosh-certificate' className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
+            <section id='nebosh-schedules' className="w-full bg-white py-7 sm:py-10 border-t border-[#ece7f6]">
                 <div className="w-[90%] max-w-[1400px] mx-auto space-y-12">
         
                   {/* 6th: NEBOSH Class Schedules */}
@@ -1506,7 +1509,7 @@ const [yearFilter, setYearFilter] = useState('All');
                     </h2>
                     <div className="flex flex-wrap items-center justify-center gap-2.5">
                       {courseLocations.map((loc) => (
-                        <Link key={loc.slug} to={`/locations/${loc.slug}`} className="igc-enroll-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#211859] hover:text-[#a62675]">
+                        <Link key={loc.slug} to={loc.path} className="igc-enroll-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#211859] hover:text-[#a62675]">
                           <MapPin className="w-3.5 h-3.5 text-[#a62675]" />
                           <span>{loc.name}</span>
                         </Link>

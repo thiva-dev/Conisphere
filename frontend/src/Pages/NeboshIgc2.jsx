@@ -468,9 +468,9 @@ export default function NeboshIgc2() {
               NEBOSH IGC <span className="text-[#a62675]">Certification &amp; International Recognition and Qualification Value</span>
             </h2>
             <div className="w-full rounded-xl bg-[#f3effa] border border-[#e6dff5] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs sm:text-sm font-semibold text-[#211859]">
+              <h3 className="text-xl sm:text-xl font-bold text-[#211859]">
                 Globally Recognised Occupational Health and Safety Qualification
-              </p>
+              </h3>
               <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-white text-[#a62675] border border-[#e2daf3]">
                 Gold Learning Partner • 1844
               </span>
@@ -838,13 +838,13 @@ export default function NeboshIgc2() {
               Find NEBOSH Courses in Your Preferred Location in the UAE
             </h2>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
-              {courseLocations.map((loc) => (
-                <Link key={loc.slug} to={loc.path} className="igc-enroll-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#211859] hover:text-[#a62675]">
-                  <MapPin className="w-3.5 h-3.5 text-[#a62675]" />
-                  <span>{loc.name}</span>
-                </Link>
-              ))}
-            </div>
+                {courseLocations.map((loc) => (
+                  <Link key={loc.slug} to={loc.path} className="igc-enroll-pill inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-[#211859] hover:text-[#a62675]">
+                      <MapPin className="w-3.5 h-3.5 text-[#a62675]" />
+                    <span>{loc.name}</span>
+                  </Link>
+                ))}
+              </div>
           </div>
 
           <div>

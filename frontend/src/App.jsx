@@ -39,6 +39,7 @@ import IoshFujairah from './IOSH-Countries/IoshFujairah';
 import IoshAjman from './IOSH-Countries/IoshAjman';
 import IoshRak from './IOSH-Countries/IoshRak';
 import IoshUmmAlQuwain from './IOSH-Countries/IoshUmmAlQuwain';
+import SeoManager from './Components/SeoManager';
 
 
 
@@ -81,7 +82,9 @@ useEffect(() => {
     }
   }, [location.pathname, location.hash]);
   return (
+
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <SeoManager />
       {/* Admin Dashboard illadha ella pages-layum TopBar & Navbar varum */}
       {!isAdminRoute && (
         <div className="sticky top-0 z-[45] w-full">

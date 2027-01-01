@@ -10,7 +10,7 @@ import './NeboshIgc.css';
 import Breadcrumbs from '../Components/Breadcrumbs';
 
 // Image Slots
-const neboshHeroImg = '/Course/Niboshigc-banner.webp';
+const neboshHeroImg = '/Course/nebosh-igc-index-banner.jpg.jpeg';
 const neboshStripImg = '';
 
 const WHATSAPP_NUMBER = '971523764712';
@@ -442,6 +442,9 @@ export default function NeboshIgc() {
           <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-center text-[#211859]">
             NEBOSH IGC Passing Marks – Unit-Wise Breakdown
           </h2>
+            <p className="text-xs sm:text-sm text-slate-600 font-semibold leading-relaxed">
+                Understand the minimum passing requirements for each unit of the updated NEBOSH International General Certificate (IGC):
+              </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="mark-result-card rounded-3xl p-5 sm:p-6">
               <div className="flex items-center justify-between gap-3 mb-2.5">

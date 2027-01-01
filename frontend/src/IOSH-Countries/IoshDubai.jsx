@@ -290,12 +290,12 @@ const studyFormats = [
 ];
 //CONTACT SECTION
 const courseLocations = [
-  { name: 'IOSH Course in Abu Dhabi', slug: 'abu-dhabi', path:'/nebosh-course-abu-dhabi' },
-  { name: 'IOSH Course in Ajman', slug: 'Ajman', path:'/nebosh-course-ajman' },
-  { name: 'IOSH Course in Fujairah', slug: 'Fujairah', path:'/nebosh-course-fujairah' },
-  { name: 'IOSH Course in Ras AI Khaimah', slug: 'Ras AI Khaimah', path:'/nebosh-course-rak' },
-  { name: 'IOSH Course in Sharjah', slug: 'Sharjah', path:'/nebosh-course-sharjah' },
-  { name: 'IOSH Course in Umm Al Quwain', slug: 'Umm Al Quwain', path:'/nebosh-course-umm-al-quwain' },
+  { name: 'IOSH Course in Abu Dhabi', slug: 'abu-dhabi', path:'/iosh-course-abu-dhabi' },
+  { name: 'IOSH Course in Ajman', slug: 'Ajman', path:'/iosh-course-ajman' },
+  { name: 'IOSH Course in Fujairah', slug: 'Fujairah', path:'/iosh-course-fujairah' },
+  { name: 'IOSH Course in Ras AI Khaimah', slug: 'Ras AI Khaimah', path:'/iosh-course-rak' },
+  { name: 'IOSH Course in Sharjah', slug: 'Sharjah', path:'/iosh-course-sharjah' },
+  { name: 'IOSH Course in Umm Al Quwain', slug: 'Umm Al Quwain', path:'/iosh-course-umm-al-quwain' },
 ];
 
 const regionTabs = ['All', 'UAE'];

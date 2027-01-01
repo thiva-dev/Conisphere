@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Bot, X, Send, RotateCcw, PhoneCall } from 'lucide-react';
 import { sendChatMessage } from '../api';
 import './Floatingwidgets.css';
+import ScrollToTopButton from './ScrollToTopButton';
 
 // 1. UAE Office WhatsApp Number (+971 52 376 4712)
 const WHATSAPP_NUMBER = '971523764712';
@@ -290,6 +291,9 @@ export default function FloatingWidgets() {
       </div>
 
       {/* ================= FLOATING STACK ================= */}
+      {/* 1. TOP: SCROLL TO TOP BUTTON (Above WhatsApp!) */}
+      {!chatOpen && <ScrollToTopButton />}
+
       {!chatOpen && (
         <a
           href={whatsappUrl}
