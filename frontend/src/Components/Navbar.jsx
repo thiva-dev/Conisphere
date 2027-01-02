@@ -143,13 +143,13 @@ const locationHubs = [
     label: 'UAE',
     rightHeading: 'UAE Training Centres (7 Cities)',
     cities: [
-      { label: 'Dubai', path: '' },
-      { label: 'Abu Dhabi', path: '' },
-      { label: 'Ajman', path: '' },
-      { label: 'Fujairah', path: '' },
-      { label: 'Ras Al Khaimah', path: '' },
-      { label: 'Sharjah', path: '' },
-      { label: 'Umm Al Quwain', path: '' },
+      { label: 'Dubai', path: '/nebosh-course-dubai' },
+      { label: 'Abu Dhabi', path: '/nebosh-course-abu-dhabi' },
+      { label: 'Ajman', path: '/nebosh-course-ajman' },
+      { label: 'Fujairah', path: '/nebosh-course-fujairah' },
+      { label: 'Ras Al Khaimah', path: '/nebosh-course-rak' },
+      { label: 'Sharjah', path: '/nebosh-course-sharjah' },
+      { label: 'Umm Al Quwain', path: '/nebosh-course-umm-al-quwain' },
     ],
   },
   {
@@ -233,7 +233,7 @@ function Navbar() {
   const [lastMenu, setLastMenu] = useState('Courses');
   const [activeCourseKey, setActiveCourseKey] = useState('NEBOSH');
 
-  const [activeLocationHub, setActiveLocationHub] = useState('Dubai');
+  const [activeLocationHub, setActiveLocationHub] = useState('UAE');
   const [mobileLocHub, setMobileLocHub] = useState(null);
 
   const [logoFailed, setLogoFailed] = useState(false);
@@ -629,7 +629,7 @@ function Navbar() {
                   <div className="grid grid-cols-3 gap-2.5">
                     {activeLocationObj.cities.map((city) => (
                       <Link
-                        key={city.path}
+                        key={activeLocationObj.key + '-' + city.label}
                         to={city.path}
                         data-bc-label={city.label}
                         data-bc-parent={activeLocationObj.label}
@@ -862,7 +862,7 @@ function Navbar() {
                         <div className="pl-3 py-1 space-y-1 border-l border-[#dcd3ef] ml-2 my-1">
                           {hub.cities.map((city) => (
                             <Link
-                              key={city.path}
+                              key={hub.key + '-' + city.label}
                               to={city.path}
                               onClick={closeAll}
                               className="block px-2.5 py-1 text-xs text-slate-700 hover:text-[#a62675]"

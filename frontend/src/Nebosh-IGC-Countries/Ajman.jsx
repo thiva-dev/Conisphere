@@ -443,7 +443,7 @@ const [yearFilter, setYearFilter] = useState('All');
           <Breadcrumbs variant="dark" className="mb-5" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-6 space-y-5">
               <span className="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold uppercase tracking-[0.16em] text-amber-300">
                 NEBOSH INTERNATIONAL GENERAL CERTIFICATE
               </span>
@@ -461,7 +461,7 @@ const [yearFilter, setYearFilter] = useState('All');
                 <button
                   type="button"
                   onClick={scrollToBatches}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#211859] hover:bg-amber-300 text-xs sm:text-sm font-extrabold tracking-wide shadow-lg transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-white text-[#211859] hover:bg-amber-300 text-xs sm:text-sm font-extrabold tracking-wide shadow-lg transition-colors cursor-pointer"
                 >
                   <Calendar className="w-4 h-4 text-[#a62675]" />
                   <span>Upcoming Batches</span>
@@ -496,8 +496,8 @@ const [yearFilter, setYearFilter] = useState('All');
               </div>
             </div>
 
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="nebosh-banner-frame rounded-3xl p-2 sm:p-2.5 w-full max-w-[490px]">
+            <div className="lg:col-span-6 flex justify-center lg:justify-end">
+              <div className="nebosh-banner-frame rounded-3xl p-2 sm:p-2.5 w-full max-w-[1000px]">
                 {neboshHeroImg ? (
                   <img
                     src={neboshHeroImg}

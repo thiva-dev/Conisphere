@@ -544,7 +544,7 @@ export default function IoshDubai() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
             {/* LEFT: Exact Screenshot 2 Pill, Title with Smooth Right-Fade, & Copy */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-6 space-y-5">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] sm:text-xs font-semibold tracking-wide text-purple-100">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                 <span>IOSH Managing Safely - Version 5.0</span>
@@ -568,8 +568,8 @@ export default function IoshDubai() {
                   onClick={(e) => {
                     e.preventDefault();
                     document.getElementById('iosh-upcoming-batches')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#211859] hover:bg-amber-300 text-xs sm:text-sm font-bold tracking-wide shadow-lg transition-colors"
+                   }}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-white text-[#211859] hover:bg-amber-300 text-xs sm:text-sm font-bold tracking-wide shadow-lg transition-colors"
                 >
                   <Calendar className="w-4 h-4 text-[#a62675]" />
                   <span>Upcoming Batches</span>
@@ -599,8 +599,8 @@ export default function IoshDubai() {
             </div>
 
             {/* RIGHT: Outer Border Banner Image Slot */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="iosh-banner-frame rounded-3xl p-2 sm:p-2.5 w-full max-w-[490px]">
+            <div className="lg:col-span-6 flex justify-center lg:justify-end">
+              <div className="iosh-banner-frame rounded-3xl p-2 sm:p-2.5 w-full max-w-[1000px]">
                 {ioshHeroImg ? (
                   <img
                     src={ioshHeroImg}
